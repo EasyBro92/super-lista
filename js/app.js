@@ -716,7 +716,7 @@ function renderFavs() {
 const sheet = $("sheet");
 // Versión grande de la foto: Mercadona (imgix) y Open Food Facts permiten pedir más resolución.
 function bigImg(u) {
-  return String(u).replace(/([?&])h=\d+&w=\d+/, "$1h=800&w=800&fm=webp&q=75").replace(/\.(100|200)\.jpg$/, ".400.jpg").replace(/^(https:\/\/www\.dia\.es\/[^?]+)$/, "$1?imwidth=800").replace(/(an-pcm\.com\/[^?]+)\?.*$/, "$1?width=800").replace(/(aktiosdigitalservices\.com\/.*\/\d+)\.jpg(\?.*)?$/, "$1_001.jpg");
+  return String(u).replace(/([?&])h=\d+&w=\d+/, "$1h=800&w=800&fm=webp&q=75").replace(/\.(100|200)\.jpg$/, ".400.jpg").replace(/^(https:\/\/www\.dia\.es\/[^?]+)$/, "$1?imwidth=800").replace(/(an-pcm\.com\/[^?]+)\?.*$/, "$1?width=800&format=webply&optimize=medium").replace(/(aktiosdigitalservices\.com\/.*\/\d+)\.jpg(\?.*)?$/, "$1_001.jpg");
 }
 function openSheet(title, html, cls = "") {
   sheet.className = `sheet ${cls}`.trim();

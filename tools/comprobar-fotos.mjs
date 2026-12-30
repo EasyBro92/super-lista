@@ -13,8 +13,8 @@ const pesa = async (u) => {
   } catch (e) { return { s: 0, kb: 0, t: e.message }; }
 };
 const filas = await Promise.all((await fs.readdir("data/stores")).filter((f) => f.endsWith(".json")).map(async (f) => {
-  const l = JSON.parse(await fs.readFile(`data/stores/${f}`, "utf8")).filter((p) => p.img), m = [];
-  for (let i = 0; i < N; i++) { const p = l[Math.floor((i + 0.5) * l.length / N)]; m.push([p, await pesa(foto(p.img))]); }
+  const l = JSON.parse(await fs.readFile(`data/stores/${f}`, "utf8")).filter((p) => p.img);
+  const m = await Promise.all(Array.from({ length: N }, async (_, i) => { const p = l[Math.floor((i + 0.5) * l.length / N)]; return [p, await pesa(foto(p.img))]; }));
   const ok = m.filter(([, r]) => r.s === 200), kb = ok.map(([, r]) => r.kb).sort((a, b) => a - b);
   return { súper: f.slice(0, -5), bien: `${ok.length}/${N}`, "KB medio": kb[kb.length >> 1] ?? 0, "KB máx": kb.at(-1) ?? 0, "se guardan": ok.some(([, r]) => r.cors), fallo: m.filter(([, r]) => r.s !== 200).slice(0, 2).map(([p, r]) => `${r.s} ${p.img}`).join(" · ") };
 }));

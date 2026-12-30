@@ -1,1 +1,206 @@
-{}
+{
+ "@Freidora de aire": {
+  "img": "img/ing/freidora-de-aire.webp",
+  "autor": "Djsgmnd",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Airfryer.jpg"
+ },
+ "@Fuego": {
+  "img": "img/ing/fuego.webp",
+  "autor": "BogTar201213",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Flame_from_the_burner_of_a_gas_stove.jpg"
+ },
+ "@Gluten": {
+  "img": "img/ing/gluten.webp",
+  "autor": "kallerna",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Vehn%C3%A4pelto_6.jpg"
+ },
+ "@Microondas": {
+  "img": "img/ing/microondas.webp",
+  "autor": "Mrbeastmodeallday",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Panasonic_NN-SD69LS_20220410.jpg"
+ },
+ "@Robot de cocina": {
+  "img": "img/ing/robot-de-cocina.webp",
+  "autor": "Donovan Govan",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Food_Processor_2.jpg"
+ },
+ "@Sandwichera": {
+  "img": "img/ing/sandwichera.webp",
+  "autor": "Desconocido",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sandwich_toaster_open.jpg"
+ },
+ "@Semillas de mostaza": {
+  "img": "img/ing/semillas-de-mostaza.webp",
+  "autor": "Novalis at en.wikipedia",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Mustard.png"
+ },
+ "@Tostadora": {
+  "img": "img/ing/tostadora.webp",
+  "autor": "Consumer Reports",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Consumer_Reports_-_Hamilton_Beach_Digital_toaster.tiff"
+ },
+ "@Wok": {
+  "img": "img/ing/wok.webp",
+  "autor": "Wok to Walk International, S.L.",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Wok_cooking.jpg"
+ },
+ "Ajo en polvo": {
+  "img": "img/ing/ajo-en-polvo.webp",
+  "autor": "Emilian Robert Vicol from Com. Balanesti, Romania",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Ground-Garlic_31534-480x360_(4904476773).jpg"
+ },
+ "Alga nori": {
+  "img": "img/ing/alga-nori.webp",
+  "autor": "Alice Wiegand, (Lyzzy)",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Nori.jpg"
+ },
+ "Almidón de yuca": {
+  "img": "img/ing/almidon-de-yuca.webp",
+  "autor": "36Lilis",
+  "licencia": "Public domain",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tepung_casava.jpg"
+ },
+ "Anís estrellado": {
+  "img": "img/ing/anis-estrellado.webp",
+  "autor": "Desconocido",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:StarAnise.jpg"
+ },
+ "Arroz arborio": {
+  "img": "img/ing/arroz-arborio.webp",
+  "autor": "Steven Jackson from USA",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Arborio_Rice_(3769693295).jpg"
+ },
+ "Azafrán": {
+  "img": "img/ing/azafran.webp",
+  "autor": "Shaharbano",
+  "licencia": "CC BY 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Saffron_-_premium_spice.jpg"
+ },
+ "Bizcochos de soletilla": {
+  "img": "img/ing/bizcochos-de-soletilla.webp",
+  "autor": "Priwo",
+  "licencia": "Public domain",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Biskotten-02.jpg"
+ },
+ "Brotes de soja": {
+  "img": "img/ing/brotes-de-soja.webp",
+  "autor": "국립국어원",
+  "licencia": "CC BY-SA 2.0 kr",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Mung_bean_sprouts.jpg"
+ },
+ "Bulgur": {
+  "img": "img/ing/bulgur.webp",
+  "autor": "Joyous!",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bulgur2.jpg"
+ },
+ "Cebolla morada": {
+  "img": "img/ing/cebolla-morada.webp",
+  "autor": "Svklimkin",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Red_onions_11.jpg"
+ },
+ "Chipotle": {
+  "img": "img/ing/chipotle.webp",
+  "autor": "User:Carstor",
+  "licencia": "CC BY-SA 2.5",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Capsicum_annuum_chipotle_dried.jpg"
+ },
+ "Edamame": {
+  "img": "img/ing/edamame.webp",
+  "autor": "Tammy Green (aka Zesmerelda) from Chicago Upscale Dining + Lounge Republic Pan-A",
+  "licencia": "CC BY-SA 2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Edamame_by_Zesmerelda_in_Chicago.jpg"
+ },
+ "Garam masala": {
+  "img": "img/ing/garam-masala.webp",
+  "autor": "Badagnani",
+  "licencia": "CC BY 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Garammasalaphoto.jpg"
+ },
+ "Grelos": {
+  "img": "img/ing/grelos.webp",
+  "autor": "Roedelius",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Rapini.jpg"
+ },
+ "Laurel": {
+  "img": "img/ing/laurel.webp",
+  "autor": "Miansari66",
+  "licencia": "Public domain",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bay_Leaves.JPG"
+ },
+ "Limones en conserva": {
+  "img": "img/ing/limones-en-conserva.webp",
+  "autor": "Webaware",
+  "licencia": "Public domain",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lemon_Pickle.jpg"
+ },
+ "Pan de hamburguesa": {
+  "img": "img/ing/pan-de-hamburguesa.webp",
+  "autor": "jeffreyw",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sesame_seed_hamburger_buns.jpg"
+ },
+ "Pasta de soja picante": {
+  "img": "img/ing/pasta-de-soja-picante.webp",
+  "autor": "Badagnani",
+  "licencia": "CC BY 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Doubanjiang.jpg"
+ },
+ "Pimienta de Sichuan": {
+  "img": "img/ing/pimienta-de-sichuan.webp",
+  "autor": "Matt K",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sichuan_pepper.jpg"
+ },
+ "Pimientos de padrón": {
+  "img": "img/ing/pimientos-de-padron.webp",
+  "autor": "Luis Miguel Bugallo Sánchez (http://commons.wikimedia.org/wiki/User:Lmbuga)",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pementos_de_Padron.jpg"
+ },
+ "Rabo de toro": {
+  "img": "img/ing/rabo-de-toro.webp",
+  "autor": "FotoosVanRobin",
+  "licencia": "CC BY-SA 2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Raw_oxtail-01.jpg"
+ },
+ "Salsa de pescado": {
+  "img": "img/ing/salsa-de-pescado.webp",
+  "autor": "Assassas77",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sauce_de_poisson.jpg"
+ },
+ "Tahini": {
+  "img": "img/ing/tahini.webp",
+  "autor": "Gilabrand",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tahina.JPG"
+ },
+ "Varitas de merluza": {
+  "img": "img/ing/varitas-de-merluza.webp",
+  "autor": "Superbass",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Fishfinger_classic_fried_2.jpg"
+ },
+ "Wasabi": {
+  "img": "img/ing/wasabi.webp",
+  "autor": "https://publicdomainq.net/wasabi-japanese-horseradish-0000353/",
+  "licencia": "CC0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Wasabi_002.jpg"
+ }
+}

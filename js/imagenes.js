@@ -32,23 +32,31 @@ export function photoBox(url, emoji, label = "", extra = "") {
 export const dishPhoto = (img, emoji, big = false) => img
   ? `<span class="emo" data-emo="${esc(emoji || "🍲")}" aria-hidden="true"></span>${photoLayer(mini(img), "ph-cover", mini(img) === img ? "" : img)}${big && mini(img) !== img ? photoLayer(img, "ph-cover") : ""}`
   : emo(emoji || "🍲");
+// Lo que hay debajo de una foto que falla o que tarda: la de muestra del ingrediente o, si no, su dibujo.
+function under(box) {
+  const own = box.querySelector("[data-own]"), em = box.querySelector("[data-emo]");
+  if (own) { own.dataset.src = own.dataset.own; delete own.dataset.own; load(own, 1); }
+  else if (em) { em.innerHTML = icon(em.dataset.emo); delete em.dataset.emo; }
+}
 function load(el, tries = 0) {
   const url = el.dataset.src; if (!url) return;
-  const im = new Image(); im.decoding = "async";
+  const im = new Image(), box = el.parentElement, top = !el.classList.contains("photo-own"); im.decoding = "async";
+  // Algunos servidores (Open Food Facts) tardan mucho a ratos: a los 2 s ya se enseña lo de debajo.
+  const slow = top && !tries && box ? setTimeout(() => el.isConnected && under(box), 2000) : 0;
   im.onload = async () => {
     await im.decode?.().catch(() => {});
-    ok.add(url);
+    clearTimeout(slow); ok.add(url);
     el.style.backgroundImage = `url('${css(url)}')`; el.removeAttribute("data-src"); el.classList.add("on");
     el.parentElement?.classList.add("ok");
+    if (top) for (const x of el.parentElement?.querySelectorAll(".photo-own,.emo") ?? []) x.remove();
   };
   im.onerror = () => {
-    if (el.dataset.alt) { el.dataset.src = el.dataset.alt; delete el.dataset.alt; return load(el); }
+    clearTimeout(slow);
+    if (el.dataset.alt) { el.dataset.src = el.dataset.alt; delete el.dataset.alt; return load(el, tries); }
     if (!tries) setTimeout(() => el.isConnected && load(el, 1), 2500);
-    const box = el.parentElement; if (!box) return;
-    box.classList.add("bad"); box.classList.remove("has-foto");
-    const own = !el.classList.contains("photo-own") && box.querySelector("[data-own]"), em = box.querySelector("[data-emo]");
-    if (own) { own.dataset.src = own.dataset.own; delete own.dataset.own; load(own, 1); }
-    else if (em) { em.innerHTML = icon(em.dataset.emo); delete em.dataset.emo; }
+    if (!el.parentElement) return;
+    el.parentElement.classList.add("bad"); el.parentElement.classList.remove("has-foto");
+    under(el.parentElement);
   };
   im.src = url;
 }
@@ -107,7 +115,7 @@ export function startImages() {
 // ---------- Foto de cada ingrediente o producto básico ----------
 // Nombres con foto propia en img/ing (de Wikimedia Commons; autores en data/ingredientes-fotos.json). Los demás usan la de
 // un producto de muestra (js/tipo.js).
-const ING = "";
+const ING = "@Freidora de aire|@Fuego|@Gluten|@Microondas|@Robot de cocina|@Sandwichera|@Semillas de mostaza|@Tostadora|@Wok|Ajo en polvo|Alga nori|Almidón de yuca|Anís estrellado|Arroz arborio|Azafrán|Bizcochos de soletilla|Brotes de soja|Bulgur|Cebolla morada|Chipotle|Edamame|Garam masala|Grelos|Laurel|Limones en conserva|Pan de hamburguesa|Pasta de soja picante|Pimienta de Sichuan|Pimientos de padrón|Rabo de toro|Salsa de pescado|Tahini|Varitas de merluza|Wasabi";
 const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const OWN = new Map(Object.entries(TIPO).map(([n, u]) => [tokens(n).join(" "), foto(/^\w+$/.test(u) ? `https://prod-mercadona.imgix.net/images/${u}.jpg?fit=crop&h=300&w=300` : u)]));
 for (const n of ING.split("|").filter(Boolean)) OWN.set(tokens(n).join(" "), `img/ing/${slug(n)}.webp`);

@@ -7,6 +7,6 @@ export function foto(u) {
   // Consum da la dirección sin el «_001» final y así no existe: ninguna de sus fotos se veía.
   if (/aktiosdigitalservices\.com/.test(u)) return u.replace(/\/(\d+)\.jpg(\?.*)?$/, "/$1_001.jpg");
   // Las de Aldi vienen a tamaño de cartel (7 MB) si no se le pide el ancho así.
-  if (/an-pcm\.com/.test(u) && !/\?width=/.test(u)) return u.replace(/\?.*$/, "") + "?width=300";
+  if (/an-pcm\.com/.test(u) && !/\?width=/.test(u)) return u.replace(/\?.*$/, "") + "?width=300&format=webply&optimize=medium";
   return u;
 }

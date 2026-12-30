@@ -22,7 +22,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/sonda-tmp.mjs || true
       - run: npm i --no-save playwright@1.48.2
       - name: Hacer capturas
         run: |

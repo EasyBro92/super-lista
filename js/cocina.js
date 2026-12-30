@@ -199,7 +199,7 @@ function allergens(r, opt = false) {
   return [...new Set(r.i.filter(([n]) => !!r.o?.includes(n) === opt).flatMap(([n]) => allergensOf(n)))];
 }
 // Con qué ingrediente se enseña cada alergia (su foto está en img/ing).
-const ALLER_PHOTO = { gluten: "@Gluten", lactosa: "Leche", leche: "Queso curado", huevo: "Huevos", frutos: "Frutos secos", marisco: "Gambas", pescado: "Salmón", soja: "Tofu", sesamo: "Sésamo", mostaza: "Mostaza", apio: "Apio", sulfitos: "Vino tinto", cerdo: "Chorizo" };
+const ALLER_PHOTO = { gluten: "@Gluten", lactosa: "Leche", leche: "Queso curado", huevo: "Huevos", frutos: "Frutos secos", marisco: "Gambas", pescado: "Salmón", soja: "Tofu", sesamo: "Sésamo", mostaza: "@Semillas de mostaza", apio: "Apio", sulfitos: "Vino tinto", cerdo: "Chorizo" };
 // st.diet = { tipo: "" | "vegetariana" | "vegana", evita: [alergias], modo: "adaptar" | "ocultar", asked: ya se preguntó }
 const diet = () => { const d = (A.st.diet ??= { tipo: "", evita: [] }); d.modo ??= "adaptar"; return d; };
 const dietSig = () => { const d = diet(); return `${d.modo}|${[...d.evita].sort().join(",")}`; };
