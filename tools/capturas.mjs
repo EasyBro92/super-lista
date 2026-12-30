@@ -55,7 +55,7 @@ async function more() {
   await p.fill("#cq", "pollo"); await p.waitForTimeout(800);
   await p.evaluate(() => document.querySelector("#clist .rc").click()); await p.waitForTimeout(3000);
   await shot("11-receta");
-  await p.evaluate(() => document.querySelector(".cdetail .ings").scrollIntoView()); await p.waitForTimeout(3000);
+  await p.evaluate(() => { const c = document.querySelector(".cdetail"); c.scrollTop += c.querySelector(".ings").getBoundingClientRect().top - c.getBoundingClientRect().top - 40; }); await p.waitForTimeout(3000);
   await shot("12-receta-ingredientes");
   await p.click('#sheetTabs [data-tab="plan"]'); await p.waitForTimeout(3000);
   await shot("13-menu");

@@ -41,8 +41,8 @@ function under(box) {
 function load(el, tries = 0) {
   const url = el.dataset.src; if (!url) return;
   const im = new Image(), box = el.parentElement, top = !el.classList.contains("photo-own"); im.decoding = "async";
-  // Algunos servidores (Open Food Facts) tardan mucho a ratos: a los 2 s ya se enseña lo de debajo.
-  const slow = top && !tries && box ? setTimeout(() => el.isConnected && under(box), 2000) : 0;
+  // Open Food Facts (Lidl, Carrefour, Aldi, Eroski) tarda mucho a ratos: a los 2 s ya se enseña lo de debajo.
+  const slow = top && !tries && box && /openfoodfacts/.test(url) ? setTimeout(() => el.isConnected && under(box), 2000) : 0;
   im.onload = async () => {
     await im.decode?.().catch(() => {});
     clearTimeout(slow); ok.add(url);

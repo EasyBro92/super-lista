@@ -52,7 +52,8 @@ async function saved(name, req) {
 
 // Fotos de los súpers: se guardan solo las que han llegado bien y como mucho MAX_SHOP (se van las más antiguas).
 // Pedirlas con permiso («cors») deja saber si han fallado; las tiendas que no lo dan se quedan en la memoria del navegador.
-const noCors = new Set();
+const noCors = new Set(["www.ahorramas.com", "www.compraonline.alcampo.es", "cdn-consum.aktiosdigitalservices.com", "www.dia.es",
+  "cdn.grupoelcorteingles.es", "storage.gadisline.com", "prd.an-pcm.com"]); // ya se sabe que no lo dan: se piden una sola vez
 let puts = 0;
 async function shopPhoto(req, url) {
   const c = await caches.open(SHOP), hit = await c.match(req.url);
