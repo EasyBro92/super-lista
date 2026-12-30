@@ -30,6 +30,7 @@ jobs:
           (python3 -m http.server 8000 >/dev/null 2>&1 &)
           sleep 2
           CHROME="$(command -v google-chrome || true)" node tools/capturas.mjs http://localhost:8000/ /tmp/cap
+          CHROME="$(command -v google-chrome || true)" node tools/hoja-tipo.mjs /tmp/cap
       - name: Comprobar las fotos de los súpers
         run: node tools/comprobar-fotos.mjs
       - name: Guardar en la rama «capturas»

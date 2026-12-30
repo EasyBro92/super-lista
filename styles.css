@@ -1487,6 +1487,8 @@ li.done .check{animation:checkPop .45s cubic-bezier(.34,1.56,.64,1)}
 .photo-img,.photo-own,.ph-cover,.hc-img,.hc-mosaic .photo-img{opacity:0;transition:opacity .22s ease-out}
 .photo-img.on,.photo-own.on,.ph-cover.on,.hc-img.on{opacity:1}
 .photo-own,.ph-cover,.hc-img{position:absolute;inset:0;background:center/cover no-repeat}
+.photo-own.prod{inset:5%;background-size:contain}
+.pc-i .photo-own.prod,.ie .photo-own.prod{inset:2px}
 .hc-img{background-position:var(--pos,center)}
 .photo-img.on{background-color:#fff}
 .photo:not(.ok):not(.alone):not(.bad){background:linear-gradient(110deg,#eef2ec 35%,#f9fbf8 50%,#eef2ec 65%) 0 0/220% 100%;animation:shim 1.3s linear infinite}

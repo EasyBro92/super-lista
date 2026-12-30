@@ -30,7 +30,8 @@ export async function fetchConsum() {
         format: (pd.description ?? "").replace(pd.name ?? "", "").trim(),
         price: best?.centAmount,
         unit: best?.centUnitAmount && per ? `${eur(best.centUnitAmount)} €/${per}` : "",
-        img: pd.imageURL ?? "",
+        // «imageURL» viene sin el «_001» final y así la foto no existe.
+        img: ((p.media ?? []).find((m) => m.order === 1)?.url ?? pd.imageURL ?? "").replace(/\/(\d+)(_\d+)?\.jpg(\?.*)?$/, "/$1$2.jpg").replace(/\/(\d+)\.jpg$/, "/$1_001.jpg"),
         cat,
         ean: p.ean ?? "",
         rank: 0, // el orden de Consum no es de popularidad

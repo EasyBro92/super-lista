@@ -4,7 +4,8 @@
 //  · los emojis se cambian por dibujos 3D (Fluent Emoji, licencia MIT): los del móvil cambian de un teléfono a otro
 //    y en los antiguos faltan muchos.
 import { tokens } from "./parser.js";
-import { foto } from "./fotos.js";
+import { foto } from "./tamano.js";
+import { TIPO } from "./tipo.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const css = (u) => String(u).replace(/'/g, "%27").replace(/"/g, "%22").replace(/\s/g, "%20");
@@ -22,8 +23,10 @@ export function photoLayer(url, cls = "photo-img", alt = "") {
 export function photoBox(url, emoji, label = "", extra = "") {
   url = url && foto(url);
   const own = ingImg(label), aria = url || own ? ` role="img" aria-label="${esc(label)}"` : "";
-  if (!url) return `<span class="photo alone"${aria}>${own ? photoLayer(own, "photo-own") : emo(emoji)}${extra}</span>`;
-  return `<span class="photo${ok.has(url) ? " ok" : ""}"${aria}>${own ? `<span class="photo-own" data-own="${esc(own)}"></span>` : `<span class="emo" data-emo="${esc(emoji || "🛒")}" aria-hidden="true"></span>`}${photoLayer(url)}${extra}</span>`;
+  const cls = own && !own.startsWith("img/") ? "photo-own prod" : "photo-own"; // la de un producto se ve entera, sin recortar
+  const em = `<span class="emo" data-emo="${esc(emoji || "🛒")}" aria-hidden="true"></span>`; // vacío: solo se dibuja si fallan las fotos
+  if (!url) return `<span class="photo alone${own && ok.has(own) ? " ok" : ""}"${aria}>${own ? em + photoLayer(own, cls) : emo(emoji)}${extra}</span>`;
+  return `<span class="photo${ok.has(url) ? " ok" : ""}"${aria}>${em}${own ? `<span class="${cls}" data-own="${esc(own)}"></span>` : ""}${photoLayer(url)}${extra}</span>`;
 }
 // Lo de dentro de un cuadro con la foto de una receta; si no hay (o falla), su dibujo.
 export const dishPhoto = (img, emoji, big = false) => img
@@ -41,11 +44,11 @@ function load(el, tries = 0) {
   im.onerror = () => {
     if (el.dataset.alt) { el.dataset.src = el.dataset.alt; delete el.dataset.alt; return load(el); }
     if (!tries) setTimeout(() => el.isConnected && load(el, 1), 2500);
-    const box = el.parentElement; if (!box || el.classList.contains("photo-own")) return;
+    const box = el.parentElement; if (!box) return;
     box.classList.add("bad"); box.classList.remove("has-foto");
-    const own = box.querySelector("[data-own]"), em = box.querySelector("[data-emo]");
+    const own = !el.classList.contains("photo-own") && box.querySelector("[data-own]"), em = box.querySelector("[data-emo]");
     if (own) { own.dataset.src = own.dataset.own; delete own.dataset.own; load(own, 1); }
-    if (em) { em.innerHTML = icon(em.dataset.emo); delete em.dataset.emo; }
+    else if (em) { em.innerHTML = icon(em.dataset.emo); delete em.dataset.emo; }
   };
   im.src = url;
 }
@@ -101,19 +104,21 @@ export function startImages() {
     .observe(document.body, { childList: true, subtree: true });
 }
 
-// ---------- Foto propia de cada ingrediente o producto básico ----------
-// Nombres con foto en img/ing (de Wikimedia Commons; autores en data/ingredientes-fotos.json).
+// ---------- Foto de cada ingrediente o producto básico ----------
+// Nombres con foto propia en img/ing (de Wikimedia Commons; autores en data/ingredientes-fotos.json). Los demás usan la de
+// un producto de muestra (js/tipo.js).
 const ING = "";
 const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const OWN = new Map(ING.split("|").filter(Boolean).map((n) => [tokens(n).join(" "), `img/ing/${slug(n)}.webp`]));
+const OWN = new Map(Object.entries(TIPO).map(([n, u]) => [tokens(n).join(" "), foto(/^\w+$/.test(u) ? `https://prod-mercadona.imgix.net/images/${u}.jpg?fit=crop&h=300&w=300` : u)]));
+for (const n of ING.split("|").filter(Boolean)) OWN.set(tokens(n).join(" "), `img/ing/${slug(n)}.webp`);
 const NOT_FOOD = /corporal|solar|facial|manos|oxigenada|micelar|limpiador|cosmetic|labial|ambientador|insectic/;
 const memo = new Map();
 export function ingImg(label) {
   if (!label) return null;
   if (memo.has(label)) return memo.get(label);
-  const t = tokens(label);
+  const t = tokens(label), at = label[0] === "@"; // «@Horno» es el aparato, no algo que se compre
   let r = OWN.get(t.join(" ")) ?? null;
-  if (!r && !NOT_FOOD.test(t.join(" "))) {
+  if (!r && !at && !NOT_FOOD.test(t.join(" "))) {
     // «Leche entera Hacendado» → la foto de «Leche»; «Filetes de pechuga de pollo» → «Pechuga de pollo».
     for (let n = Math.min(4, t.length); n > 0 && !r; n--) r = OWN.get(t.slice(0, n).join(" ")) ?? null;
     for (let i = 1; i < t.length - 1 && !r; i++) for (let n = Math.min(4, t.length - i); n > 1 && !r; n--) r = OWN.get(t.slice(i, i + n).join(" ")) ?? null;

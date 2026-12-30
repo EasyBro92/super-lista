@@ -2,7 +2,7 @@
 //   node tools/comprobar-fotos.mjs [cuántas por súper]
 // Necesita salir a internet: se lanza con el workflow «Capturas».
 import fs from "node:fs/promises";
-import { foto } from "../js/fotos.js";
+import { foto } from "../js/tamano.js";
 
 const N = +(process.argv[2] ?? 8), UA = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36";
 const pesa = async (u) => {

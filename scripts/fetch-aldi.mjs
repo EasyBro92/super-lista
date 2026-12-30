@@ -34,7 +34,7 @@ export async function fetchAldiOfertas() {
       out.push(product({
         name, brand, format: p.salesUnit ?? "", price: cp.priceValue,
         unit: bp ? `${eur(bp.basePriceValue)} €/${bp.basePriceScale}` : "",
-        img: img ? `${img}?wid=300&hei=300` : "", cat, rank: out.length, id: p.objectID, web: `/producto/${p.productSlug}.html`,
+        img: img ? `${img}?width=300` : "", cat, rank: out.length, id: p.objectID, web: `/producto/${p.productSlug}.html`,
         was: cp.strikePrice?.strikePriceValue ?? null,
         offer: `Folleto${cp.priceTagLabels?.promoText1 ? ` ${cp.priceTagLabels.promoText1}` : ""}`,
         offerTo: day(cp.validUntil),
