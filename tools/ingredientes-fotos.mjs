@@ -63,9 +63,11 @@ let errs = 0;
 const porNombre = new Map();
 for (const { n, q } of todo) {
   const plato = n.startsWith("+"), files = [en.get(n), es.get(n)].filter(Boolean);
-  if (plato || n.startsWith("@") || !files.length) {
-    const s = await api("commons.wikimedia.org", { action: "query", list: "search", srsearch: `${q[1]} filetype:bitmap`, srnamespace: "6", srlimit: plato ? "7" : "3" }).catch(() => { errs++; return null; });
-    files.push(...(s?.query?.search ?? []).map((x) => x.title));
+  if (plato || n.startsWith("@") || !files.length || q.length > 2) {
+    for (const t of q.slice(1)) { // cada búsqueda, corta: Commons solo da las que tienen todas las palabras
+      const s = await api("commons.wikimedia.org", { action: "query", list: "search", srsearch: `${t} filetype:bitmap`, srnamespace: "6", srlimit: plato ? "4" : "3" }).catch(() => { errs++; return null; });
+      files.push(...(s?.query?.search ?? []).map((x) => x.title));
+    }
   }
   porNombre.set(n, [...new Set(files)]);
 }
