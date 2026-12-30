@@ -22,6 +22,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - run: node tools/sonda-tmp.mjs || true
       - run: npm i --no-save playwright@1.48.2
       - name: Hacer capturas
         run: |
@@ -29,6 +30,8 @@ jobs:
           (python3 -m http.server 8000 >/dev/null 2>&1 &)
           sleep 2
           CHROME="$(command -v google-chrome || true)" node tools/capturas.mjs http://localhost:8000/ /tmp/cap
+      - name: Comprobar las fotos de los súpers
+        run: node tools/comprobar-fotos.mjs
       - name: Guardar en la rama «capturas»
         run: |
           git config user.name "super-lista-bot"

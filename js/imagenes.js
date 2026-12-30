@@ -4,6 +4,7 @@
 //  · los emojis se cambian por dibujos 3D (Fluent Emoji, licencia MIT): los del móvil cambian de un teléfono a otro
 //    y en los antiguos faltan muchos.
 import { tokens } from "./parser.js";
+import { foto } from "./fotos.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const css = (u) => String(u).replace(/'/g, "%27").replace(/"/g, "%22").replace(/\s/g, "%20");
@@ -19,6 +20,7 @@ export function photoLayer(url, cls = "photo-img", alt = "") {
 }
 // Cuadro con la foto de un producto. Debajo queda preparada la del ingrediente («Fresas») o el dibujo, por si no llega.
 export function photoBox(url, emoji, label = "", extra = "") {
+  url = url && foto(url);
   const own = ingImg(label), aria = url || own ? ` role="img" aria-label="${esc(label)}"` : "";
   if (!url) return `<span class="photo alone"${aria}>${own ? photoLayer(own, "photo-own") : emo(emoji)}${extra}</span>`;
   return `<span class="photo${ok.has(url) ? " ok" : ""}"${aria}>${own ? `<span class="photo-own" data-own="${esc(own)}"></span>` : `<span class="emo" data-emo="${esc(emoji || "🛒")}" aria-hidden="true"></span>`}${photoLayer(url)}${extra}</span>`;
