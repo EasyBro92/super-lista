@@ -1,88 +1,32 @@
 {
- "+Inicio Comunidad": [
-  "Potluck",
-  "friends dinner table",
-  "paella popular",
-  "community dinner",
-  "people eating tapas",
-  "family meal table"
- ],
  "+Bonito con tomate": [
-  "Marmitako",
-  "bonito con tomate",
-  "atún tomate",
-  "tuna tomato sauce",
-  "tonno pomodoro"
- ],
- "+Ensalada de arroz": [
-  "Insalata di riso",
-  "insalata di riso",
-  "rice salad",
-  "ensalada arroz"
- ],
- "+Curry de lentejas y boniato": [
-  "Dal",
-  "lentil curry",
-  "dal curry bowl",
-  "sweet potato curry",
-  "lentil sweet potato"
- ],
- "+Merluza al microondas con limón": [
-  "Hake",
-  "merluza limón",
-  "hake fillet lemon",
-  "merluza plancha",
-  "fish fillet lemon plate",
-  "merluza horno"
+  "Tuna",
+  "atún con tomate",
+  "thon tomate",
+  "atún encebollado",
+  "bonito tomate",
+  "tuna stew"
  ],
  "@Horno": [
-  "Convection oven",
-  "built-in oven",
-  "kitchen oven",
-  "electric oven",
-  "horno cocina"
- ],
- "@Batidora": [
-  "Blender",
-  "hand blender",
-  "stick blender",
-  "immersion blender",
-  "batidora"
- ],
- "Pimienta de Jamaica": [
-  "Allspice",
-  "allspice berries",
-  "allspice whole",
-  "piment jamaïque"
- ],
- "Zumaque": [
-  "Sumac",
-  "sumac spice",
-  "ground sumac",
-  "sumak gewürz"
- ],
- "Hojas de gelatina": [
-  "Gelatin",
-  "gelatin sheets",
-  "sheet gelatin",
-  "Blattgelatine"
+  "Kitchen stove",
+  "Backofen",
+  "oven kitchen",
+  "horno eléctrico",
+  "Einbauherd",
+  "electric cooker oven"
  ],
  "Gochujang": [
   "Gochujang",
-  "gochujang",
-  "gochujang paste",
-  "korean chili paste"
+  "고추장",
+  "gochujang jar",
+  "gochujang sauce",
+  "ssamjang"
  ],
- "Carne picada de cordero": [
-  "Ground meat",
-  "ground lamb",
-  "minced lamb",
-  "minced meat raw",
-  "hackfleisch"
- ],
- "Pasta de curry verde": [
-  "Green curry",
-  "green curry paste",
-  "curry paste"
+ "Hojas de gelatina": [
+  "Gelatin",
+  "gelatine leaves",
+  "Gelatineblätter",
+  "Gelatine Blatt",
+  "feuilles gélatine"
  ]
 }
