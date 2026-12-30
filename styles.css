@@ -1488,6 +1488,8 @@ li.done .check{animation:checkPop .45s cubic-bezier(.34,1.56,.64,1)}
 .photo-img.on,.photo-own.on,.ph-cover.on,.hc-img.on{opacity:1}
 .photo-own,.ph-cover,.hc-img{position:absolute;inset:0;background:center/cover no-repeat}
 .photo-own.prod{inset:5%;background-size:contain}
+/* La foto de muestra no es del producto de esa tienda: sin su logo mientras no llegue la buena. */
+.photo-own.prod.on~.slogo{display:none}
 .pc-i .photo-own.prod,.ie .photo-own.prod{inset:2px}
 .hc-img{background-position:var(--pos,center)}
 .photo-img.on{background-color:#fff}

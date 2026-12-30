@@ -1,13 +1,13 @@
 // Una foto de muestra para cada producto básico o ingrediente («Fresas», «Harina»), sacada de los catálogos de los súpers.
 // La app la enseña cuando el súper de la lista no tiene ese producto en su catálogo, en vez de un dibujo.
-//   node tools/fotos-tipo.mjs            → js/tipo.js (mantiene las ya elegidas que sigan en venta y cambia las demás)
-//   node tools/fotos-tipo.mjs --todas    → vuelve a elegirlas todas
+//   node tools/muestra.mjs            → js/tipo.js (mantiene las ya elegidas que sigan en venta y cambia las demás)
+//   node tools/muestra.mjs --todas    → vuelve a elegirlas todas
 // Se prefieren productos sin marca o de marcas que están en todas partes; las marcas de la casa, solo si no hay otra cosa.
 import fs from "node:fs/promises";
 import { indexCatalog, search, tokens, norm, guess } from "../js/parser.js";
 import { BASICS } from "../js/basics.js";
 
-const FIJAS = JSON.parse(await fs.readFile("tools/fotos-tipo.json", "utf8")); // elegidas a mano: nombre → texto que buscar, o "" si es mejor el dibujo
+const FIJAS = JSON.parse(await fs.readFile("tools/muestra.json", "utf8")); // elegidas a mano: nombre → texto que buscar, o "" si es mejor el dibujo
 const CASA = /\b(hacendado|deliplus|bosque verde|compy|auchan|alcampo|producto economico|cosmia|ifa|eliges|sabe|unnia|gadis|alipende|ahorramas|el corte ingles|special line|aliada|hipercor|la despensa|veckia|eroski|seleqtia|dia|consum|carrefour)\b/;
 const PEGA = /\b(pack|sabor|infantil|bebe|mini|light|sin gluten|ecologic[oa]s?|bio|gourmet)\b/;
 const FRESCO = new Set(["Frutas y verduras", "Carne", "Pescado"]);
@@ -39,6 +39,6 @@ for (const n of [...nombres.values()].sort((a, b) => a.localeCompare(b, "es"))) 
   const m = elegir(n); if (!m) continue;
   out[n] = corta(m.p.img); info[n] = `${m.p.n} · ${m.s}`; nuevas++;
 }
-await fs.writeFile("js/tipo.js", `// Foto de muestra de cada producto básico (lo escribe tools/fotos-tipo.mjs): si no es una dirección, es una foto de Mercadona.\nexport const TIPO = ${JSON.stringify(out, null, 0).replace(/","/g, '",\n"')};\n`);
+await fs.writeFile("js/tipo.js", `// Foto de muestra de cada producto básico (lo escribe tools/muestra.mjs): si no es una dirección, es una foto de Mercadona.\nexport const TIPO = ${JSON.stringify(out, null, 0).replace(/","/g, '",\n"')};\n`);
 console.log(`${Object.keys(out).length} de ${nombres.size} con foto, ${nuevas} nuevas`);
 if (process.argv.includes("--ver")) for (const [n, x] of Object.entries(info)) console.log(`${n} → ${x}`);

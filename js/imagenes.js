@@ -115,7 +115,7 @@ export function startImages() {
 // ---------- Foto de cada ingrediente o producto básico ----------
 // Nombres con foto propia en img/ing (de Wikimedia Commons; autores en data/ingredientes-fotos.json). Los demás usan la de
 // un producto de muestra (js/tipo.js).
-const ING = "@Freidora de aire|@Fuego|@Gluten|@Microondas|@Robot de cocina|@Sandwichera|@Semillas de mostaza|@Tostadora|@Wok|Ajo en polvo|Alga nori|Almidón de yuca|Anís estrellado|Arroz arborio|Azafrán|Bizcochos de soletilla|Brotes de soja|Bulgur|Cebolla morada|Chipotle|Edamame|Garam masala|Grelos|Laurel|Limones en conserva|Pan de hamburguesa|Pasta de soja picante|Pimienta de Sichuan|Pimientos de padrón|Rabo de toro|Salsa de pescado|Tahini|Varitas de merluza|Wasabi";
+const ING = "@Batidora|@Freidora de aire|@Fuego|@Gluten|@Microondas|@Robot de cocina|@Sandwichera|@Semillas de mostaza|@Tostadora|@Wok|Ajo en polvo|Alga nori|Almidón de yuca|Anís estrellado|Arroz arborio|Azafrán|Bizcochos de soletilla|Brotes de soja|Bulgur|Carne picada de cordero|Cebolla morada|Chipotle|Edamame|Garam masala|Grelos|Laurel|Limones en conserva|Pan de hamburguesa|Pasta de curry verde|Pasta de soja picante|Pimienta de Jamaica|Pimienta de Sichuan|Pimientos de padrón|Rabo de toro|Salsa de pescado|Tahini|Varitas de merluza|Wasabi|Zumaque";
 const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const OWN = new Map(Object.entries(TIPO).map(([n, u]) => [tokens(n).join(" "), foto(/^\w+$/.test(u) ? `https://prod-mercadona.imgix.net/images/${u}.jpg?fit=crop&h=300&w=300` : u)]));
 for (const n of ING.split("|").filter(Boolean)) OWN.set(tokens(n).join(" "), `img/ing/${slug(n)}.webp`);

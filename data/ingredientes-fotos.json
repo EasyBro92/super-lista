@@ -1,4 +1,10 @@
 {
+ "@Batidora": {
+  "img": "img/ing/batidora.webp",
+  "autor": "Schekinov Alexey Victorovich",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B8%D0%BA%D1%81%D0%B5%D1%80_%D0%94%D0%9E%D0%9C%D0%9E%D0%A2%D0%95%D0%9A.jpg"
+ },
  "@Freidora de aire": {
   "img": "img/ing/freidora-de-aire.webp",
   "autor": "Djsgmnd",
@@ -107,6 +113,12 @@
   "licencia": "CC BY-SA 3.0",
   "fuente": "https://commons.wikimedia.org/wiki/File:Bulgur2.jpg"
  },
+ "Carne picada de cordero": {
+  "img": "img/ing/carne-picada-de-cordero.webp",
+  "autor": "No machine-readable author provided. Rainer Zenz assumed (based on copyright cla",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Hackfleisch-1.jpg"
+ },
  "Cebolla morada": {
   "img": "img/ing/cebolla-morada.webp",
   "autor": "Svklimkin",
@@ -155,11 +167,23 @@
   "licencia": "CC BY 2.0",
   "fuente": "https://commons.wikimedia.org/wiki/File:Sesame_seed_hamburger_buns.jpg"
  },
+ "Pasta de curry verde": {
+  "img": "img/ing/pasta-de-curry-verde.webp",
+  "autor": "Takeaway",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_and_roti.jpg"
+ },
  "Pasta de soja picante": {
   "img": "img/ing/pasta-de-soja-picante.webp",
   "autor": "Badagnani",
   "licencia": "CC BY 3.0",
   "fuente": "https://commons.wikimedia.org/wiki/File:Doubanjiang.jpg"
+ },
+ "Pimienta de Jamaica": {
+  "img": "img/ing/pimienta-de-jamaica.webp",
+  "autor": "Jonathunder",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:AllspiceBowl.JPG"
  },
  "Pimienta de Sichuan": {
   "img": "img/ing/pimienta-de-sichuan.webp",
@@ -202,5 +226,11 @@
   "autor": "https://publicdomainq.net/wasabi-japanese-horseradish-0000353/",
   "licencia": "CC0",
   "fuente": "https://commons.wikimedia.org/wiki/File:Wasabi_002.jpg"
+ },
+ "Zumaque": {
+  "img": "img/ing/zumaque.webp",
+  "autor": "User:Webaware",
+  "licencia": "CC BY-SA 3.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sumac.jpg"
  }
 }

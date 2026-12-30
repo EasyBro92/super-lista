@@ -1,4 +1,4 @@
-// Foto de muestra de cada producto básico (lo escribe tools/fotos-tipo.mjs): si no es una dirección, es una foto de Mercadona.
+// Foto de muestra de cada producto básico (lo escribe tools/muestra.mjs): si no es una dirección, es una foto de Mercadona.
 export const TIPO = {"Aceite de girasol":"https://storage.gadisline.com/catalog/949d9046-595f-486a-8363-27b7909e71b6",
 "Aceite de oliva":"218712ed55645f7f5a0eb8f40d96aea0",
 "Aceite de sésamo":"https://www.ahorramas.com/dw/image/v2/BFNH_PRD/on/demandware.static/-/Sites-ahorramas-master/default/dwa850927c/Assets/031345_C1C1/large/e/7/b/c/e7bc76c10e44c45f3c045784f4f0f1f12745553c_031345_C1C1.jpg?sw=300&sh=300&sm=fit",
