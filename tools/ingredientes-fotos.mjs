@@ -8,12 +8,20 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const LIBRE = /^(cc0|public domain|pd|cc by(-sa)? [\d.]+|cc by(-sa)?|attribution|gfdl)/i;
 const strip = (h) => String(h ?? "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
+// Si el servidor pide calma (429), se espera lo que diga y todas las descargas van más despacio.
+const T0 = Date.now(), TOPE = +(process.env.MINUTOS ?? 12) * 6e4; // pasado este tiempo se guarda lo que haya
+const fin = () => Date.now() - T0 > TOPE;
+const cuenta = {};
+let calma = 0, ritmo = 80;
 async function get(u) {
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 4 && !fin(); i++) {
+    while (Date.now() < calma) await wait(calma - Date.now() + 20);
     const r = await fetch(u, { headers: { "User-Agent": UA } }).catch(() => null);
-    if (r?.ok) return r;
+    const k = r?.status ?? "red"; cuenta[k] = (cuenta[k] ?? 0) + 1;
+    if (r?.ok) { await wait(ritmo); return r; }
     if (r && ![429, 500, 502, 503].includes(r.status)) return r;
-    await wait(2000 * (i + 1));
+    if (r?.status === 429) { ritmo = Math.min(ritmo + 60, 700); calma = Date.now() + Math.min(20, +(r.headers.get("retry-after") ?? 0) || 3) * 1000; }
+    await wait(700 * (i + 1));
   }
   return null;
 }
@@ -36,44 +44,7 @@ async function pageImage(host, title) {
   return n ? `File:${n.replace(/_/g, " ")}` : null;
 }
 
-const busq = JSON.parse(await fs.readFile("tools/ingredientes-busquedas.json", "utf8"));
-const only = process.argv[2] ? new Set(process.argv[2].split("|")) : null;
-const todo = Object.entries(busq).map(([n, q], i) => ({ i, n, q })).filter((x) => !only || only.has(x.n));
 await fs.mkdir("out/cand", { recursive: true });
-const res = [];
-let k = 0, errs = 0;
-async function worker() {
-  while (k < todo.length) {
-    const { i, n, q } = todo[k++];
-    const files = [];
-    try {
-      const plato = n.startsWith("+");
-      const max = plato ? 14 : 7;
-      const [en, es, s1] = await Promise.all([
-        pageImage("en.wikipedia.org", q[0]).catch(() => null),
-        plato ? null : pageImage("es.wikipedia.org", n.replace(/^@/, "")).catch(() => null),
-        api("commons.wikimedia.org", { action: "query", list: "search", srsearch: `${q[1]} filetype:bitmap`, srnamespace: "6", srlimit: String(max) }),
-      ]);
-      const hits = (s1.query?.search ?? []).map((s) => s.title);
-      files.push(...hits.slice(0, 2), ...[en, es].filter(Boolean), ...hits.slice(2));
-      const uniq = [...new Set(files)].slice(0, max + 1);
-      const d = uniq.length ? await api("commons.wikimedia.org", { action: "query", titles: uniq.join("|"), prop: "imageinfo", iiprop: "url|extmetadata|size", iiurlwidth: plato ? 960 : 330 }) : {};
-      const c = (d.query?.pages ?? []).map(info).filter(Boolean).sort((a, b) => uniq.indexOf(a.file) - uniq.indexOf(b.file));
-      for (const [j, x] of c.entries()) {
-        const r = await get(x.thumb);
-        if (r?.ok) { x.local = `${i}-${j}.${/\.png/i.test(x.thumb) ? "png" : "jpg"}`; await fs.writeFile(`out/cand/${x.local}`, Buffer.from(await r.arrayBuffer())); }
-        else errs++;
-        await wait(60);
-      }
-      res.push({ i, n, c: c.filter((x) => x.local) });
-    } catch (e) { errs++; res.push({ i, n, c: [], error: String(e.message ?? e) }); }
-    if (res.length % 25 === 0) console.log(`${res.length}/${todo.length}, fallos ${errs}`);
-  }
-}
-await Promise.all(Array.from({ length: 4 }, worker));
-res.sort((a, b) => a.i - b.i);
-await fs.writeFile("out/cand/candidatas.json", JSON.stringify(res, null, 1));
-
 // De paso: qué hosts de fotos de las tiendas dejan guardarlas en el móvil (CORS) y cuánto pesan a distintos tamaños.
 const hosts = [];
 for (const f of await fs.readdir("data/stores").catch(() => [])) {
@@ -94,4 +65,43 @@ for (const f of await fs.readdir("data/stores").catch(() => [])) {
   }
 }
 await fs.writeFile("out/cand/hosts.json", JSON.stringify(hosts, null, 1));
-console.log(`${res.reduce((s, r) => s + r.c.length, 0)} fotos de ${res.length} nombres, ${errs} fallos`);
+
+const busq = JSON.parse(await fs.readFile("tools/ingredientes-busquedas.json", "utf8"));
+const only = process.env.SOLO ? new Set(process.env.SOLO.split("|")) : null;
+const todo = Object.entries(busq).map(([n, q], i) => ({ i, n, q })).filter((x) => !only || only.has(x.n));
+await fs.mkdir("out/cand", { recursive: true });
+const res = [];
+let k = 0, errs = 0;
+async function worker() {
+  while (k < todo.length && !fin()) {
+    const { i, n, q } = todo[k++];
+    const files = [];
+    try {
+      const plato = n.startsWith("+");
+      const max = plato ? 12 : 5;
+      const [en, es, s1] = await Promise.all([
+        pageImage("en.wikipedia.org", q[0]).catch(() => null),
+        plato ? null : pageImage("es.wikipedia.org", n.replace(/^@/, "")).catch(() => null),
+        api("commons.wikimedia.org", { action: "query", list: "search", srsearch: `${q[1]} filetype:bitmap`, srnamespace: "6", srlimit: String(max) }),
+      ]);
+      const hits = (s1.query?.search ?? []).map((s) => s.title);
+      files.push(...hits.slice(0, 2), ...[en, es].filter(Boolean), ...hits.slice(2));
+      const uniq = [...new Set(files)].slice(0, max + 1);
+      const d = uniq.length ? await api("commons.wikimedia.org", { action: "query", titles: uniq.join("|"), prop: "imageinfo", iiprop: "url|extmetadata|size", iiurlwidth: plato ? 960 : 330 }) : {};
+      const c = (d.query?.pages ?? []).map(info).filter(Boolean).sort((a, b) => uniq.indexOf(a.file) - uniq.indexOf(b.file));
+      for (const [j, x] of c.entries()) {
+        const r = await get(x.thumb);
+        if (r?.ok) { x.local = `${i}-${j}.${/\.png/i.test(x.thumb) ? "png" : "jpg"}`; await fs.writeFile(`out/cand/${x.local}`, Buffer.from(await r.arrayBuffer())); }
+        else errs++;
+        await wait(60);
+      }
+      res.push({ i, n, c: c.filter((x) => x.local) });
+    } catch (e) { errs++; res.push({ i, n, c: [], error: String(e.message ?? e) }); }
+    if (res.length % 25 === 0) console.log(`${res.length}/${todo.length}, fallos ${errs}`, JSON.stringify(cuenta), ritmo);
+  }
+}
+await Promise.all(Array.from({ length: 3 }, worker));
+res.sort((a, b) => a.i - b.i);
+await fs.writeFile("out/cand/candidatas.json", JSON.stringify(res, null, 1));
+
+console.log(`${res.reduce((s, r) => s + r.c.length, 0)} fotos de ${res.length} nombres, ${errs} fallos`, JSON.stringify(cuenta), `${Math.round((Date.now() - T0) / 1000)} s`);
