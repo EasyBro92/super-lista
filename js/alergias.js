@@ -44,9 +44,16 @@ export const ALLER = new Map(ALLERGENS.map((a) => [a[0], a]));
 const IMPLIES = { leche: ["lactosa"] };
 
 // Alérgenos que lleva un ingrediente o producto por su nombre.
+const known = new Map();
 export function allergensOf(name) {
-  const t = norm(name);
-  return ALLERGENS.filter(([, , , , re, free]) => re.test(t) && !(free && free.test(t))).map((a) => a[0]);
+  let a = known.get(name);
+  if (!a) {
+    const t = norm(name);
+    a = ALLERGENS.filter(([, , , , re, free]) => re.test(t) && !(free && free.test(t))).map((x) => x[0]);
+    if (known.size > 2000) known.clear();
+    known.set(name, a);
+  }
+  return a.slice();
 }
 // Lo que la persona no puede tomar, con lo que eso implica.
 export function avoidSet(evita = []) {

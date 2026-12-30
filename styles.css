@@ -1,4 +1,6 @@
 /* Una columna tipo app: cabecera con lista y súper, secciones por pasillo, barra de dictado fija abajo */
+@font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage.woff2) format("woff2");font-weight:600 800;font-display:swap}
 :root{
   --bg:#f5f7f2; --surface:#ffffff; --fg:#1d2a22; --muted:#66756b; --line:#e2e8df;
   --accent:#1f7a4d; --accent-ink:#ffffff; --accent-soft:#e3f1e8; --done:#a5b0a8; --warn:#b4532a;
@@ -269,9 +271,9 @@ input,textarea{-webkit-touch-callout:default;-webkit-user-select:text;user-selec
 .pc{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 12px 7px 9px;font:600 .85rem var(--body);cursor:pointer;color:var(--fg)}
 .pc[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .sheet.cooking .empty{margin-top:24px;padding-inline:8px}
-.re.has-foto{background:center/cover no-repeat;color:transparent;font-size:0}
+.re.has-foto{background:center/cover no-repeat}
 .hero{margin:0;display:flex;flex-direction:column;gap:4px}
-.hero-img{display:block;width:100%;aspect-ratio:16/10;border-radius:16px;background:var(--accent-soft) center/cover no-repeat}
+.hero-img{display:grid;place-items:center;font-size:64px;position:relative;overflow:hidden;width:100%;aspect-ratio:16/10;border-radius:16px;background:var(--accent-soft) center/cover no-repeat}
 .hero figcaption{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
 .hero figcaption a{color:inherit}
 .cdetail>*,.clist>*,.pgrid>*{flex:none}
@@ -333,7 +335,7 @@ body.shop .thumb .slogo{width:22px;height:22px}
 .pickbar{display:flex;justify-content:space-between;align-items:center;gap:10px;border:2px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:8px 12px;font-size:.9rem}
 .ideas-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}
 .ideas-pills .ideas-mo{margin-top:0}
-.idea-ph{display:grid;place-items:center;font-size:44px}
+.idea-ph{position:relative;overflow:hidden;display:grid;place-items:center;font-size:44px}
 
 /* Raciones y «Al menú» en la receta */
 .rtools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -639,7 +641,7 @@ body.home .wrap{padding-bottom:110px}
 .intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);transition:opacity .3s}
 .intro.out{opacity:0;pointer-events:none}
 .intro svg{width:min(42vw,190px);height:auto}
-.intro *{animation-duration:3.6s;animation-fill-mode:both;animation-iteration-count:1}
+.intro *{animation-duration:1.9s;animation-fill-mode:both;animation-iteration-count:1}
 .intro .i-cz{animation-name:i-cz}
 @keyframes i-cz{0%,8%{transform:translate(-193.5px,-299.3px) scale(1.818);animation-timing-function:ease-in-out}20%,100%{transform:none}}
 .intro .i-px{animation-name:i-px;animation-timing-function:linear}
@@ -825,7 +827,6 @@ body.home .wrap{padding-bottom:110px}
 .mtype small{font-size:.78rem;line-height:1.35;color:var(--muted)}
 .mtype:active{transform:scale(.98)}
 .mt-e{font-size:1.7rem;line-height:1;margin-bottom:4px}
-@media (prefers-color-scheme: dark){.mtype,.ghero{background:hsl(var(--h) 25% 16%)}}
 .pday-h{margin:14px 2px 2px;font:800 1.05rem var(--display);display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pday-h span{font:500 .78rem var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
 .pslot{font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
@@ -835,6 +836,7 @@ body.home .wrap{padding-bottom:110px}
 .ghero div{display:flex;flex-direction:column;gap:3px}
 .ghero b{font:800 1.15rem var(--display)}
 .ghero small{font-size:.85rem;color:var(--muted);line-height:1.35}
+@media (prefers-color-scheme: dark){.mtype,.ghero{background:hsl(var(--h) 25% 16%)}}
 .gopts{display:flex;flex-direction:column;gap:10px;margin-top:4px}
 .gopts .seg{grid-template-columns:repeat(3,1fr)}
 .gslots{display:flex;gap:6px;flex-wrap:wrap}
@@ -1156,7 +1158,7 @@ body.shop .lres[hidden]{display:none}
 .stars.big button{font-size:42px}
 .rnote{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:inherit;font-size:.92rem;padding:10px 12px;resize:vertical}
 .donescr{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:8px 0 16px}
-.done-ph{width:180px;height:180px;border-radius:50%;background:center/cover no-repeat;box-shadow:0 8px 24px rgb(0 0 0 / .18);border:5px solid var(--surface)}
+.done-ph{position:relative;overflow:hidden;display:grid;place-items:center;font-size:64px;width:180px;height:180px;border-radius:50%;background:center/cover no-repeat;box-shadow:0 8px 24px rgb(0 0 0 / .18);border:5px solid var(--surface)}
 .done-art{font-size:90px;line-height:1}
 .donescr h2{margin:6px 0 0;font:800 1.7rem var(--display)}
 .done-sub{margin:0;color:var(--muted)}
@@ -1383,7 +1385,7 @@ body.has-items #ideas, body.shop #deals, body.shop #ideas{display:none!important
 .tw-res{display:grid;grid-template-columns:1fr 1fr;gap:12px;animation:bubIn .4s .1s cubic-bezier(.32,.72,0,1) both}
 .tw-card{display:flex;flex-direction:column;gap:6px;border:0;background:none;padding:0;text-align:left;color:var(--fg);cursor:pointer;min-width:0}
 .tw-card:active{transform:scale(.97)}
-.tw-ph{position:relative;display:block;aspect-ratio:1;border-radius:18px;background:center/cover no-repeat;box-shadow:0 3px 12px rgb(0 0 0 / .12)}
+.tw-ph{position:relative;overflow:hidden;display:grid;place-items:center;font-size:3rem;aspect-ratio:1;border-radius:18px;background:center/cover no-repeat;box-shadow:0 3px 12px rgb(0 0 0 / .12)}
 .tw-ph.noph{display:grid;place-items:center;background:hsl(var(--h) 70% 88%)}
 .tw-ph.noph i{font-style:normal;font-size:3rem}
 .tw-badge{position:absolute;left:7px;bottom:7px;background:rgb(0 0 0 / .68);color:#fff;border-radius:999px;padding:3px 9px;font:700 .74rem var(--body)}
@@ -1479,3 +1481,63 @@ li.done .check{animation:checkPop .45s cubic-bezier(.34,1.56,.64,1)}
 .sheet[data-sec]{height:100vh;height:100dvh;margin:0 auto;border-radius:0;box-shadow:none}
 .sheet[data-sec] .sheet-in{padding-top:calc(env(safe-area-inset-top,0px) + 10px)}
 .sheet[data-sec]::backdrop{background:var(--bg)}
+
+/* ---------- Fotos y dibujos (js/imagenes.js) ---------- */
+/* Capas de foto: entran suaves cuando han llegado; mientras, un fondo claro. */
+.photo-img,.photo-own,.ph-cover,.hc-img,.hc-mosaic .photo-img{opacity:0;transition:opacity .22s ease-out}
+.photo-img.on,.photo-own.on,.ph-cover.on,.hc-img.on{opacity:1}
+.photo-own,.ph-cover,.hc-img{position:absolute;inset:0;background:center/cover no-repeat}
+.hc-img{background-position:var(--pos,center)}
+.photo-img.on{background-color:#fff}
+.photo:not(.ok):not(.alone):not(.bad){background:linear-gradient(110deg,#eef2ec 35%,#f9fbf8 50%,#eef2ec 65%) 0 0/220% 100%;animation:shim 1.3s linear infinite}
+@keyframes shim{from{background-position:120% 0}to{background-position:-100% 0}}
+.photo.alone,.photo.bad{background:#fff;overflow:hidden}
+.re{position:relative;overflow:hidden}
+.re .emo,.idea-ph .emo,.hero-img .emo,.done-ph .emo,.tw-ph .emo{line-height:1}
+/* Dibujos 3D en lugar de los emojis */
+img.e3{display:inline-block;width:1.22em;height:1.22em;max-width:none;object-fit:contain;vertical-align:-.26em;pointer-events:none;flex:none;border-radius:0;background:none;font-size:inherit}
+.emo{line-height:1}
+.emo>img.e3{vertical-align:middle}
+.tabbar img.e3{width:26px;height:26px;vertical-align:middle}
+@media (prefers-reduced-motion: reduce){.photo:not(.ok){animation:none!important}}
+/* Todos los cuadros con foto o dibujo centrado */
+.photo.alone{width:100%;height:100%}
+.gt-ph .photo.alone,.deal-ph .photo.alone,.alt-ph .photo.alone{position:absolute;inset:0;width:auto;height:auto}
+.tg-e.ph .photo{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.tg-e.ph .photo-img{inset:4px}
+.tg-e.ph .emo{font-size:2.2rem}
+.ie{width:40px;height:40px;border-radius:10px;overflow:hidden;display:grid;place-items:center;font-size:24px;background:#fff}
+.ie .photo{border-radius:inherit;overflow:hidden}
+.ing{padding:8px 12px}
+.pc{padding:4px 12px 4px 4px;min-height:40px}
+.pc-i{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;overflow:hidden;background:#fff;font-size:19px;vertical-align:middle}
+.pc-i .photo{border-radius:50%;overflow:hidden}
+.pexpbox .pc-i{margin-right:8px}
+.fav .photo.alone .emo{width:auto;height:auto;background:none}
+.aq-img:not(.on){background:linear-gradient(135deg,hsl(var(--h) 22% 58%),hsl(var(--h) 26% 40%))}
+.hc-mosaic span{padding:0}
+.hc-mosaic>span{position:relative;overflow:hidden}
+.hc-mosaic .photo-img{position:absolute;inset:8px;border-radius:0}
+.cend{height:1px}
+/* Al abrir una ventana el foco va al título (antes marcaba la ruedita con un círculo) */
+#sheetTitle:focus{outline:none}
+.rfav{display:grid;place-items:center;color:#3c4a41}
+.rfav svg{width:19px;height:19px}
+.hero .rfav svg{width:23px;height:23px}
+.tg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Menús ya hechos, con la foto de un plato */
+.mtype{padding:0 0 12px;overflow:hidden;gap:3px}
+.mtype b,.mtype small{padding-inline:12px}
+.mtype b{margin-top:7px}
+.mt-ph{position:relative;display:grid;place-items:center;width:100%;height:92px;overflow:hidden;font-size:2.4rem}
+.mt-ph>.emo+.ph-cover~.mt-e,.mt-ph .mt-e{position:absolute;left:8px;bottom:8px;margin:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:rgb(255 255 255 / .94);box-shadow:0 1px 4px rgb(0 0 0 / .25)}
+/* Alergias y aparatos, con foto */
+.dbtn .dph{position:relative;display:block;width:100%;height:auto;aspect-ratio:1.5;border-radius:12px;overflow:hidden;margin-bottom:6px;font-size:2rem;background:#fff}
+.dph .photo{position:absolute;inset:0}
+
+/* ---------- Móviles estrechos (360 px): que no se corte ningún botón ---------- */
+.bfoot>span{flex:1 1 auto;min-width:0}
+.bfoot>.btn{flex-shrink:0}
+.bfoot:has(.btn+.btn) .btn{min-width:0;flex-shrink:1}
+input:placeholder-shown{text-overflow:ellipsis}
+@media (max-width:400px){.sum-store{max-width:50%;gap:5px;padding-right:6px;font-size:.8rem}.bfoot{gap:8px}.bfoot .btn{padding-inline:14px}.bfoot:has(.btn+.btn) .btn{padding-inline:11px;font-size:.92rem}}

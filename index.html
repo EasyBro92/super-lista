@@ -40,21 +40,42 @@
 <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/dark-1260x2736.png">
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/light-1320x2868.png">
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/dark-1320x2868.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<!-- Todo el código se pide a la vez, en vez de en cadena -->
+<link rel="modulepreload" href="js/app.js">
+<link rel="modulepreload" href="js/parser.js">
+<link rel="modulepreload" href="js/basics.js">
+<link rel="modulepreload" href="js/cocina.js">
+<link rel="modulepreload" href="js/nutricion.js">
+<link rel="modulepreload" href="js/alergias.js">
+<link rel="modulepreload" href="js/comunidad.js">
+<link rel="modulepreload" href="js/sync.js">
+<link rel="modulepreload" href="js/config.js">
+<link rel="modulepreload" href="js/fotos.js">
+<link rel="modulepreload" href="js/coste.js">
+<link rel="modulepreload" href="js/barcode.js">
+<link rel="modulepreload" href="js/ticket.js">
+<link rel="modulepreload" href="js/ficha.js">
+<link rel="modulepreload" href="js/datos.js">
+<link rel="modulepreload" href="js/imagenes.js">
+<link rel="modulepreload" href="js/gestos.js">
+<link rel="modulepreload" href="js/instalar.js">
+<link rel="modulepreload" href="js/enviar.js">
+<link rel="preconnect" href="https://prod-mercadona.imgix.net">
 </head>
 <body>
 <div class="intro" id="intro" role="img" aria-label="Super Lista"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><clipPath id="introClip"><rect width="512" height="512" rx="112"/></clipPath></defs><rect width="512" height="512" rx="112" fill="#1f7a4d"/><g clip-path="url(#introClip)"><g class="i-cz"><g transform="translate(300,400)"><g class="i-cx"><g class="i-ct"><g transform="scale(.55) translate(-352,-428)"><path d="M118 150h40l38 178a28 28 0 0 0 27 22h139a28 28 0 0 0 27-21l30-121H176" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><circle cx="232" cy="404" r="24" fill="#fff"/><circle cx="352" cy="404" r="24" fill="#fff"/><path class="i-ck" d="M232 252l38 36 70-74" fill="none" stroke="#bfe8cf" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></g></g><g transform="translate(100,400)"><g class="i-px"><g class="i-pf"><g transform="translate(0,-92)"><g class="i-l2"><path d="M0 0 L0 92" stroke="#fff" stroke-width="19" stroke-linecap="round"/></g></g><g transform="translate(0,-92)"><g class="i-l1"><path d="M0 0 L0 92" stroke="#fff" stroke-width="19" stroke-linecap="round"/></g></g><path d="M0 -92 L0 -166" stroke="#fff" stroke-width="19" stroke-linecap="round"/><circle cx="2" cy="-202" r="23" fill="#fff"/><g transform="translate(0,-148)"><g class="i-ar"><path d="M0 0 L66 -4" stroke="#fff" stroke-width="19" stroke-linecap="round"/></g></g></g></g></g><g transform="translate(294,303)"><g class="i-kf"><path transform="scale(.55) translate(-286,-251)" d="M232 252l38 36 70-74" fill="none" stroke="#bfe8cf" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg></div>
 <script>
-// Animación del logo al abrir la app: una vez por sesión, se salta tocando y no sale con «reducir movimiento».
+// Animación del logo: la primera vez que abres la app cada día; se salta tocando y no sale con «reducir movimiento».
 (() => {
-  const el = document.getElementById("intro");
-  let seen = false; try { seen = sessionStorage.getItem("superlista.intro") === "1"; sessionStorage.setItem("superlista.intro", "1"); } catch {}
+  const el = document.getElementById("intro"), KEY = "superlista.intro", hoy = new Date().toDateString();
+  let seen = false; try { seen = localStorage.getItem(KEY) === hoy; localStorage.setItem(KEY, hoy); } catch {}
   if (seen || matchMedia("(prefers-reduced-motion: reduce)").matches) { el.remove(); return; }
-  const end = () => { if (!el.isConnected) return; el.classList.add("out"); setTimeout(() => el.remove(), 320); };
+  const end = () => { if (!el.isConnected) return; el.classList.add("out"); setTimeout(() => el.remove(), 240); };
   el.addEventListener("click", end);
-  setTimeout(end, 3300);
+  setTimeout(end, 1750);
 })();
 </script>
 <div class="wrap">
@@ -128,12 +149,12 @@
     </form>
   </div>
   <nav class="tabbar" id="tabbar" aria-label="Secciones">
-    <button type="button" data-tab="home" aria-current="page"><span aria-hidden="true">✨</span>Inicio</button>
-    <button type="button" data-tab="list"><span aria-hidden="true">🛒</span>Lista</button>
-    <button type="button" data-tab="recipes"><span aria-hidden="true">🍳</span>Recetas</button>
-    <button type="button" data-tab="plan"><span aria-hidden="true">📅</span>Menú</button>
-    <button type="button" data-tab="pantry"><span aria-hidden="true">🏠</span>En casa</button>
-    <button type="button" data-tab="history"><span aria-hidden="true">🧾</span>Compras</button>
+    <button type="button" data-tab="home" aria-current="page"><span aria-hidden="true"><img class="e3" src="img/emo/2728.webp" alt="" width="26" height="26" draggable="false"></span>Inicio</button>
+    <button type="button" data-tab="list"><span aria-hidden="true"><img class="e3" src="img/emo/1f6d2.webp" alt="" width="26" height="26" draggable="false"></span>Lista</button>
+    <button type="button" data-tab="recipes"><span aria-hidden="true"><img class="e3" src="img/emo/1f373.webp" alt="" width="26" height="26" draggable="false"></span>Recetas</button>
+    <button type="button" data-tab="plan"><span aria-hidden="true"><img class="e3" src="img/emo/1f4c5.webp" alt="" width="26" height="26" draggable="false"></span>Menú</button>
+    <button type="button" data-tab="pantry"><span aria-hidden="true"><img class="e3" src="img/emo/1f3e0.webp" alt="" width="26" height="26" draggable="false"></span>En casa</button>
+    <button type="button" data-tab="history"><span aria-hidden="true"><img class="e3" src="img/emo/1f9fe.webp" alt="" width="26" height="26" draggable="false"></span>Compras</button>
   </nav>
 </div>
 
@@ -141,7 +162,7 @@
   <div class="sheet-in">
     <div class="grab" aria-hidden="true"></div>
     <div class="sheet-head">
-      <h2 id="sheetTitle"></h2>
+      <h2 id="sheetTitle" tabindex="-1" autofocus></h2>
       <button type="button" class="icon gear" id="sheetGear" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <button class="icon" type="button" id="sheetClose" aria-label="Cerrar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>

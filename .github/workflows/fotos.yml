@@ -63,6 +63,7 @@ jobs:
               im.save(f, "JPEG", quality=74, optimize=True, progressive=True)
               print(f, os.path.getsize(f) // 1024, "KB")
           PY
+          python3 tools/minis.py
       - name: Guardar fotos elegidas
         if: steps.modo.outputs.modo == 'final'
         run: |
