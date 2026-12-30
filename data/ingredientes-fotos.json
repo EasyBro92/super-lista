@@ -23,6 +23,12 @@
   "licencia": "CC BY-SA 4.0",
   "fuente": "https://commons.wikimedia.org/wiki/File:Vehn%C3%A4pelto_6.jpg"
  },
+ "@Horno": {
+  "img": "img/ing/horno.webp",
+  "autor": "Flickr.com user \"FotoDawg\"",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Freshly_baked_bread_loaves.jpg"
+ },
  "@Microondas": {
   "img": "img/ing/microondas.webp",
   "autor": "Mrbeastmodeallday",
