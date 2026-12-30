@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "candidatas o final"
+        description: "candidatas, ingredientes o final"
         required: true
         default: "candidatas"
   push:
@@ -34,9 +34,11 @@ jobs:
           if [ -z "$m" ]; then if [ -f tools/fotos-eleccion.json ]; then m=final; else m=candidatas; fi; fi
           echo "modo=$m" >> "$GITHUB_OUTPUT"
       - name: Buscar fotos
-        run: node tools/fotos-recetas.mjs ${{ steps.modo.outputs.modo }}
+        run: |
+          if [ "${{ steps.modo.outputs.modo }}" = "ingredientes" ]; then node tools/ingredientes-fotos.mjs
+          else node tools/fotos-recetas.mjs ${{ steps.modo.outputs.modo }}; fi
       - name: Guardar candidatas en su rama
-        if: steps.modo.outputs.modo == 'candidatas'
+        if: steps.modo.outputs.modo != 'final'
         run: |
           git config user.name "super-lista-bot"
           git config user.email "super-lista-bot@users.noreply.github.com"
