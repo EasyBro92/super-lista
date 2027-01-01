@@ -505,7 +505,7 @@ function paintCards(el, head, parts) {
     if (!es.at(-1).isIntersecting) return;
     add(8); // de pocas en pocas, para no parar la pantalla
     if (end.isConnected) { moreObs.unobserve(end); moreObs.observe(end); } // por si sigue a la vista
-  }, { root: el, rootMargin: "1600px 0px" });
+  }, { root: el, rootMargin: "2400px 0px" });
   moreObs.observe(end);
 }
 

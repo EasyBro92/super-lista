@@ -1479,8 +1479,6 @@ li.done .check{animation:checkPop .28s cubic-bezier(.34,1.56,.64,1)}
 /* Cambiar de sección es al momento: sin subir desde abajo, solo un fundido corto. */
 .sheet[data-sec][open]{animation:secIn .12s ease-out}
 @keyframes secIn{from{opacity:.35}}
-/* Lo que aún no se ve de las listas largas no se calcula hasta que te acercas. */
-.clist .rcw{content-visibility:auto;contain-intrinsic-size:auto 230px}
 
 /* ---------- Fotos y dibujos (js/imagenes.js) ---------- */
 /* Capas de foto: entran suaves cuando han llegado; mientras, un fondo claro. */
@@ -1519,7 +1517,7 @@ img.e3{display:inline-block;width:1.22em;height:1.22em;max-width:none;object-fit
 .pexpbox .pc-i{margin-right:8px}
 .fav .photo.alone .emo{width:auto;height:auto;background:none}
 .aq-img:not(.on){background:linear-gradient(135deg,hsl(var(--h) 22% 58%),hsl(var(--h) 26% 40%))}
-.cend{height:1px}
+.cend{height:1px;overflow-anchor:none}
 /* Al abrir una ventana el foco va al título (antes marcaba la ruedita con un círculo) */
 #sheetTitle:focus{outline:none}
 .rfav{display:grid;place-items:center;color:#3c4a41}
