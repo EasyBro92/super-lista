@@ -45,7 +45,7 @@ async function fromShell(path, req) {
 async function saved(name, req) {
   const c = await caches.open(name), hit = await c.match(req, { ignoreSearch: true });
   if (hit) return hit;
-  const res = await fetch(req);
+  const res = await fetch(req, { cache: "no-cache" }); // se guarda para mucho tiempo: que no sea una copia vieja del navegador
   if (res.ok) c.put(req, res.clone()).catch(() => {});
   return res;
 }

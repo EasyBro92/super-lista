@@ -29,6 +29,42 @@
   "licencia": "CC BY 2.0",
   "fuente": "https://commons.wikimedia.org/wiki/File:Freshly_baked_bread_loaves.jpg"
  },
+ "@Mesa 1": {
+  "img": "img/ing/mesa-1.webp",
+  "autor": "Lachlan Hardy",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/lachlanhardy/15036672032"
+ },
+ "@Mesa 2": {
+  "img": "img/ing/mesa-2.webp",
+  "autor": "Nathan Borror",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/sketch22/1783103686"
+ },
+ "@Mesa 3": {
+  "img": "img/ing/mesa-3.webp",
+  "autor": "Ben Sutherland",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/bensutherland/5524423076"
+ },
+ "@Mesa 4": {
+  "img": "img/ing/mesa-4.webp",
+  "autor": "Alexander Baxevanis",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/futureshape/6818430659"
+ },
+ "@Mesa 5": {
+  "img": "img/ing/mesa-5.webp",
+  "autor": "amanderson2",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/amanderson/8221733375"
+ },
+ "@Mesa 6": {
+  "img": "img/ing/mesa-6.webp",
+  "autor": "Didriks",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/dinnerseries/5974899146"
+ },
  "@Microondas": {
   "img": "img/ing/microondas.webp",
   "autor": "Mrbeastmodeallday",
@@ -70,6 +106,90 @@
   "autor": "Andy Li",
   "licencia": "CC0",
   "fuente": "https://commons.wikimedia.org/wiki/File:Salmon_Poke_Bowl_(S)_with_Spicy_mayo_sauce_-_Kitokito.jpg"
+ },
+ "@Pasillo Bebidas": {
+  "img": "img/ing/pasillo-bebidas.webp",
+  "autor": "Travelbusy.com",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/travelbusy/22125033082"
+ },
+ "@Pasillo Bebé y mascotas": {
+  "img": "img/ing/pasillo-bebe-y-mascotas.webp",
+  "autor": "Alexander king",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/69339050@N00/9507067239"
+ },
+ "@Pasillo Carne": {
+  "img": "img/ing/pasillo-carne.webp",
+  "autor": "Arnold Gatilao",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/arndog/1786393525"
+ },
+ "@Pasillo Charcutería y quesos": {
+  "img": "img/ing/pasillo-charcuteria-y-quesos.webp",
+  "autor": "Hungry Dudes",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/twohungrydudes/5552360649"
+ },
+ "@Pasillo Congelados": {
+  "img": "img/ing/pasillo-congelados.webp",
+  "autor": "Abi Porter",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/vanillaandlaceblog/4883716731"
+ },
+ "@Pasillo Despensa": {
+  "img": "img/ing/pasillo-despensa.webp",
+  "autor": "jules",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/stone-soup/4634301721"
+ },
+ "@Pasillo Dulces y desayuno": {
+  "img": "img/ing/pasillo-dulces-y-desayuno.webp",
+  "autor": "m01229",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/39908901@N06/13994599397"
+ },
+ "@Pasillo Frutas y verduras": {
+  "img": "img/ing/pasillo-frutas-y-verduras.webp",
+  "autor": "U.S. Department of Agriculture",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/usdagov/20759932085"
+ },
+ "@Pasillo Higiene": {
+  "img": "img/ing/pasillo-higiene.webp",
+  "autor": "Horia Varlan",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/horiavarlan/4263957082"
+ },
+ "@Pasillo Limpieza": {
+  "img": "img/ing/pasillo-limpieza.webp",
+  "autor": "Siyavula Education",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/121935927@N06/13690615265"
+ },
+ "@Pasillo Lácteos y huevos": {
+  "img": "img/ing/pasillo-lacteos-y-huevos.webp",
+  "autor": "Eljay",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/eljay/6836599047"
+ },
+ "@Pasillo Otros": {
+  "img": "img/ing/pasillo-otros.webp",
+  "autor": "Paul Irish",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/paul_irish/302411642"
+ },
+ "@Pasillo Panadería": {
+  "img": "img/ing/pasillo-panaderia.webp",
+  "autor": "jeffreyw",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/jeffreyww/21656408498"
+ },
+ "@Pasillo Pescado": {
+  "img": "img/ing/pasillo-pescado.webp",
+  "autor": "Verity Cridland",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://www.flickr.com/photos/58789412@N00/51601101"
  },
  "@Robot de cocina": {
   "img": "img/ing/robot-de-cocina.webp",

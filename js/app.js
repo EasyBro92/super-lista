@@ -12,7 +12,7 @@ import { initComunidad, openComunidad, openCuenta, comReady, meNow } from "./com
 import { initInstalar, showBanner, canInstall, install, later as installLater } from "./instalar.js";
 import { ready as fotosReady, allFotos, replaceFotos } from "./fotos.js";
 import { metaReady, getMeta, checkMeta, storeVersion, getData, altProducts } from "./datos.js";
-import { startImages, photoLayer, photoBox, icon, mini, warm, seenPhotos } from "./imagenes.js";
+import { startImages, photoLayer, photoBox, icon, mini, warm, warmGroup, seenPhotos } from "./imagenes.js";
 import { initEnviar, sendReady, sendHTML, pickupHTML, bindSend, inboxNow, openInbox } from "./enviar.js";
 
 const STORES = [
@@ -1968,7 +1968,7 @@ startImages();
 render();
 if (st.shop) keepAwake();
 // Con la pantalla ya pintada: el catálogo de tu súper (para apuntar sin esperas) y si hay precios nuevos.
-later("start", async () => { await catalogFor(list().store); await freshPrices(); warmRecipes(() => new Promise(idle), warm).catch(() => {}); });
+later("start", async () => { await catalogFor(list().store); warmGroup("@Pasillo", "@Momento"); await freshPrices(); warmRecipes(() => new Promise(idle), warm).catch(() => {}); });
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || Date.now() - lastCheck < 36e5) return;
   freshPrices(); swReg?.update().catch(() => {});

@@ -26,6 +26,8 @@ export function warm(urls) {
   if (navigator.connection?.saveData) return;
   for (const u of urls.map(mini)) if (!ok.has(u)) { const i = new Image(); i.src = u; i.decode().then(() => ok.add(u), () => {}); }
 }
+// Lo mismo con las fotos de un grupo: los pasillos («@Pasillo»), los momentos del día («@Momento»)…
+export const warmGroup = (...gs) => warm(ING.split("|").filter((n) => gs.some((g) => n.startsWith(g))).map(ingImg));
 // Cuadro con la foto de un producto. Debajo queda preparada la del ingrediente («Fresas») o el dibujo, por si no llega.
 export function photoBox(url, emoji, label = "", extra = "") {
   url = url && foto(url);
@@ -122,7 +124,7 @@ export function startImages() {
 // ---------- Foto de cada ingrediente o producto básico ----------
 // Nombres con foto propia en img/ing (de Wikimedia Commons; autores en data/ingredientes-fotos.json). Los demás usan la de
 // un producto de muestra (js/tipo.js).
-const ING = "@Batidora|@Freidora de aire|@Fuego|@Gluten|@Horno|@Microondas|@Momento Brunch|@Momento Cena|@Momento Comida|@Momento Desayuno|@Momento Merienda|@Momento Todo|@Robot de cocina|@Sandwichera|@Semillas de mostaza|@Tostadora|@Wok|Ajo en polvo|Alga nori|Almidón de yuca|Anís estrellado|Arroz arborio|Azafrán|Bizcochos de soletilla|Brotes de soja|Bulgur|Carne picada de cordero|Cebolla morada|Chipotle|Edamame|Garam masala|Grelos|Laurel|Limones en conserva|Pan de hamburguesa|Pasta de curry verde|Pasta de soja picante|Pimienta de Jamaica|Pimienta de Sichuan|Pimientos de padrón|Rabo de toro|Salsa de pescado|Tahini|Varitas de merluza|Wasabi|Zumaque";
+const ING = "@Batidora|@Freidora de aire|@Fuego|@Gluten|@Horno|@Mesa 1|@Mesa 2|@Mesa 3|@Mesa 4|@Mesa 5|@Mesa 6|@Microondas|@Momento Brunch|@Momento Cena|@Momento Comida|@Momento Desayuno|@Momento Merienda|@Momento Todo|@Pasillo Bebidas|@Pasillo Bebé y mascotas|@Pasillo Carne|@Pasillo Charcutería y quesos|@Pasillo Congelados|@Pasillo Despensa|@Pasillo Dulces y desayuno|@Pasillo Frutas y verduras|@Pasillo Higiene|@Pasillo Limpieza|@Pasillo Lácteos y huevos|@Pasillo Otros|@Pasillo Panadería|@Pasillo Pescado|@Robot de cocina|@Sandwichera|@Semillas de mostaza|@Tostadora|@Wok|Ajo en polvo|Alga nori|Almidón de yuca|Anís estrellado|Arroz arborio|Azafrán|Bizcochos de soletilla|Brotes de soja|Bulgur|Carne picada de cordero|Cebolla morada|Chipotle|Edamame|Garam masala|Grelos|Laurel|Limones en conserva|Pan de hamburguesa|Pasta de curry verde|Pasta de soja picante|Pimienta de Jamaica|Pimienta de Sichuan|Pimientos de padrón|Rabo de toro|Salsa de pescado|Tahini|Varitas de merluza|Wasabi|Zumaque";
 const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 let OWN = null; // se prepara la primera vez que hace falta una
 function own(k) {

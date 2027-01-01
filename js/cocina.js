@@ -6,7 +6,7 @@ import { ALLERGENS, ALLER, allergensOf, avoidSet, substitute } from "./alergias.
 import { mountSocial, openComunidad, comReady } from "./comunidad.js";
 import { ready as fotosReady, getFoto, allFotos, setFoto } from "./fotos.js";
 import { recipeCost } from "./coste.js";
-import { photoBox, photoLayer, dishPhoto, ingImg, icon, mini } from "./imagenes.js";
+import { photoBox, photoLayer, dishPhoto, ingImg, icon, mini, warmGroup } from "./imagenes.js";
 
 // Sección de cada ingrediente, para ordenar «Lo que tengo en casa» como en el súper.
 const SECTIONS = {
@@ -1607,6 +1607,7 @@ function twQ(id) {
 }
 
 function startTengo(home = false) {
+  warmGroup("@Mesa");
   const d = diet(), last = A.st.tw ?? {};
   const qs = [...(A.st.kit ? [] : ["kit"]), ...(d.asked || d.evita.length || d.tipo ? [] : ["alg"]), "con", "coc", "casa", "pax", "t", "compra"];
   // Lo de la última vez sale ya marcado para ir más rápido.

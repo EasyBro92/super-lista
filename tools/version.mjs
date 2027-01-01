@@ -5,7 +5,11 @@
 import fs from "node:fs/promises";
 import crypto from "node:crypto";
 
-const sw = await fs.readFile("sw.js", "utf8");
+let sw = await fs.readFile("sw.js", "utf8");
+// Las fotos de la app se quedan guardadas en el móvil: si alguna cambia, cambia el nombre del sitio donde se guardan y se bajan otra vez.
+const hf = crypto.createHash("sha1");
+for (const d of ["img/recetas", "img/recetas/mini", "img/ing", "img/emo"]) for (const f of (await fs.readdir(d, { withFileTypes: true })).filter((x) => x.isFile()).map((x) => `${d}/${x.name}`).sort()) hf.update(f).update(await fs.readFile(f));
+sw = sw.replace(/IMG = "img-[^"]*"/, `IMG = "img-${hf.digest("hex").slice(0, 8)}"`);
 const list = (name) => { const m = sw.match(new RegExp(`const ${name} = (\\[[\\s\\S]*?\\]);`)); return Function(`return ${m[1]}`)(); };
 const core = list("CORE"), extra = list("EXTRA"), bad = [];
 const h = crypto.createHash("sha1").update(sw.replace(/const VERSION = "[^"]*"/, ""));
