@@ -3,1153 +3,1345 @@
   "img": "img/recetas/tortilla-de-patatas.jpg",
   "autor": "Kent Wang",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tortilla_de_patata_-_San_Sebasti%C3%A1n.jpg",
+  "realce": 1
  },
  "Huevos rotos con jamón": {
   "img": "img/recetas/huevos-rotos-con-jamon.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Huevos_rotos_-_Madrid.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Huevos_rotos_-_Madrid.JPG",
+  "realce": 1
  },
  "Huevos a la flamenca": {
   "img": "img/recetas/huevos-a-la-flamenca.jpg",
   "autor": "Calliopejen1",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg",
+  "realce": 1
  },
  "Revuelto de champiñones y jamón": {
   "img": "img/recetas/revuelto-de-champinones-y-jamon.jpg",
   "autor": "Spanish4foodies",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Revuelto_de_champi%C3%B1ones_con_jam%C3%B3n.png"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Revuelto_de_champi%C3%B1ones_con_jam%C3%B3n.png",
+  "realce": 1
  },
  "Huevos rellenos de atún": {
   "img": "img/recetas/huevos-rellenos-de-atun.jpg",
   "autor": "Marshall Astor from San Pedro, United States",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Deviled_Eggs_-_3-23-08.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Deviled_Eggs_-_3-23-08.jpg",
+  "realce": 1
  },
  "Tortilla de calabacín": {
   "img": "img/recetas/tortilla-de-calabacin.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tortilla_de_calabac%C3%ADn.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tortilla_de_calabac%C3%ADn.jpg",
+  "realce": 1
  },
  "Lentejas con chorizo": {
   "img": "img/recetas/lentejas-con-chorizo.jpg",
   "autor": "demi",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Lentejas_estilo_de_la_abuela.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lentejas_estilo_de_la_abuela.jpg",
+  "realce": 1
  },
  "Lentejas con verduras": {
   "img": "img/recetas/lentejas-con-verduras.jpg",
   "autor": "Horacio Cambeiro",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Guiso_de_lentejas_argentino_con_chorizo_y_verduras_cocidas_lentamente.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Guiso_de_lentejas_argentino_con_chorizo_y_verduras_cocidas_lentamente.jpg",
+  "realce": 1
  },
  "Garbanzos con espinacas": {
   "img": "img/recetas/garbanzos-con-espinacas.jpg",
   "autor": "Miansari66",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Nivik_(Chickpea_with_Spinach).JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Nivik_(Chickpea_with_Spinach).JPG",
+  "realce": 1
  },
  "Potaje de vigilia": {
   "img": "img/recetas/potaje-de-vigilia.jpg",
   "autor": "Toniher",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Potaje_de_vigilia.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Potaje_de_vigilia.jpg",
+  "realce": 1
  },
  "Cocido madrileño": {
   "img": "img/recetas/cocido-madrileno.jpg",
   "autor": "Xemenendura",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Cocido_de_%C3%81vila.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Cocido_de_%C3%81vila.jpg",
+  "realce": 1
  },
  "Fabada asturiana": {
   "img": "img/recetas/fabada-asturiana.jpg",
   "autor": "Cariyandres",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Fabada_Asturiana.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Fabada_Asturiana.jpg",
+  "realce": 1
  },
  "Alubias blancas con almejas": {
   "img": "img/recetas/alubias-blancas-con-almejas.jpg",
   "autor": "daniel julià lundgren",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Fabes_con_almejas.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Fabes_con_almejas.jpg",
+  "realce": 1
  },
  "Patatas a la riojana": {
   "img": "img/recetas/patatas-a-la-riojana.jpg",
   "autor": "Lorena Suárez",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Patatas_a_la_riojana.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Patatas_a_la_riojana.jpg",
+  "realce": 1
  },
  "Estofado de ternera": {
   "img": "img/recetas/estofado-de-ternera.jpg",
   "autor": "Missvain",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Beef_stew_at_Swiss_Hotel_-_Sarah_Stierch.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Beef_stew_at_Swiss_Hotel_-_Sarah_Stierch.jpg",
+  "realce": 1
  },
  "Patatas guisadas con costillas": {
   "img": "img/recetas/patatas-guisadas-con-costillas.jpg",
   "autor": "Xemenendura",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Patatas_con_costilla.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Patatas_con_costilla.jpg",
+  "realce": 1
  },
  "Marmitako": {
   "img": "img/recetas/marmitako.jpg",
   "autor": "Núria Pueyo",
   "licencia": "CC BY-SA 2.5",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Marmitako.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Marmitako.JPG",
+  "realce": 1
  },
  "Pollo en pepitoria": {
   "img": "img/recetas/pollo-en-pepitoria.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Gallina_en_Pepitoria_(Ciriaco).JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Gallina_en_Pepitoria_(Ciriaco).JPG",
+  "realce": 1
  },
  "Paella de pollo y verduras": {
   "img": "img/recetas/paella-de-pollo-y-verduras.jpg",
   "autor": "Wilfredor",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Paella_de_fruit_de_mer.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Paella_de_fruit_de_mer.jpg",
+  "realce": 1
  },
  "Paella de marisco": {
   "img": "img/recetas/paella-de-marisco.jpg",
   "autor": "Manuel M. Vicente from Spain",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Paella_de_marisco_01_(cropped)_4.3.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Paella_de_marisco_01_(cropped)_4.3.jpg",
+  "realce": 1
  },
  "Arroz a la cubana": {
   "img": "img/recetas/arroz-a-la-cubana.jpg",
   "autor": "Jacob Sunol",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_a_la_cubana.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_a_la_cubana.jpg",
+  "realce": 1
  },
  "Arroz con pollo": {
   "img": "img/recetas/arroz-con-pollo.jpg",
   "autor": "Kobako",
   "licencia": "CC BY-SA 2.5",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz-con-Pollo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz-con-Pollo.jpg",
+  "realce": 1
  },
  "Arroz al horno": {
   "img": "img/recetas/arroz-al-horno.jpg",
   "autor": "19Tarrestnom65",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_al_horno.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_al_horno.JPG",
+  "realce": 1
  },
  "Merluza en salsa verde": {
   "img": "img/recetas/merluza-en-salsa-verde.jpg",
   "autor": "Zarateman",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Hernani_-_merluza_en_salsa_verde.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Hernani_-_merluza_en_salsa_verde.jpg",
+  "realce": 1
  },
  "Bacalao con tomate": {
   "img": "img/recetas/bacalao-con-tomate.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bacalao_con_salsa_de_tomate_(Espa%C3%B1a).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bacalao_con_salsa_de_tomate_(Espa%C3%B1a).jpg",
+  "realce": 1
  },
  "Calamares a la romana": {
   "img": "img/recetas/calamares-a-la-romana.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Calamares_a_la_romana_con_guarnici%C3%B3n_vegetal.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Calamares_a_la_romana_con_guarnici%C3%B3n_vegetal.jpg",
+  "realce": 1
  },
  "Gambas al ajillo": {
   "img": "img/recetas/gambas-al-ajillo.jpg",
   "autor": "Javier Lastras from España/Spain",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Gambas_al_ajillo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Gambas_al_ajillo.jpg",
+  "realce": 1
  },
  "Mejillones a la marinera": {
   "img": "img/recetas/mejillones-a-la-marinera.jpg",
   "autor": "Hector Garcia from Barcelona, Catalonia, Spain",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Mejillones_marinera.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Mejillones_marinera.jpg",
+  "realce": 1
  },
  "Dorada al horno con patatas": {
   "img": "img/recetas/dorada-al-horno-con-patatas.jpg",
   "autor": "Sanjumech12",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Baked_Fish_in_Tomato_based_curry.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Baked_Fish_in_Tomato_based_curry.JPG",
+  "realce": 1
  },
  "Atún encebollado": {
   "img": "img/recetas/atun-encebollado.jpg",
   "autor": "Soledadsanjose",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:12-atun-encebollado1.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:12-atun-encebollado1.jpg",
+  "realce": 1
  },
  "Pollo al ajillo": {
   "img": "img/recetas/pollo-al-ajillo.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pollo_al_ajillo_(Panaderas).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pollo_al_ajillo_(Panaderas).jpg",
+  "realce": 1
  },
  "Albóndigas en salsa": {
   "img": "img/recetas/albondigas-en-salsa.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Alb%C3%B3ndigas_en_salsa_con_patatas_fritas.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Alb%C3%B3ndigas_en_salsa_con_patatas_fritas.jpg",
+  "realce": 1
  },
  "Filetes de pollo empanados": {
   "img": "img/recetas/filetes-de-pollo-empanados.jpg",
   "autor": "FotoosVanRobin from Netherlands",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Crispy_Chicken_Strips_-_FotoosVanRobin.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Crispy_Chicken_Strips_-_FotoosVanRobin.jpg",
+  "realce": 1
  },
  "Pollo asado con patatas": {
   "img": "img/recetas/pollo-asado-con-patatas.jpg",
   "autor": "Dtarazona",
   "licencia": "Public domain",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pollo_a_la_brasa_pierna_con_papas.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pollo_a_la_brasa_pierna_con_papas.JPG",
+  "realce": 1
  },
  "Lomo adobado": {
   "img": "img/recetas/lomo-adobado.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Lomo_a_la_brasa.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lomo_a_la_brasa.jpg",
+  "realce": 1
  },
  "Flamenquines": {
   "img": "img/recetas/flamenquines.jpg",
   "autor": "Evan from paris, france",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Flamenqu%C3%ADn_en_Oviedo_-_austinevan.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Flamenqu%C3%ADn_en_Oviedo_-_austinevan.jpg",
+  "realce": 1
  },
  "Salchichas al vino blanco": {
   "img": "img/recetas/salchichas-al-vino-blanco.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_sausages_-_Tapa.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_sausages_-_Tapa.JPG",
+  "realce": 1
  },
  "Carne con tomate": {
   "img": "img/recetas/carne-con-tomate.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Magro_de_cerdo_con_tomate.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Magro_de_cerdo_con_tomate.jpg",
+  "realce": 1
  },
  "Pisto manchego": {
   "img": "img/recetas/pisto-manchego.jpg",
   "autor": "El Mono Español",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pisto_manchego.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pisto_manchego.jpg",
+  "realce": 1
  },
  "Ensaladilla rusa": {
   "img": "img/recetas/ensaladilla-rusa.jpg",
   "autor": "Jacek Halicki",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:2023_Sa%C5%82atka_jarzynowa_(1).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:2023_Sa%C5%82atka_jarzynowa_(1).jpg",
+  "realce": 1
  },
  "Menestra de verduras": {
   "img": "img/recetas/menestra-de-verduras.jpg",
   "autor": "Mover el Bigote",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Menestra_-moverelbigote.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Menestra_-moverelbigote.jpg",
+  "realce": 1
  },
  "Ensalada mixta": {
   "img": "img/recetas/ensalada-mixta.jpg",
   "autor": "Krista",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Ensalada_mixta_-_skaredy_kat.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Ensalada_mixta_-_skaredy_kat.jpg",
+  "realce": 1
  },
  "Patatas a lo pobre": {
   "img": "img/recetas/patatas-a-lo-pobre.jpg",
   "autor": "Lablascovegmenu from London",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Patatas_a_lo_pobre_(7456975814).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Patatas_a_lo_pobre_(7456975814).jpg",
+  "realce": 1
  },
  "Pimientos rellenos de carne": {
   "img": "img/recetas/pimientos-rellenos-de-carne.jpg",
   "autor": "Mark Bonica",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Quinoa_stuffed_peppers.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Quinoa_stuffed_peppers.jpg",
+  "realce": 1
  },
  "Berenjenas rellenas": {
   "img": "img/recetas/berenjenas-rellenas.jpg",
   "autor": "BiHVolim",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Stuffed_eggplant_(Punjeni_patlid%C5%BEan).JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Stuffed_eggplant_(Punjeni_patlid%C5%BEan).JPG",
+  "realce": 1
  },
  "Judías verdes con patatas": {
   "img": "img/recetas/judias-verdes-con-patatas.jpg",
   "autor": "Gaurav Dhwaj Khadka",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Potato_and_Green_Beans_Curry.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Potato_and_Green_Beans_Curry.jpg",
+  "realce": 1
  },
  "Gazpacho andaluz": {
   "img": "img/recetas/gazpacho-andaluz.jpg",
   "autor": "Haydn Blackey",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Gazpacho_Malague%C3%B1o_con_su_%E2%80%9Cpica%C3%ADto%E2%80%9D_-_Moreno,_Playa_Burriana_(cropped).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Gazpacho_Malague%C3%B1o_con_su_%E2%80%9Cpica%C3%ADto%E2%80%9D_-_Moreno,_Playa_Burriana_(cropped).jpg",
+  "realce": 1
  },
  "Salmorejo": {
   "img": "img/recetas/salmorejo.jpg",
   "autor": "P.Lechien",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Salmorejo_cordouan.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Salmorejo_cordouan.JPG",
+  "realce": 1
  },
  "Crema de calabacín": {
   "img": "img/recetas/crema-de-calabacin.jpg",
   "autor": "Sb2s3",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Zucchini_soup.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Zucchini_soup.JPG",
+  "realce": 1
  },
  "Sopa de ajo": {
   "img": "img/recetas/sopa-de-ajo.jpg",
   "autor": "Coralma*",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Sopa_de_Ajo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sopa_de_Ajo.jpg",
+  "realce": 1
  },
  "Sopa de fideos": {
   "img": "img/recetas/sopa-de-fideos.jpg",
   "autor": "Daniel Lobo",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Sopa_de_fideos-2008.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sopa_de_fideos-2008.jpg",
+  "realce": 1
  },
  "Porrusalda": {
   "img": "img/recetas/porrusalda.jpg",
   "autor": "La.blasco",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Porrusalda_vegana_con_zanahoria.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Porrusalda_vegana_con_zanahoria.jpg",
+  "realce": 1
  },
  "Arroz con leche": {
   "img": "img/recetas/arroz-con-leche.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_con_leche_espolvoreado_con_canela_molida.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_con_leche_espolvoreado_con_canela_molida.jpg",
+  "realce": 1
  },
  "Natillas caseras": {
   "img": "img/recetas/natillas-caseras.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Natilla,_postre_popular_de_la_gastronomia_espa%C3%B1ola.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Natilla,_postre_popular_de_la_gastronomia_espa%C3%B1ola.jpg",
+  "realce": 1
  },
  "Flan de huevo": {
   "img": "img/recetas/flan-de-huevo.jpg",
   "autor": "BokuAlec",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Italian_Creme_Caramel.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Italian_Creme_Caramel.JPG",
+  "realce": 1
  },
  "Torrijas": {
   "img": "img/recetas/torrijas.jpg",
   "autor": "Javier Lastras from España/Spain",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Torrija_con_az%C3%BAcar.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Torrija_con_az%C3%BAcar.jpg",
+  "realce": 1
  },
  "Bizcocho de yogur": {
   "img": "img/recetas/bizcocho-de-yogur.jpg",
   "autor": "Infrogmation of New Orleans",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Earl_Grey_Tea_Greek_Yogurt_Cake.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Earl_Grey_Tea_Greek_Yogurt_Cake.jpg",
+  "realce": 1
  },
  "Leche frita": {
   "img": "img/recetas/leche-frita.jpg",
   "autor": "Javier Lastras",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Leite_frito,_Galicia_(Spain).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Leite_frito,_Galicia_(Spain).jpg",
+  "realce": 1
  },
  "Crema catalana": {
   "img": "img/recetas/crema-catalana.jpg",
   "autor": "Popo le Chien",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Creme_catalane.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Creme_catalane.jpg",
+  "realce": 1
  },
  "Tarta de Santiago": {
   "img": "img/recetas/tarta-de-santiago.jpg",
   "autor": "Katrin Gilger",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tarta_de_Santiago_(4467497071).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tarta_de_Santiago_(4467497071).jpg",
+  "realce": 1
  },
  "Espaguetis a la carbonara": {
   "img": "img/recetas/espaguetis-a-la-carbonara.jpg",
   "autor": "Javier Somoza",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg",
+  "realce": 1
  },
  "Macarrones a la boloñesa": {
   "img": "img/recetas/macarrones-a-la-bolonesa.jpg",
   "autor": "Borjanaarsova",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%BD%D0%B8_%D0%B1%D0%BE%D0%BB%D0%BE%D1%9A%D0%B5%D0%B7%D0%B5.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%BD%D0%B8_%D0%B1%D0%BE%D0%BB%D0%BE%D1%9A%D0%B5%D0%B7%D0%B5.jpg",
+  "realce": 1
  },
  "Espaguetis al pesto con tomates cherry": {
   "img": "img/recetas/espaguetis-al-pesto-con-tomates-cherry.jpg",
   "autor": "Michael Musto",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Spaghetti_con_pesto_alla_genovese.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Spaghetti_con_pesto_alla_genovese.jpg",
+  "realce": 1
  },
  "Macarrones con atún y tomate": {
   "img": "img/recetas/macarrones-con-atun-y-tomate.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Plato_de_pasta_de_macarrones_con_cebolla,_tomate_y_at%C3%BAn_(Espa%C3%B1a).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Plato_de_pasta_de_macarrones_con_cebolla,_tomate_y_at%C3%BAn_(Espa%C3%B1a).jpg",
+  "realce": 1
  },
  "Tortellini con nata y jamón": {
   "img": "img/recetas/tortellini-con-nata-y-jamon.jpg",
   "autor": "Tiia Monto",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tortellini_panna_e_prosciutto.png"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tortellini_panna_e_prosciutto.png",
+  "realce": 1
  },
  "Gnocchi gratinados con tomate y mozzarella": {
   "img": "img/recetas/gnocchi-gratinados-con-tomate-y-mozzarella.jpg",
   "autor": "Davide Zambelli",
   "licencia": "CC BY 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Gnocchi_alla_sorrentina.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Gnocchi_alla_sorrentina.jpg",
+  "realce": 1
  },
  "Espaguetis con ajo, aceite y guindilla": {
   "img": "img/recetas/espaguetis-con-ajo-aceite-y-guindilla.jpg",
   "autor": "Bairuilong",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_e_olio_KB.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_e_olio_KB.jpg",
+  "realce": 1
  },
  "Tallarines con gambas y tomates cherry": {
   "img": "img/recetas/tallarines-con-gambas-y-tomates-cherry.jpg",
   "autor": "Shoichi Iwashita",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Linguini_al_nero,_gamberi,_pomodori_confit_e_crema_di_burrata_(23976256479).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Linguini_al_nero,_gamberi,_pomodori_confit_e_crema_di_burrata_(23976256479).jpg",
+  "realce": 1
  },
  "Tallarines con salmón y espinacas": {
   "img": "img/recetas/tallarines-con-salmon-y-espinacas.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tagliatelle_bicolor_con_salm%C3%B3n.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tagliatelle_bicolor_con_salm%C3%B3n.JPG",
+  "realce": 1
  },
  "Ensalada de pasta con jamón y mozzarella": {
   "img": "img/recetas/ensalada-de-pasta-con-jamon-y-mozzarella.jpg",
   "autor": "Brynn",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pasta_salad_closeup.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pasta_salad_closeup.JPG",
+  "realce": 1
  },
  "Macarrones con queso": {
   "img": "img/recetas/macarrones-con-queso.jpg",
   "autor": "Texasfoodgawker",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Original_Mac_n_Cheese_.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Original_Mac_n_Cheese_.jpg",
+  "realce": 1
  },
  "Pizza margarita": {
   "img": "img/recetas/pizza-margarita.jpg",
   "autor": "Fabryx98",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pizza-napoletana.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pizza-napoletana.jpg",
+  "realce": 1
  },
  "Pizza barbacoa de pollo": {
   "img": "img/recetas/pizza-barbacoa-de-pollo.jpg",
   "autor": "Prayitno / Thank you for (12 millions +) view from Los Angeles, USA",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:B.B.Q._Chicken_Pizza_(26679384893).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:B.B.Q._Chicken_Pizza_(26679384893).jpg",
+  "realce": 1
  },
  "Minipizzas de pan de pita": {
   "img": "img/recetas/minipizzas-de-pan-de-pita.jpg",
   "autor": "jeffreyw",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pita_pizza_(1).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pita_pizza_(1).jpg",
+  "realce": 1
  },
  "Empanada de atún con hojaldre": {
   "img": "img/recetas/empanada-de-atun-con-hojaldre.jpg",
   "autor": "Yoolian",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Empanada_gallega_de_caballa_(1944px).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Empanada_gallega_de_caballa_(1944px).jpg",
+  "realce": 1
  },
  "Empanadillas de carne en freidora de aire": {
   "img": "img/recetas/empanadillas-de-carne-en-freidora-de-aire.jpg",
   "autor": "Horacio Cambeiro",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:A_plate_with_six_oven-baked_Argentine_ham_and_cheese_empanadas.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:A_plate_with_six_oven-baked_Argentine_ham_and_cheese_empanadas.jpg",
+  "realce": 1
  },
  "Trenza de hojaldre de jamón y queso": {
   "img": "img/recetas/trenza-de-hojaldre-de-jamon-y-queso.jpg",
   "autor": "Sentimentalna",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B8%D1%81%D0%BD%D0%B0%D1%82%D0%B8%D1%86%D0%B8_%D1%81%D0%BE_%D1%88%D1%83%D0%BD%D0%BA%D0%B0_%D0%B8_%D0%BA%D0%B0%D1%88%D0%BA%D0%B0%D0%B2%D0%B0%D0%BB.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B8%D1%81%D0%BD%D0%B0%D1%82%D0%B8%D1%86%D0%B8_%D1%81%D0%BE_%D1%88%D1%83%D0%BD%D0%BA%D0%B0_%D0%B8_%D0%BA%D0%B0%D1%88%D0%BA%D0%B0%D0%B2%D0%B0%D0%BB.jpg",
+  "realce": 1
  },
  "Wraps de pollo César": {
   "img": "img/recetas/wraps-de-pollo-cesar.jpg",
   "autor": "Famartin",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:2023-08-02_13_28_10_A_Wawa_Chicken_Caesar_Wrap_in_Westampton_Township,_Burlington_County,_New_Jersey.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:2023-08-02_13_28_10_A_Wawa_Chicken_Caesar_Wrap_in_Westampton_Township,_Burlington_County,_New_Jersey.jpg",
+  "realce": 1
  },
  "Burritos de carne y alubias": {
   "img": "img/recetas/burritos-de-carne-y-alubias.jpg",
   "autor": "samuelfernandezrivera",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Burrito.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Burrito.JPG",
+  "realce": 1
  },
  "Quesadillas de pollo y queso": {
   "img": "img/recetas/quesadillas-de-pollo-y-queso.jpg",
   "autor": "Daderot",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_quesadilla_-_Massachusetts.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_quesadilla_-_Massachusetts.jpg",
+  "realce": 1
  },
  "Wrap de hummus y verduras": {
   "img": "img/recetas/wrap-de-hummus-y-verduras.jpg",
   "autor": "Jennifer from Vancouver, Canada",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Vegetable_and_Basil-Garlic_Hummus_Wrap_(4800115998).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Vegetable_and_Basil-Garlic_Hummus_Wrap_(4800115998).jpg",
+  "realce": 1
  },
  "Fajitas de ternera": {
   "img": "img/recetas/fajitas-de-ternera.jpg",
   "autor": "Eric T Gunther",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Beef_Fajitas_Costa_Rica.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Beef_Fajitas_Costa_Rica.JPG",
+  "realce": 1
  },
  "Hamburguesa clásica casera": {
   "img": "img/recetas/hamburguesa-clasica-casera.jpg",
   "autor": "Renee Comet (photographer)",
   "licencia": "Public domain",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Cheeseburger.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Cheeseburger.jpg",
+  "realce": 1
  },
  "Hamburguesas con cebolla caramelizada y bacon": {
   "img": "img/recetas/hamburguesas-con-cebolla-caramelizada-y-bacon.jpg",
   "autor": "Willis Lam",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Burger_King_A1_Ultimate_Bacon_Cheeseburger_(19566324005).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Burger_King_A1_Ultimate_Bacon_Cheeseburger_(19566324005).jpg",
+  "realce": 1
  },
  "Hamburguesa vegetal de garbanzos": {
   "img": "img/recetas/hamburguesa-vegetal-de-garbanzos.jpg",
   "autor": "Roee Shpernik",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%9E%D7%91%D7%95%D7%A8%D7%92%D7%A8_%D7%98%D7%91%D7%A2%D7%95%D7%A0%D7%99.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:%D7%94%D7%9E%D7%91%D7%95%D7%A8%D7%92%D7%A8_%D7%98%D7%91%D7%A2%D7%95%D7%A0%D7%99.jpg",
+  "realce": 1
  },
  "Pollo al curry con leche de coco": {
   "img": "img/recetas/pollo-al-curry-con-leche-de-coco.jpg",
   "autor": "Katrin Gilger",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Asian_Chicken_Curry_(4652719000).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Asian_Chicken_Curry_(4652719000).jpg",
+  "realce": 1
  },
  "Curry de garbanzos y espinacas": {
   "img": "img/recetas/curry-de-garbanzos-y-espinacas.jpg",
   "autor": "Parzeus",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chana_Masala_in_Paul%C3%ADnia,_2023-10-16.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chana_Masala_in_Paul%C3%ADnia,_2023-10-16.jpg",
+  "realce": 1
  },
  "Wok de pollo con verduras": {
   "img": "img/recetas/wok-de-pollo-con-verduras.jpg",
   "autor": "Takeaway",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Kai_phat_khing.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Kai_phat_khing.jpg",
+  "realce": 1
  },
  "Arroz tres delicias": {
   "img": "img/recetas/arroz-tres-delicias.jpg",
   "autor": "Alpha from Melbourne, Australia",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Special_Fried_Rice_-_Dumplings_Plus_AUD7_(3522091044).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Special_Fried_Rice_-_Dumplings_Plus_AUD7_(3522091044).jpg",
+  "realce": 1
  },
  "Pad thai de gambas": {
   "img": "img/recetas/pad-thai-de-gambas.jpg",
   "autor": "Takeaway",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg",
+  "realce": 1
  },
  "Ternera con brócoli": {
   "img": "img/recetas/ternera-con-brocoli.jpg",
   "autor": "Joy",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Beef_and_broccoli_stir_fry.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Beef_and_broccoli_stir_fry.jpg",
+  "realce": 1
  },
  "Gyozas a la plancha con salsa de soja": {
   "img": "img/recetas/gyozas-a-la-plancha-con-salsa-de-soja.jpg",
   "autor": "Francesc Fort",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Jiaozi_-_Xiao_Ge_Zi.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Jiaozi_-_Xiao_Ge_Zi.jpg",
+  "realce": 1
  },
  "Poke de salmón": {
   "img": "img/recetas/poke-de-salmon.jpg",
   "autor": "Andy Li",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Salmon_Poke_Bowl_(S)_with_Spicy_mayo_sauce_-_Kitokito.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Salmon_Poke_Bowl_(S)_with_Spicy_mayo_sauce_-_Kitokito.jpg",
+  "realce": 1
  },
  "Bowl de quinoa con garbanzos asados": {
   "img": "img/recetas/bowl-de-quinoa-con-garbanzos-asados.jpg",
   "autor": "PizzaMan",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:BuddhaBowlLot.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:BuddhaBowlLot.jpg",
+  "realce": 1
  },
  "Bowl de pollo teriyaki": {
   "img": "img/recetas/bowl-de-pollo-teriyaki.jpg",
   "autor": "CNEcija12345",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bowl_of_Teriyaki_chicken_and_beef_YakinikuCNE.jpg",
+  "realce": 1
  },
  "Cuscús con verduras y garbanzos": {
   "img": "img/recetas/cuscus-con-verduras-y-garbanzos.jpg",
   "autor": "HaJunkiyada",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Algerian_couscous_with_vegetable_soup_and_chicken.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Algerian_couscous_with_vegetable_soup_and_chicken.jpg",
+  "realce": 1
  },
  "Ensalada de quinoa con feta": {
   "img": "img/recetas/ensalada-de-quinoa-con-feta.jpg",
   "autor": "Geoff Peters from Vancouver, BC, Canada",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Quinoa_Salad_(5045982815).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Quinoa_Salad_(5045982815).jpg",
+  "realce": 1
  },
  "Alitas de pollo crujientes en freidora de aire": {
   "img": "img/recetas/alitas-de-pollo-crujientes-en-freidora-de-aire.jpg",
   "autor": "Willis Lam",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Buffalo_Burgers_Buffalo_Chicken_Wings_(36082467922).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Buffalo_Burgers_Buffalo_Chicken_Wings_(36082467922).jpg",
+  "realce": 1
  },
  "Patatas gajo especiadas en freidora de aire": {
   "img": "img/recetas/patatas-gajo-especiadas-en-freidora-de-aire.jpg",
   "autor": "Pravito",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Potato_wedges_with_mayonnaise.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Potato_wedges_with_mayonnaise.jpg",
+  "realce": 1
  },
  "Salmón en freidora de aire con limón": {
   "img": "img/recetas/salmon-en-freidora-de-aire-con-limon.jpg",
   "autor": "Shark2025",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Herb_baked_salmon.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Herb_baked_salmon.jpg",
+  "realce": 1
  },
  "Calabacín crujiente con parmesano en freidora de aire": {
   "img": "img/recetas/calabacin-crujiente-con-parmesano-en-freidora-de-aire.jpg",
   "autor": "A Healthier Michigan from Detroit, United States",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Baked_Zucchini_Fries_(36335607325).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Baked_Zucchini_Fries_(36335607325).jpg",
+  "realce": 1
  },
  "Nuggets de pollo caseros en freidora de aire": {
   "img": "img/recetas/nuggets-de-pollo-caseros-en-freidora-de-aire.jpg",
   "autor": "Mx. Granger",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Impossible_chicken_nuggets_2.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Impossible_chicken_nuggets_2.jpg",
+  "realce": 1
  },
  "Coliflor asada con especias y salsa de yogur": {
   "img": "img/recetas/coliflor-asada-con-especias-y-salsa-de-yogur.jpg",
   "autor": "HaJunkiyada",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_%E2%80%93_Whole_roasted_cauliflower.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_%E2%80%93_Whole_roasted_cauliflower.jpg",
+  "realce": 1
  },
  "Ensalada de queso de cabra con nueces y miel": {
   "img": "img/recetas/ensalada-de-queso-de-cabra-con-nueces-y-miel.jpg",
   "autor": "Arnaud 25",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Salade_de_ch%C3%A8vre_chaud_003.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Salade_de_ch%C3%A8vre_chaud_003.jpg",
+  "realce": 1
  },
  "Shakshuka": {
   "img": "img/recetas/shakshuka.jpg",
   "autor": "Junbinhuang",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Shakshuka_Dish.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Shakshuka_Dish.jpg",
+  "realce": 1
  },
  "Ensalada caprese": {
   "img": "img/recetas/ensalada-caprese.jpg",
   "autor": "Rainer Zenz",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Caprese-1_(tigher_crop).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Caprese-1_(tigher_crop).jpg",
+  "realce": 1
  },
  "Croque monsieur": {
   "img": "img/recetas/croque-monsieur.jpg",
   "autor": "Michael Brewer",
   "licencia": "CC BY-SA 2.5",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Croque_monsieur.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Croque_monsieur.jpg",
+  "realce": 1
  },
  "Pita de pollo estilo kebab": {
   "img": "img/recetas/pita-de-pollo-estilo-kebab.jpg",
   "autor": "Mohammad Shad Siddiqui",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Shwarma,_mainly_as_lunch._Shwarma_is_small_slices_of_chicken,_lamb,_or_beef,_served_with_pita_bread,_salad,_hummus,_tahini_sauce,_pickles,_and_chips.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Shwarma,_mainly_as_lunch._Shwarma_is_small_slices_of_chicken,_lamb,_or_beef,_served_with_pita_bread,_salad,_hummus,_tahini_sauce,_pickles,_and_chips.jpg",
+  "realce": 1
  },
  "Tacos de merluza con guacamole": {
   "img": "img/recetas/tacos-de-merluza-con-guacamole.jpg",
   "autor": "Missvain",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:The_Shore_Room_-_June_2019_-_Stierch_05.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:The_Shore_Room_-_June_2019_-_Stierch_05.jpg",
+  "realce": 1
  },
  "Tostadas de aguacate con huevo": {
   "img": "img/recetas/tostadas-de-aguacate-con-huevo.jpg",
   "autor": "Luca Nebuloni from Milan, Italy",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Avocado_toast_with_eggs_(28508171495).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Avocado_toast_with_eggs_(28508171495).jpg",
+  "realce": 1
  },
  "Tortitas americanas": {
   "img": "img/recetas/tortitas-americanas.jpg",
   "autor": "Andy Li",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:American_Pancakes_with_banana_and_blueberries_-_Jonny%27s_Goring_Bar_%26_Kitchen_2026-01-29.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:American_Pancakes_with_banana_and_blueberries_-_Jonny%27s_Goring_Bar_%26_Kitchen_2026-01-29.jpg",
+  "realce": 1
  },
  "Porridge de avena con plátano y canela": {
   "img": "img/recetas/porridge-de-avena-con-platano-y-canela.jpg",
   "autor": "Comotoze",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Porrrrrrage.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Porrrrrrage.jpg",
+  "realce": 1
  },
  "Huevos revueltos cremosos": {
   "img": "img/recetas/huevos-revueltos-cremosos.jpg",
   "autor": "Takeaway",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Scrambed_eggs.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Scrambed_eggs.jpg",
+  "realce": 1
  },
  "Tortitas de avena y plátano": {
   "img": "img/recetas/tortitas-de-avena-y-platano.jpg",
   "autor": "PallaviKhale",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Banana_Pancakes_Pk021.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Banana_Pancakes_Pk021.jpg",
+  "realce": 1
  },
  "Tiramisú": {
   "img": "img/recetas/tiramisu.jpg",
   "autor": "Raffaele Diomede from Pordenone, ITALIA",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tiramisu_-_Raffaele_Diomede.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tiramisu_-_Raffaele_Diomede.jpg",
+  "realce": 1
  },
  "Mug cake de chocolate": {
   "img": "img/recetas/mug-cake-de-chocolate.jpg",
   "autor": "Mimschka",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tassenkuchen_.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tassenkuchen_.jpg",
+  "realce": 1
  },
  "Tarta de queso al horno": {
   "img": "img/recetas/tarta-de-queso-al-horno.jpg",
   "autor": "さえぼー",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Basque-style_cheesecake_in_Pepito,_Tokyo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Basque-style_cheesecake_in_Pepito,_Tokyo.jpg",
+  "realce": 1
  },
  "Fresas con nata": {
   "img": "img/recetas/fresas-con-nata.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Postre_de_fresas_con_nata_(Espa%C3%B1a).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Postre_de_fresas_con_nata_(Espa%C3%B1a).jpg",
+  "realce": 1
  },
  "Palmeritas de hojaldre": {
   "img": "img/recetas/palmeritas-de-hojaldre.jpg",
   "autor": "jytyl",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Palmeras_de_hojaldre_1.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Palmeras_de_hojaldre_1.jpg",
+  "realce": 1
  },
  "Crumble de manzana": {
   "img": "img/recetas/crumble-de-manzana.jpg",
   "autor": "Suzette - www.suzette.nu from Arnhem, Netherlands",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Vegan_apple_crumble_(8293111737).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Vegan_apple_crumble_(8293111737).jpg",
+  "realce": 1
  },
  "Pan con tomate y aceite": {
   "img": "img/recetas/pan-con-tomate-y-aceite.jpg",
   "autor": "Javier Lastras from España/Spain",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pan_con_Tumaca.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pan_con_Tumaca.jpg",
+  "realce": 1
  },
  "Tostada de pavo y queso fresco": {
   "img": "img/recetas/tostada-de-pavo-y-queso-fresco.jpg",
   "autor": "Chuq",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Toasted_sandwich_with_sesame_seed_bread.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Toasted_sandwich_with_sesame_seed_bread.jpg",
+  "realce": 1
  },
  "Tortilla francesa": {
   "img": "img/recetas/tortilla-francesa.jpg",
   "autor": "Renee Comet (photographer)",
   "licencia": "Public domain",
-  "fuente": "https://commons.wikimedia.org/wiki/File:FoodOmelete.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:FoodOmelete.jpg",
+  "realce": 1
  },
  "Sándwich mixto": {
   "img": "img/recetas/sandwich-mixto.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:File-Sand._Mixto_-_Extra_queso_(detalle).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:File-Sand._Mixto_-_Extra_queso_(detalle).jpg",
+  "realce": 1
  },
  "Bol de yogur con granola y fruta": {
   "img": "img/recetas/bol-de-yogur-con-granola-y-fruta.jpg",
   "autor": "T.Tseng",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Yogurt,_fruit,_granola_bowl_(34999358091).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Yogurt,_fruit,_granola_bowl_(34999358091).jpg",
+  "realce": 1
  },
  "Overnight oats de frutos rojos": {
   "img": "img/recetas/overnight-oats-de-frutos-rojos.jpg",
   "autor": "Nervy8924",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Protein_overnight_oats.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Protein_overnight_oats.jpg",
+  "realce": 1
  },
  "Smoothie bowl de frutos rojos": {
   "img": "img/recetas/smoothie-bowl-de-frutos-rojos.jpg",
   "autor": "Miscellaneous contributor",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Green_smoothie_bowl_with_berries_and_seeds.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Green_smoothie_bowl_with_berries_and_seeds.jpg",
+  "realce": 1
  },
  "Batido de plátano y fresa": {
   "img": "img/recetas/batido-de-platano-y-fresa.jpg",
   "autor": "chispita_666 from Seattle, USA",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Batido_-_pl%C3%A1tano_%2B_fresas.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Batido_-_pl%C3%A1tano_%2B_fresas.jpg",
+  "realce": 1
  },
  "Zumo de naranja y zanahoria": {
   "img": "img/recetas/zumo-de-naranja-y-zanahoria.jpg",
   "autor": "Ka23 13",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Juice_smoothie_compote_20250430_073919.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Juice_smoothie_compote_20250430_073919.jpg",
+  "realce": 1
  },
  "Granola casera": {
   "img": "img/recetas/granola-casera.jpg",
   "autor": "No machine-readable author provided. Miskatonic assumed (based on copyright clai",
   "licencia": "CC BY 2.5",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Granola03242006.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Granola03242006.JPG",
+  "realce": 1
  },
  "Crepes": {
   "img": "img/recetas/crepes.jpg",
   "autor": "David Monniaux",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg",
+  "realce": 1
  },
  "Gofres caseros": {
   "img": "img/recetas/gofres-caseros.jpg",
   "autor": "Parkerman &amp; Christie from San Diego, USA",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Waffles_with_Strawberries.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Waffles_with_Strawberries.jpg",
+  "realce": 1
  },
  "Magdalenas caseras": {
   "img": "img/recetas/magdalenas-caseras.jpg",
   "autor": "W.carter",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Plain_vanilla_muffin_in_Tuntorp.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Plain_vanilla_muffin_in_Tuntorp.jpg",
+  "realce": 1
  },
  "Churros con chocolate": {
   "img": "img/recetas/churros-con-chocolate.jpg",
   "autor": "Jorge Castro Ruso",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chocolate_con_churros_20180604_094957.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chocolate_con_churros_20180604_094957.jpg",
+  "realce": 1
  },
  "Muffins de arándanos": {
   "img": "img/recetas/muffins-de-arandanos.jpg",
   "autor": "SKopp",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Blueberry_muffins,_whole_and_partial.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Blueberry_muffins,_whole_and_partial.jpg",
+  "realce": 1
  },
  "Huevos benedictinos": {
   "img": "img/recetas/huevos-benedictinos.jpg",
   "autor": "Mark Miller",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Traditional_Eggs_Benedict.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Traditional_Eggs_Benedict.jpg",
+  "realce": 1
  },
  "Tostada de salmón ahumado y queso crema": {
   "img": "img/recetas/tostada-de-salmon-ahumado-y-queso-crema.jpg",
   "autor": "Andy Li",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:SMOKED_SALMON_TOAST_-_17_GRAMS_2025-09-20.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:SMOKED_SALMON_TOAST_-_17_GRAMS_2025-09-20.jpg",
+  "realce": 1
  },
  "Tostada de champiñones con huevo poché": {
   "img": "img/recetas/tostada-de-champinones-con-huevo-poche.jpg",
   "autor": "Katherine Lim from Melbourne, Australia",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Saut%C3%A9ed_field_mushrooms_at_The_Wooden_Whisk_in_St_Leonards.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Saut%C3%A9ed_field_mushrooms_at_The_Wooden_Whisk_in_St_Leonards.jpg",
+  "realce": 1
  },
  "Frittata de verduras": {
   "img": "img/recetas/frittata-de-verduras.jpg",
   "autor": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 17-40mm f/4 L",
   "licencia": "GFDL 1.2",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Frittata02.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Frittata02.jpg",
+  "realce": 1
  },
  "Quiche lorraine": {
   "img": "img/recetas/quiche-lorraine.jpg",
   "autor": "Arnaud 25",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Quiche_lorraine_04.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Quiche_lorraine_04.jpg",
+  "realce": 1
  },
  "Desayuno inglés": {
   "img": "img/recetas/desayuno-ingles.jpg",
   "autor": "Acabashi",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Full_English_breakfast_at_the_Chalet_Cafe,_Cowfold,_West_Sussex,_England.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Full_English_breakfast_at_the_Chalet_Cafe,_Cowfold,_West_Sussex,_England.jpg",
+  "realce": 1
  },
  "Tortilla de espinacas y queso": {
   "img": "img/recetas/tortilla-de-espinacas-y-queso.jpg",
   "autor": "David Pursehouse from Kawasaki, Japan",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Spinach_omelette_(3278835124).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Spinach_omelette_(3278835124).jpg",
+  "realce": 1
  },
  "Bocadillo de jamón serrano con tomate": {
   "img": "img/recetas/bocadillo-de-jamon-serrano-con-tomate.jpg",
   "autor": "travelwayoflife",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bocadillo_de_Jam%C3%B3n_Serrano_-_travelwayoflife.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bocadillo_de_Jam%C3%B3n_Serrano_-_travelwayoflife.jpg",
+  "realce": 1
  },
  "Bizcocho de chocolate": {
   "img": "img/recetas/bizcocho-de-chocolate.jpg",
   "autor": "Luisa Contreras",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bizcocho_de_chocolate_y_nata.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bizcocho_de_chocolate_y_nata.jpg",
+  "realce": 1
  },
  "Brownie de chocolate": {
   "img": "img/recetas/brownie-de-chocolate.jpg",
   "autor": "Ɱ",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chocolatebrownie.JPG",
+  "realce": 1
  },
  "Galletas con pepitas de chocolate": {
   "img": "img/recetas/galletas-con-pepitas-de-chocolate.jpg",
   "autor": "Jonathunder",
   "licencia": "GFDL 1.2",
-  "fuente": "https://commons.wikimedia.org/wiki/File:6cookies.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:6cookies.JPG",
+  "realce": 1
  },
  "Rollitos de canela": {
   "img": "img/recetas/rollitos-de-canela.jpg",
   "autor": "Horacio Cambeiro",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Rollo_de_canela_(Cinnamon_roll).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Rollo_de_canela_(Cinnamon_roll).jpg",
+  "realce": 1
  },
  "Bizcocho de zanahoria": {
   "img": "img/recetas/bizcocho-de-zanahoria.jpg",
   "autor": "Muago",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Torta_de_zanahoria.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Torta_de_zanahoria.jpg",
+  "realce": 1
  },
  "Brochetas de fruta con chocolate": {
   "img": "img/recetas/brochetas-de-fruta-con-chocolate.jpg",
   "autor": "IndayLiburan",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Fruit_Kebabs%22.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Fruit_Kebabs%22.jpg",
+  "realce": 1
  },
  "Hummus con crudités": {
   "img": "img/recetas/hummus-con-crudites.jpg",
   "autor": "Popo le Chien",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Houmous.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Houmous.jpg",
+  "realce": 1
  },
  "Nachos con queso y guacamole": {
   "img": "img/recetas/nachos-con-queso-y-guacamole.jpg",
   "autor": "Andy Li",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:NACHOS_-_Montagues_Tex_Mex_2026-06-03.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:NACHOS_-_Montagues_Tex_Mex_2026-06-03.jpg",
+  "realce": 1
  },
  "Tortitas de arroz con crema de cacahuete y plátano": {
   "img": "img/recetas/tortitas-de-arroz-con-crema-de-cacahuete-y-platano.jpg",
   "autor": "Lablascovegmenu from London",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tortitas_de_arroz_con_romesco_y_hierbabuena_(4525000875).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tortitas_de_arroz_con_romesco_y_hierbabuena_(4525000875).jpg",
+  "realce": 1
  },
  "Croissants de jamón y queso": {
   "img": "img/recetas/croissants-de-jamon-y-queso.jpg",
   "autor": "Daderot",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Ham_and_cheese_croissant_-_San_Francisco.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Ham_and_cheese_croissant_-_San_Francisco.jpg",
+  "realce": 1
  },
  "Banana bread": {
   "img": "img/recetas/banana-bread.jpg",
   "autor": "Shisma",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Banana_bread_slices.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Banana_bread_slices.jpg",
+  "realce": 1
  },
  "Pudin de chía con mango": {
   "img": "img/recetas/pudin-de-chia-con-mango.jpg",
   "autor": "Miscellaneous contributor",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chia_seed_pudding_in_a_tea_cup.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chia_seed_pudding_in_a_tea_cup.jpg",
+  "realce": 1
  },
  "Tostas de queso brie con miel y nueces": {
   "img": "img/recetas/tostas-de-queso-brie-con-miel-y-nueces.jpg",
   "autor": "USDAgov",
   "licencia": "Public domain",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pollinator_Festival_at_USDA_Farmer%27s_Market_and_Night_Farmers_Market)_(20160624-AMS-LSC-0644).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pollinator_Festival_at_USDA_Farmer%27s_Market_and_Night_Farmers_Market)_(20160624-AMS-LSC-0644).jpg",
+  "realce": 1
  },
  "Pan con chocolate": {
   "img": "img/recetas/pan-con-chocolate.jpg",
   "autor": "pika1935",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:%E3%83%AD%E3%82%A4%E3%82%BA%E3%83%81%E3%83%A7%E3%82%B3_%E3%83%91%E3%83%B3_(22053777770).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:%E3%83%AD%E3%82%A4%E3%82%BA%E3%83%81%E3%83%A7%E3%82%B3_%E3%83%91%E3%83%B3_(22053777770).jpg",
+  "realce": 1
  },
  "Rosquillas de anís": {
   "img": "img/recetas/rosquillas-de-anis.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Rosquillas_panaderas.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Rosquillas_panaderas.jpg",
+  "realce": 1
  },
  "Ramen de pollo": {
   "img": "img/recetas/ramen-de-pollo.jpg",
   "autor": "Lusheeta at Japanese Wikipedia",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Soy_ramen.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Soy_ramen.jpg",
+  "realce": 1
  },
  "Makis de salmón y aguacate": {
   "img": "img/recetas/makis-de-salmon-y-aguacate.jpg",
   "autor": "Phengphian Laogumnerd Cuisine",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Fresh_and_delicious_maki_roll_from_Phengphian_Laogumnerd_Cuisine.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Fresh_and_delicious_maki_roll_from_Phengphian_Laogumnerd_Cuisine.jpg",
+  "realce": 1
  },
  "Pollo katsu con curry japonés": {
   "img": "img/recetas/pollo-katsu-con-curry-japones.jpg",
   "autor": "Ocdp",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Katsu-curry_003.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Katsu-curry_003.jpg",
+  "realce": 1
  },
  "Onigiris de atún": {
   "img": "img/recetas/onigiris-de-atun.jpg",
   "autor": "Ocdp",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Onigiri_002.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Onigiri_002.jpg",
+  "realce": 1
  },
  "Bibimbap": {
   "img": "img/recetas/bibimbap.jpg",
   "autor": "abex (a flickr user)",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Korean.food-Bibimbap-02.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Korean.food-Bibimbap-02.jpg",
+  "realce": 1
  },
  "Arroz frito con kimchi": {
   "img": "img/recetas/arroz-frito-con-kimchi.jpg",
   "autor": "Sharon Ang",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Kimchi_fried_rice.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Kimchi_fried_rice.jpg",
+  "realce": 1
  },
  "Pho de ternera": {
   "img": "img/recetas/pho-de-ternera.jpg",
   "autor": "Andy Li",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pho_Bo_by_Banh_%26_Mee_in_Kirkgate_Market.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pho_Bo_by_Banh_%26_Mee_in_Kirkgate_Market.jpg",
+  "realce": 1
  },
  "Rollitos vietnamitas de papel de arroz con gambas": {
   "img": "img/recetas/rollitos-vietnamitas-de-papel-de-arroz-con-gambas.jpg",
   "autor": "Desconocido",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Summer_roll.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Summer_roll.jpg",
+  "realce": 1
  },
  "Curry verde tailandés de pollo": {
   "img": "img/recetas/curry-verde-tailandes-de-pollo.jpg",
   "autor": "Acabashi",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_at_Highgate_Cricket_Club,_Crouch_End,_London_1.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_at_Highgate_Cricket_Club,_Crouch_End,_London_1.jpg",
+  "realce": 1
  },
  "Pollo con anacardos": {
   "img": "img/recetas/pollo-con-anacardos.jpg",
   "autor": "Jaysin Trevino from Evanston, IL, US",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Cashew_Chicken_(6078860960).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Cashew_Chicken_(6078860960).jpg",
+  "realce": 1
  },
  "Pollo tikka masala": {
   "img": "img/recetas/pollo-tikka-masala.jpg",
   "autor": "Kelly Sue",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_Tikka_Masala_KellySue.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_Tikka_Masala_KellySue.JPG",
+  "realce": 1
  },
  "Dal de lentejas rojas": {
   "img": "img/recetas/dal-de-lentejas-rojas.jpg",
   "autor": "Solehachikhalkar",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Masoor_Dal_in_Dhaba_Style.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Masoor_Dal_in_Dhaba_Style.jpg",
+  "realce": 1
  },
  "Nasi goreng": {
   "img": "img/recetas/nasi-goreng.jpg",
   "autor": "Siliconprophet",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Nasi_goreng_at_warung_garasi_ubud_bali.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Nasi_goreng_at_warung_garasi_ubud_bali.jpg",
+  "realce": 1
  },
  "Pollo kung pao": {
   "img": "img/recetas/pollo-kung-pao.jpg",
   "autor": "John Thompson from Iqaluit",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:May%27s_Garden_Restaurant,_Ottawa_-_Kung_Pao_Chicken_(6454330343).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:May%27s_Garden_Restaurant,_Ottawa_-_Kung_Pao_Chicken_(6454330343).jpg",
+  "realce": 1
  },
  "Mapo tofu": {
   "img": "img/recetas/mapo-tofu.jpg",
   "autor": "Rezwalker",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Homemade_Mapo_doufu.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Homemade_Mapo_doufu.jpg",
+  "realce": 1
  },
  "Pollo adobo filipino": {
   "img": "img/recetas/pollo-adobo-filipino.jpg",
   "autor": "dbgg1979 on flickr",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_adobo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_adobo.jpg",
+  "realce": 1
  },
  "Tacos al pastor": {
   "img": "img/recetas/tacos-al-pastor.jpg",
   "autor": "T.Tseng",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tacos_al_pastor,_taco_de_panza.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tacos_al_pastor,_taco_de_panza.jpg",
+  "realce": 1
  },
  "Chilaquiles rojos con huevo": {
   "img": "img/recetas/chilaquiles-rojos-con-huevo.jpg",
   "autor": "Chris Woodrich",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chilaquiles_at_the_Grand_Cantina,_Windsor,_Ontario,_2025-09-01_03.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chilaquiles_at_the_Grand_Cantina,_Windsor,_Ontario,_2025-09-01_03.jpg",
+  "realce": 1
  },
  "Ceviche peruano": {
   "img": "img/recetas/ceviche-peruano.jpg",
   "autor": "No machine-readable author provided. Manuel González Olaechea assumed (based on ",
   "licencia": "CC BY 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Ceviche_del_Per%C3%BA.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Ceviche_del_Per%C3%BA.jpg",
+  "realce": 1
  },
  "Lomo saltado": {
   "img": "img/recetas/lomo-saltado.jpg",
   "autor": "WikiHes",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Lomo-saltado-perudelights.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lomo-saltado-perudelights.jpg",
+  "realce": 1
  },
  "Arepas de reina pepiada": {
   "img": "img/recetas/arepas-de-reina-pepiada.jpg",
   "autor": "Mitdralla",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Arepa-reina-pepiada-arepasdelgringo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Arepa-reina-pepiada-arepasdelgringo.jpg",
+  "realce": 1
  },
  "Empanadas argentinas de carne": {
   "img": "img/recetas/empanadas-argentinas-de-carne.jpg",
   "autor": "Horacio Cambeiro",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Empanadas_argentinas_fritas_de_pollo_(Argentina).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Empanadas_argentinas_fritas_de_pollo_(Argentina).jpg",
+  "realce": 1
  },
  "Feijoada": {
   "img": "img/recetas/feijoada.jpg",
   "autor": "Bradleyzm",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Feijoada_%C3%A0_brasileira_-02.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Feijoada_%C3%A0_brasileira_-02.jpg",
+  "realce": 1
  },
  "Pão de queijo": {
   "img": "img/recetas/pao-de-queijo.jpg",
   "autor": "Murilo manzini",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Cheesebread.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Cheesebread.jpg",
+  "realce": 1
  },
  "Pollo jerk": {
   "img": "img/recetas/pollo-jerk.jpg",
   "autor": "stu_spivack",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Jerk_chicken_plate.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Jerk_chicken_plate.jpg",
+  "realce": 1
  },
  "Tajine de pollo con limón y aceitunas": {
   "img": "img/recetas/tajine-de-pollo-con-limon-y-aceitunas.jpg",
   "autor": "Foodista",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Moroccan_food-Chicken_tagine_with_preserved_lemons_and_olives-01.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Moroccan_food-Chicken_tagine_with_preserved_lemons_and_olives-01.jpg",
+  "realce": 1
  },
  "Harira": {
   "img": "img/recetas/harira.jpg",
   "autor": "إيان",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:%D8%AD%D8%B1%D9%8A%D8%B1%D8%A9.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:%D8%AD%D8%B1%D9%8A%D8%B1%D8%A9.jpg",
+  "realce": 1
  },
  "Mafé de pollo con cacahuete": {
   "img": "img/recetas/mafe-de-pollo-con-cacahuete.jpg",
   "autor": "A Healthier Michigan from Detroit, United States",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:African_Chicken_Peanut_Stew_(37673757141).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:African_Chicken_Peanut_Stew_(37673757141).jpg",
+  "realce": 1
  },
  "Falafel con salsa de yogur": {
   "img": "img/recetas/falafel-con-salsa-de-yogur.jpg",
   "autor": "Redboston",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Falafel_serving.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Falafel_serving.jpg",
+  "realce": 1
  },
  "Tabulé": {
   "img": "img/recetas/tabule.jpg",
   "autor": "cyclonebill",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Tabbouleh.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Tabbouleh.jpg",
+  "realce": 1
  },
  "Musaka griega": {
   "img": "img/recetas/musaka-griega.jpg",
   "autor": "Robert Kindermann aka RobertK",
   "licencia": "CC BY-SA 2.5",
-  "fuente": "https://commons.wikimedia.org/wiki/File:MussakasMeMelitsanesKePatates01.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:MussakasMeMelitsanesKePatates01.JPG",
+  "realce": 1
  },
  "Menemen": {
   "img": "img/recetas/menemen.jpg",
   "autor": "やましこ",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Menemen_(49657982813).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Menemen_(49657982813).jpg",
+  "realce": 1
  },
  "Kofta de cordero": {
   "img": "img/recetas/kofta-de-cordero.jpg",
   "autor": "Foodista",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:K%C3%B6fte_kebabs.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:K%C3%B6fte_kebabs.jpg",
+  "realce": 1
  },
  "Baba ganoush": {
   "img": "img/recetas/baba-ganoush.jpg",
   "autor": "Breville USA",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Baba_Ganoush_05of05_(8735238183).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Baba_Ganoush_05of05_(8735238183).jpg",
+  "realce": 1
  },
  "Inicio Lista": {
   "img": "img/recetas/inicio-lista.jpg",
@@ -1190,865 +1382,1009 @@
   "img": "img/recetas/pulpo-a-la-gallega.jpg",
   "autor": "Dylanmonch vigo",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Raci%C3%B3n_de_pulpo_a_feira_en_Vigo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Raci%C3%B3n_de_pulpo_a_feira_en_Vigo.jpg",
+  "realce": 1
  },
  "Bacalao al pil pil": {
   "img": "img/recetas/bacalao-al-pil-pil.jpg",
   "autor": "Javier Lastras from España/Spain",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bacalao-pil-pil-02-jlastras.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bacalao-pil-pil-02-jlastras.jpg",
+  "realce": 1
  },
  "Bacalao a la vizcaína": {
   "img": "img/recetas/bacalao-a-la-vizcaina.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bacalao_Vizcaina_(Marug%C3%A1n).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bacalao_Vizcaina_(Marug%C3%A1n).jpg",
+  "realce": 1
  },
  "Fideuá": {
   "img": "img/recetas/fideua.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Plato_t%C3%ADpico_de_fideu%C3%A1_de_pescado_y_marisco.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Plato_t%C3%ADpico_de_fideu%C3%A1_de_pescado_y_marisco.jpg",
+  "realce": 1
  },
  "Arroz negro": {
   "img": "img/recetas/arroz-negro.jpg",
   "autor": "JArribasphoto",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_negro_con_tinta_de_calamar_y_langostinos_en_paellera.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_negro_con_tinta_de_calamar_y_langostinos_en_paellera.jpg",
+  "realce": 1
  },
  "Arroz caldoso con bogavante": {
   "img": "img/recetas/arroz-caldoso-con-bogavante.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_con_Bogavante_(Caldoso).JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_con_Bogavante_(Caldoso).JPG",
+  "realce": 1
  },
  "Caldo gallego": {
   "img": "img/recetas/caldo-gallego.jpg",
   "autor": "Juan Mejuto",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Caldo_gallego_-_juantiagues.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Caldo_gallego_-_juantiagues.jpg",
+  "realce": 1
  },
  "Ajoblanco": {
   "img": "img/recetas/ajoblanco.jpg",
   "autor": "Popo le Chien",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Ajo_blanco.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Ajo_blanco.jpg",
+  "realce": 1
  },
  "Escalivada": {
   "img": "img/recetas/escalivada.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Plato_de_escalivada_con_at%C3%BAn.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Plato_de_escalivada_con_at%C3%BAn.jpg",
+  "realce": 1
  },
  "Pimientos de padrón": {
   "img": "img/recetas/pimientos-de-padron.jpg",
   "autor": "Cook And Drink",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pimientos_de_Padron_Valencia_2026.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pimientos_de_Padron_Valencia_2026.jpg",
+  "realce": 1
  },
  "Patatas bravas": {
   "img": "img/recetas/patatas-bravas.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Patatas_bravas._Tapa_de_bar_(Espa%C3%B1a).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Patatas_bravas._Tapa_de_bar_(Espa%C3%B1a).jpg",
+  "realce": 1
  },
  "Croquetas de jamón": {
   "img": "img/recetas/croquetas-de-jamon.jpg",
   "autor": "deramaenrama",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Croquetas_caseras_de_jam%C3%B3n_en_Salamanca.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Croquetas_caseras_de_jam%C3%B3n_en_Salamanca.jpg",
+  "realce": 1
  },
  "Rabo de toro": {
   "img": "img/recetas/rabo-de-toro.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Rabo_de_toro,_gastronom%C3%ADa_rural,_comarca_Maestrazgo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Rabo_de_toro,_gastronom%C3%ADa_rural,_comarca_Maestrazgo.jpg",
+  "realce": 1
  },
  "Carrilleras al vino tinto": {
   "img": "img/recetas/carrilleras-al-vino-tinto.jpg",
   "autor": "LWY from Pasadena, USA",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Carrillada_Ib%C3%A9rica_Sevilla.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Carrillada_Ib%C3%A9rica_Sevilla.jpg",
+  "realce": 1
  },
  "Conejo al ajillo": {
   "img": "img/recetas/conejo-al-ajillo.jpg",
   "autor": "Avicentegil",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Conejo_al_ajillo_con_patatas.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Conejo_al_ajillo_con_patatas.jpg",
+  "realce": 1
  },
  "Pollo al chilindrón": {
   "img": "img/recetas/pollo-al-chilindron.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chilindr%C3%B3n_-_Pollo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chilindr%C3%B3n_-_Pollo.jpg",
+  "realce": 1
  },
  "Merluza a la gallega": {
   "img": "img/recetas/merluza-a-la-gallega.jpg",
   "autor": "sporras from Madrid, Spain",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Plato_de_merluza.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Plato_de_merluza.jpg",
+  "realce": 1
  },
  "Sardinas a la plancha": {
   "img": "img/recetas/sardinas-a-la-plancha.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Sardinas_a_la_plancha-_C%C3%A1diz_-_2009.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sardinas_a_la_plancha-_C%C3%A1diz_-_2009.jpg",
+  "realce": 1
  },
  "Boquerones en vinagre": {
   "img": "img/recetas/boquerones-en-vinagre.jpg",
   "autor": "cyclonebill from Copenhagen, Denmark",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Ansjoser_i_eddike_(4253991355).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Ansjoser_i_eddike_(4253991355).jpg",
+  "realce": 1
  },
  "Calamares encebollados": {
   "img": "img/recetas/calamares-encebollados.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Calamares_encebollados.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Calamares_encebollados.jpg",
+  "realce": 1
  },
  "Migas extremeñas": {
   "img": "img/recetas/migas-extremenas.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Migas_de_Pastor,_Maestrazgo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Migas_de_Pastor,_Maestrazgo.jpg",
+  "realce": 1
  },
  "Papas arrugadas con mojo picón": {
   "img": "img/recetas/papas-arrugadas-con-mojo-picon.jpg",
   "autor": "Fer..",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Papasarrugadas.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Papasarrugadas.jpg",
+  "realce": 1
  },
  "Pipirrana": {
   "img": "img/recetas/pipirrana.jpg",
   "autor": "Avicentegil",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Ensalada_murciana_IMGP4187.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Ensalada_murciana_IMGP4187.JPG",
+  "realce": 1
  },
  "Empanada gallega de atún": {
   "img": "img/recetas/empanada-gallega-de-atun.jpg",
   "autor": "Yoolian",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Empanada_gallega_de_caballa_(1944px).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Empanada_gallega_de_caballa_(1944px).jpg",
+  "realce": 1
  },
  "Crema de calabaza": {
   "img": "img/recetas/crema-de-calabaza.jpg",
   "autor": "Laia Gil",
   "licencia": "CC BY 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Crema_de_calabaza.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Crema_de_calabaza.JPG",
+  "realce": 1
  },
  "Vichyssoise": {
   "img": "img/recetas/vichyssoise.jpg",
   "autor": "Desconocido",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Vichyssoise_potato_and_leek_cold_soup_bottles_Vikings_Luxury_Dinner_Buffet_26_January_2025_Philippines4.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Vichyssoise_potato_and_leek_cold_soup_bottles_Vikings_Luxury_Dinner_Buffet_26_January_2025_Philippines4.jpg",
+  "realce": 1
  },
  "Crema de champiñones": {
   "img": "img/recetas/crema-de-champinones.jpg",
   "autor": "Redeemer|Vodesnet",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Cream_Mushroom_soup_2.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Cream_Mushroom_soup_2.jpg",
+  "realce": 1
  },
  "Tocino de cielo": {
   "img": "img/recetas/tocino-de-cielo.jpg",
   "autor": "Venta Aurelio",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tocino-de-cielo-casero-restaurante-chipiona-venta-aurelio.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tocino-de-cielo-casero-restaurante-chipiona-venta-aurelio.JPG",
+  "realce": 1
  },
  "Quesada pasiega": {
   "img": "img/recetas/quesada-pasiega.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Quesada.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Quesada.jpg",
+  "realce": 1
  },
  "Filloas": {
   "img": "img/recetas/filloas.jpg",
   "autor": "juantiagues",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:As_Filloas_(24631260401).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:As_Filloas_(24631260401).jpg",
+  "realce": 1
  },
  "Pestiños": {
   "img": "img/recetas/pestinos.jpg",
   "autor": "Ismael Olea",
   "licencia": "Public domain",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pesti%C3%B1os_3.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pesti%C3%B1os_3.jpg",
+  "realce": 1
  },
  "Peras al vino": {
   "img": "img/recetas/peras-al-vino.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pera_al_vino.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pera_al_vino.jpg",
+  "realce": 1
  },
  "Manzanas asadas": {
   "img": "img/recetas/manzanas-asadas.jpg",
   "autor": "Alabama Extension",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Hot_and_Sweet_Baked_Apples_-_50495420941.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Hot_and_Sweet_Baked_Apples_-_50495420941.jpg",
+  "realce": 1
  },
  "Flan de queso": {
   "img": "img/recetas/flan-de-queso.jpg",
   "autor": "Jeanne Tiong",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Leche_flan_Filipinas.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Leche_flan_Filipinas.jpg",
+  "realce": 1
  },
  "Mousse de chocolate": {
   "img": "img/recetas/mousse-de-chocolate.jpg",
   "autor": "jules / stonesoup",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chocolate_mousse_-_stonesoup.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chocolate_mousse_-_stonesoup.jpg",
+  "realce": 1
  },
  "Cuajada con miel y nueces": {
   "img": "img/recetas/cuajada-con-miel-y-nueces.jpg",
   "autor": "Javier Lastras",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Cuajada_Casera_con_Miel.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Cuajada_Casera_con_Miel.jpg",
+  "realce": 1
  },
  "Ensalada de garbanzos": {
   "img": "img/recetas/ensalada-de-garbanzos.jpg",
   "autor": "Cajsa Lilliehook from Portland",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chickpea_Chop_Salad_(9484308160).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chickpea_Chop_Salad_(9484308160).jpg",
+  "realce": 1
  },
  "Ensalada de lentejas": {
   "img": "img/recetas/ensalada-de-lentejas.jpg",
   "autor": "Joey Doll",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Lentil_salad_(29308018298).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lentil_salad_(29308018298).jpg",
+  "realce": 1
  },
  "Ensalada César": {
   "img": "img/recetas/ensalada-cesar.jpg",
   "autor": "Banej",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Caesar_Salad_from_Tony_Roma_Restaurant-_March_2024_02.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Caesar_Salad_from_Tony_Roma_Restaurant-_March_2024_02.jpg",
+  "realce": 1
  },
  "Ensalada griega": {
   "img": "img/recetas/ensalada-griega.jpg",
   "autor": "https://www.flickr.com/photos/zone41/",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Greek_Salad_Choriatiki.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Greek_Salad_Choriatiki.jpg",
+  "realce": 1
  },
  "Revuelto de espárragos trigueros": {
   "img": "img/recetas/revuelto-de-esparragos-trigueros.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Revuelto_de_esp%C3%A1rragos.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Revuelto_de_esp%C3%A1rragos.jpg",
+  "realce": 1
  },
  "Pollo al limón": {
   "img": "img/recetas/pollo-al-limon.jpg",
   "autor": "Willis Lam",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tenglong_Chinese_Restaurant_Lemon_Chicken_(37577556406).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tenglong_Chinese_Restaurant_Lemon_Chicken_(37577556406).jpg",
+  "realce": 1
  },
  "Pollo a la cerveza": {
   "img": "img/recetas/pollo-a-la-cerveza.jpg",
   "autor": "Maryte Peralta",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Seco_de_Pollo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Seco_de_Pollo.jpg",
+  "realce": 1
  },
  "Solomillo de cerdo al whisky": {
   "img": "img/recetas/solomillo-de-cerdo-al-whisky.jpg",
   "autor": "Miguelbremen",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Solomillo_al_whisky.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Solomillo_al_whisky.JPG",
+  "realce": 1
  },
  "Albóndigas de pollo en salsa de tomate": {
   "img": "img/recetas/albondigas-de-pollo-en-salsa-de-tomate.jpg",
   "autor": "Carmelfak",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Keto_Chicken_Meatballs.png"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Keto_Chicken_Meatballs.png",
+  "realce": 1
  },
  "Hamburguesas de lentejas": {
   "img": "img/recetas/hamburguesas-de-lentejas.jpg",
   "autor": "Samuel Rengifo",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Deliciosas_hamburguesas_de_lenteja_en_Buga.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Deliciosas_hamburguesas_de_lenteja_en_Buga.JPG",
+  "realce": 1
  },
  "Berenjenas a la parmesana": {
   "img": "img/recetas/berenjenas-a-la-parmesana.jpg",
   "autor": "Schellenberg",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Parmigiana_di_melanzane.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Parmigiana_di_melanzane.jpg",
+  "realce": 1
  },
  "Lasaña de carne": {
   "img": "img/recetas/lasana-de-carne.jpg",
   "autor": "jules / stonesoup",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lasagne_-_stonesoup.jpg",
+  "realce": 1
  },
  "Lasaña de verduras": {
   "img": "img/recetas/lasana-de-verduras.jpg",
   "autor": "jeffreyw",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Lasagna_(1).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lasagna_(1).jpg",
+  "realce": 1
  },
  "Risotto de setas": {
   "img": "img/recetas/risotto-de-setas.jpg",
   "autor": "Cassinam",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Esno4Wkmana_jul_2014_Cassnam_067.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Esno4Wkmana_jul_2014_Cassnam_067.jpg",
+  "realce": 1
  },
  "Espaguetis con almejas": {
   "img": "img/recetas/espaguetis-con-almejas.jpg",
   "autor": "Alpha from Melbourne, Australia",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Spaghetti_alle_vongole,_Cafe_a_Taglio,_St._Kilda.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Spaghetti_alle_vongole,_Cafe_a_Taglio,_St._Kilda.jpg",
+  "realce": 1
  },
  "Pasta con brócoli y ajo": {
   "img": "img/recetas/pasta-con-brocoli-y-ajo.jpg",
   "autor": "Federica.tamburini.75",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Orecchiette_broccoli_e_salsiccia.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Orecchiette_broccoli_e_salsiccia.jpg",
+  "realce": 1
  },
  "Salmón al horno con verduras": {
   "img": "img/recetas/salmon-al-horno-con-verduras.jpg",
   "autor": "Gerda Arendt",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Steckenroth,_salmon_on_baked_vegetables.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Steckenroth,_salmon_on_baked_vegetables.jpg",
+  "realce": 1
  },
  "Merluza al horno con patatas": {
   "img": "img/recetas/merluza-al-horno-con-patatas.jpg",
   "autor": "El Pantera",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:MerluzaConBechamel-P1090667.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:MerluzaConBechamel-P1090667.JPG",
+  "realce": 1
  },
  "Lubina a la espalda": {
   "img": "img/recetas/lubina-a-la-espalda.jpg",
   "autor": "Tamorlan",
   "licencia": "CC BY 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Lubina_a_la_Espalda-2009.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Lubina_a_la_Espalda-2009.jpg",
+  "realce": 1
  },
  "Garbanzos con bacalao": {
   "img": "img/recetas/garbanzos-con-bacalao.jpg",
   "autor": "Toniher",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Potaje_de_vigilia.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Potaje_de_vigilia.jpg",
+  "realce": 1
  },
  "Alubias rojas con chorizo": {
   "img": "img/recetas/alubias-rojas-con-chorizo.jpg",
   "autor": "Horacio Cambeiro",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Argentine_Red_Bean_Stew_with_Chorizo_and_Bacon_(94523).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Argentine_Red_Bean_Stew_with_Chorizo_and_Bacon_(94523).jpg",
+  "realce": 1
  },
  "Pechuga a la plancha con verduras": {
   "img": "img/recetas/pechuga-a-la-plancha-con-verduras.jpg",
   "autor": "HaJunkiyada",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Grilled_Chicken_with_Roasted_Vegetables.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Grilled_Chicken_with_Roasted_Vegetables.jpg",
+  "realce": 1
  },
  "Batido verde": {
   "img": "img/recetas/batido-verde.jpg",
   "autor": "rawpixel.com",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Kiwi_Smoothie.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Kiwi_Smoothie.jpg",
+  "realce": 1
  },
  "Bizcocho de naranja": {
   "img": "img/recetas/bizcocho-de-naranja.jpg",
   "autor": "Marta Gala (http://menucompleto.blogspot.com])",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bizcocho_de_naranja_-_Marta_Gala.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bizcocho_de_naranja_-_Marta_Gala.jpg",
+  "realce": 1
  },
  "Tarta de manzana": {
   "img": "img/recetas/tarta-de-manzana.jpg",
   "autor": "Manuel FLURY",
   "licencia": "CC BY 2.5",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tarte_aux_pommes.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tarte_aux_pommes.jpg",
+  "realce": 1
  },
  "Galletas de mantequilla": {
   "img": "img/recetas/galletas-de-mantequilla.jpg",
   "autor": "Constantin Barbu",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Danish_butter_cookies_in_container_with_wrappers,_December_2009.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Danish_butter_cookies_in_container_with_wrappers,_December_2009.jpg",
+  "realce": 1
  },
  "Bacalao a la Brás": {
   "img": "img/recetas/bacalao-a-la-bras.jpg",
   "autor": "Fpenteado at en.wikipedia",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bacalhau_a_Bras.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bacalhau_a_Bras.jpg",
+  "realce": 1
  },
  "Pastéis de nata": {
   "img": "img/recetas/pasteis-de-nata.jpg",
   "autor": "Paul Arps from The Netherlands",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pasteis_de_nata_(Lissabon_2016)_(26069956686).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pasteis_de_nata_(Lissabon_2016)_(26069956686).jpg",
+  "realce": 1
  },
  "Goulash húngaro": {
   "img": "img/recetas/goulash-hungaro.jpg",
   "autor": "Ralf Roletschek",
   "licencia": "GFDL 1.2",
-  "fuente": "https://commons.wikimedia.org/wiki/File:2009-09-gulasch-p%C3%B6rk%C3%B6lt-paprikas-3.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:2009-09-gulasch-p%C3%B6rk%C3%B6lt-paprikas-3.jpg",
+  "realce": 1
  },
  "Escalope a la vienesa": {
   "img": "img/recetas/escalope-a-la-vienesa.jpg",
   "autor": "Kobako",
   "licencia": "CC BY-SA 2.5",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Wiener-Schnitzel02.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Wiener-Schnitzel02.jpg",
+  "realce": 1
  },
  "Pierogi de patata y queso": {
   "img": "img/recetas/pierogi-de-patata-y-queso.jpg",
   "autor": "Aw58",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pierogi_z_mas%C5%82em_-_2023.03.31.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pierogi_z_mas%C5%82em_-_2023.03.31.jpg",
+  "realce": 1
  },
  "Ropa vieja": {
   "img": "img/recetas/ropa-vieja.jpg",
   "autor": "Rinaldo Wurglitsch from Vienna, Austria",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Ropa_vieja,_Cuba_(9419809373).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Ropa_vieja,_Cuba_(9419809373).jpg",
+  "realce": 1
  },
  "Patacones": {
   "img": "img/recetas/patacones.jpg",
   "autor": "Jdvillalobos",
   "licencia": "CC BY 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Patacones_-_Barranquilla.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Patacones_-_Barranquilla.jpg",
+  "realce": 1
  },
  "Ajiaco colombiano": {
   "img": "img/recetas/ajiaco-colombiano.jpg",
   "autor": "ProtoplasmaKid",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Ajiaco_santafere%C3%B1o_11.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Ajiaco_santafere%C3%B1o_11.jpg",
+  "realce": 1
  },
  "Pastel de choclo": {
   "img": "img/recetas/pastel-de-choclo.jpg",
   "autor": "Paloma Baytelman from Santiago, Chile",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pastel_de_choclo.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pastel_de_choclo.jpg",
+  "realce": 1
  },
  "Chili con carne": {
   "img": "img/recetas/chili-con-carne.jpg",
   "autor": "Carstor",
   "licencia": "CC BY-SA 2.5",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg",
+  "realce": 1
  },
  "Shawarma de pollo": {
   "img": "img/recetas/shawarma-de-pollo.jpg",
   "autor": "Andy Li",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg",
+  "realce": 1
  },
  "Pollo tandoori": {
   "img": "img/recetas/pollo-tandoori.jpg",
   "autor": "Miansari66",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tandoori_Chicken_1.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tandoori_Chicken_1.JPG",
+  "realce": 1
  },
  "Chana masala": {
   "img": "img/recetas/chana-masala.jpg",
   "autor": "Simon Law (sfllaw) from Montréal, QC, Canada",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chana_masala.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chana_masala.jpg",
+  "realce": 1
  },
  "Biryani de pollo": {
   "img": "img/recetas/biryani-de-pollo.jpg",
   "autor": "Jyothis",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Shrimp_Biriyani.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Shrimp_Biriyani.JPG",
+  "realce": 1
  },
  "Salmón teriyaki": {
   "img": "img/recetas/salmon-teriyaki.jpg",
   "autor": "Calvin Marquess",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Salmon_Teriyaki.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Salmon_Teriyaki.jpg",
+  "realce": 1
  },
  "Yakisoba": {
   "img": "img/recetas/yakisoba.jpg",
   "autor": "毒島みるく",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Sauce_fried_noodles_of_Gyoza-no-Manshu.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sauce_fried_noodles_of_Gyoza-no-Manshu.jpg",
+  "realce": 1
  },
  "Bulgogi de ternera": {
   "img": "img/recetas/bulgogi-de-ternera.jpg",
   "autor": "Desconocido",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bulgogi_beef_texture2.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bulgogi_beef_texture2.jpg",
+  "realce": 1
  },
  "Pollo agridulce": {
   "img": "img/recetas/pollo-agridulce.jpg",
   "autor": "Miansari66",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Sweet_and_Sour_Chicken_Pakora.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sweet_and_Sour_Chicken_Pakora.JPG",
+  "realce": 1
  },
  "Pad krapow": {
   "img": "img/recetas/pad-krapow.jpg",
   "autor": "Asturio Cantabrio",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Siam_Garden_Phat_kaphrao_ac.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Siam_Garden_Phat_kaphrao_ac.jpg",
+  "realce": 1
  },
  "Tom kha gai": {
   "img": "img/recetas/tom-kha-gai.jpg",
   "autor": "lydiajoy1",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tom_kha_gai2.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tom_kha_gai2.jpg",
+  "realce": 1
  },
  "Souvlaki de cerdo con tzatziki": {
   "img": "img/recetas/souvlaki-de-cerdo-con-tzatziki.jpg",
   "autor": "Miyagawa",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Souvlaki_in_Athens.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Souvlaki_in_Athens.JPG",
+  "realce": 1
  },
  "Ratatouille": {
   "img": "img/recetas/ratatouille.jpg",
   "autor": "Marcus Guimarães",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Ratatouille.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Ratatouille.jpg",
+  "realce": 1
  },
  "Sopa de cebolla gratinada": {
   "img": "img/recetas/sopa-de-cebolla-gratinada.jpg",
   "autor": "jeffreyw",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Mmm...onion_soup_(5344349906).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Mmm...onion_soup_(5344349906).jpg",
+  "realce": 1
  },
  "Bruschetta de tomate": {
   "img": "img/recetas/bruschetta-de-tomate.jpg",
   "autor": "Missvain",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bruschetta_at_The_Bar_at_MacArthur_Place_-_Sarah_Stierch.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bruschetta_at_The_Bar_at_MacArthur_Place_-_Sarah_Stierch.jpg",
+  "realce": 1
  },
  "Minestrone": {
   "img": "img/recetas/minestrone.jpg",
   "autor": "Katrin Morenz from Aachen, Deutschland",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Minestrone_soup.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Minestrone_soup.jpg",
+  "realce": 1
  },
  "Panna cotta con frutos rojos": {
   "img": "img/recetas/panna-cotta-con-frutos-rojos.jpg",
   "autor": "Kimberly Vardeman",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Panna_Cotta_with_fresh_berries_(detail).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Panna_Cotta_with_fresh_berries_(detail).jpg",
+  "realce": 1
  },
  "Fish and chips": {
   "img": "img/recetas/fish-and-chips.jpg",
   "autor": "Grendelkhan",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_plate_with_peas.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_plate_with_peas.jpg",
+  "realce": 1
  },
  "Pastel de carne y puré": {
   "img": "img/recetas/pastel-de-carne-y-pure.jpg",
   "autor": "Andy Li",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Shepherds_pie_-_The_Kew_Greenhouse_Cafe_2025-05-14.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Shepherds_pie_-_The_Kew_Greenhouse_Cafe_2025-05-14.jpg",
+  "realce": 1
  },
  "Mujaddara": {
   "img": "img/recetas/mujaddara.jpg",
   "autor": "Bazel",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Mujaddara.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Mujaddara.jpg",
+  "realce": 1
  },
  "Fattoush": {
   "img": "img/recetas/fattoush.jpg",
   "autor": "Arousing Appetites",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Fattoush_mixed-salad.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Fattoush_mixed-salad.jpg",
+  "realce": 1
  },
  "Koshari": {
   "img": "img/recetas/koshari.jpg",
   "autor": "Dina Said",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg",
+  "realce": 1
  },
  "Enchiladas de pollo": {
   "img": "img/recetas/enchiladas-de-pollo.jpg",
   "autor": "Dahyana Yasada R. R.",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Enchiladas_con_salsa_roja.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Enchiladas_con_salsa_roja.jpg",
+  "realce": 1
  },
  "Huevos rancheros": {
   "img": "img/recetas/huevos-rancheros.jpg",
   "autor": "jeffreyw",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Mmm...huevos_rancheros.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Mmm...huevos_rancheros.jpg",
+  "realce": 1
  },
  "Ají de gallina": {
   "img": "img/recetas/aji-de-gallina.jpg",
   "autor": "Feralbt",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Aj%C3%AD_de_gallina.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Aj%C3%AD_de_gallina.jpg",
+  "realce": 1
  },
  "Causa limeña": {
   "img": "img/recetas/causa-limena.jpg",
   "autor": "F Delventhal from Outside Washington, D.C., US",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Causa_a_la_Lime%C3%B1a_(48836160237).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Causa_a_la_Lime%C3%B1a_(48836160237).jpg",
+  "realce": 1
  },
  "Brigadeiros": {
   "img": "img/recetas/brigadeiros.jpg",
   "autor": "User Mayra (Maych) on Flickr",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Brigadeiro.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Brigadeiro.jpg",
+  "realce": 1
  },
  "Tarta tres leches": {
   "img": "img/recetas/tarta-tres-leches.jpg",
   "autor": "Hungry Dudes",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tres_Leches_Cake_(4).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tres_Leches_Cake_(4).jpg",
+  "realce": 1
  },
  "Sopa de picadillo": {
   "img": "img/recetas/sopa-de-picadillo.jpg",
   "autor": "Xemenendura",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Sopa_de_pan_cocido_abulense.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sopa_de_pan_cocido_abulense.jpg",
+  "realce": 1
  },
  "Tarta de la abuela": {
   "img": "img/recetas/tarta-de-la-abuela.jpg",
   "autor": "Emotionalstates",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tarta_de_Nutella_con_galletas.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tarta_de_Nutella_con_galletas.jpg",
+  "realce": 1
  },
  "Tortilla de atún": {
   "img": "img/recetas/tortilla-de-atun.jpg",
   "autor": "Renee Comet (photographer)",
   "licencia": "Public domain",
-  "fuente": "https://commons.wikimedia.org/wiki/File:FoodOmelete.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:FoodOmelete.jpg",
+  "realce": 1
  },
  "Canelones de carne": {
   "img": "img/recetas/canelones-de-carne.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Canelones_de_carne.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Canelones_de_carne.jpg",
+  "realce": 1
  },
  "Ñoquis con salsa de setas": {
   "img": "img/recetas/noquis-con-salsa-de-setas.jpg",
   "autor": "Paoletta S.",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Gnocchi_di_ricotta_burro_e_salvia.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Gnocchi_di_ricotta_burro_e_salvia.jpg",
+  "realce": 1
  },
  "Tostadas de requesón y tomate": {
   "img": "img/recetas/tostadas-de-requeson-y-tomate.jpg",
   "autor": "Lablascovegmenu from London",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tostadas_con_pasta_de_aguacate_y_tomate_(4562238751).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tostadas_con_pasta_de_aguacate_y_tomate_(4562238751).jpg",
+  "realce": 1
  },
  "Yogur con fruta y avena": {
   "img": "img/recetas/yogur-con-fruta-y-avena.jpg",
   "autor": "T.Tseng",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Yogurt,_fruit,_granola_bowl_(34999358091).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Yogurt,_fruit,_granola_bowl_(34999358091).jpg",
+  "realce": 1
  },
  "Pasta con atún y tomate en 15 minutos": {
   "img": "img/recetas/pasta-con-atun-y-tomate-en-15-minutos.jpg",
   "autor": "Miyuki Meinaka",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_skipjack_tuna_sauce.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_skipjack_tuna_sauce.jpg",
+  "realce": 1
  },
  "Arroz con huevo y tomate": {
   "img": "img/recetas/arroz-con-huevo-y-tomate.jpg",
   "autor": "Jacob Sunol",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_a_la_cubana.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_a_la_cubana.jpg",
+  "realce": 1
  },
  "Quesadillas de jamón y queso": {
   "img": "img/recetas/quesadillas-de-jamon-y-queso.jpg",
   "autor": "Photograph by Mike Peel (www.mikepeel.net).",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:At_Long_Island_2023_267.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:At_Long_Island_2023_267.jpg",
+  "realce": 1
  },
  "Revuelto de calabacín y gambas": {
   "img": "img/recetas/revuelto-de-calabacin-y-gambas.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Revuelto_de_setas_y_gambas,_gastronom%C3%ADa_de_Espa%C3%B1a.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Revuelto_de_setas_y_gambas,_gastronom%C3%ADa_de_Espa%C3%B1a.jpg",
+  "realce": 1
  },
  "Ensalada de garbanzos de bote en 5 minutos": {
   "img": "img/recetas/ensalada-de-garbanzos-de-bote-en-5-minutos.jpg",
   "autor": "FitTasteTic",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Colorful_healthy_Chickpea_Salad_-_49859083608.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Colorful_healthy_Chickpea_Salad_-_49859083608.jpg",
+  "realce": 1
  },
  "Pechuga de pollo al limón en sartén": {
   "img": "img/recetas/pechuga-de-pollo-al-limon-en-sarten.jpg",
   "autor": "Luca Nebuloni from Milan, Italy",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_breast_with_lemon_sauce_(17238222455).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_breast_with_lemon_sauce_(17238222455).jpg",
+  "realce": 1
  },
  "Fideos salteados con verduras y huevo": {
   "img": "img/recetas/fideos-salteados-con-verduras-y-huevo.jpg",
   "autor": "Copenhagen Club. neodalos",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Japchae-bap.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Japchae-bap.jpg",
+  "realce": 1
  },
  "Crema rápida de calabacín y quesitos": {
   "img": "img/recetas/crema-rapida-de-calabacin-y-quesitos.jpg",
   "autor": "Lablascovegmenu from London",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Courgette_cream_(vegan)_-_Crema_vegana_de_calabac%C3%ADn_(5571107308).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Courgette_cream_(vegan)_-_Crema_vegana_de_calabac%C3%ADn_(5571107308).jpg",
+  "realce": 1
  },
  "Gnocchi con mantequilla y salvia rápida": {
   "img": "img/recetas/gnocchi-con-mantequilla-y-salvia-rapida.jpg",
   "autor": "Paoletta S.",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Gnocchi_di_ricotta_burro_e_salvia.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Gnocchi_di_ricotta_burro_e_salvia.jpg",
+  "realce": 1
  },
  "Huevos al plato con tomate y jamón": {
   "img": "img/recetas/huevos-al-plato-con-tomate-y-jamon.jpg",
   "autor": "MyName (Pedroserafin)",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Huevosalplato.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Huevosalplato.jpg",
+  "realce": 1
  },
  "Ensalada de pasta con atún y maíz": {
   "img": "img/recetas/ensalada-de-pasta-con-atun-y-maiz.jpg",
   "autor": "Brynn",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pasta_salad_closeup.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pasta_salad_closeup.JPG",
+  "realce": 1
  },
  "Wrap de pollo y lechuga": {
   "img": "img/recetas/wrap-de-pollo-y-lechuga.jpg",
   "autor": "Sannidhishetty",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Spicy_Chicken_Shawarma_Roll.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Spicy_Chicken_Shawarma_Roll.jpg",
+  "realce": 1
  },
  "Lentejas de bote con chorizo en 15 minutos": {
   "img": "img/recetas/lentejas-de-bote-con-chorizo-en-15-minutos.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Guiso_de_lentejas_con_arroz.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Guiso_de_lentejas_con_arroz.jpg",
+  "realce": 1
  },
  "Tosta de aguacate y tomate": {
   "img": "img/recetas/tosta-de-aguacate-y-tomate.jpg",
   "autor": "Bex Walton from London, England",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Avocado_toast_at_Voyager_Espresso_(33134505776).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Avocado_toast_at_Voyager_Espresso_(33134505776).jpg",
+  "realce": 1
  },
  "Sopa de sobre mejorada con huevo y jamón": {
   "img": "img/recetas/sopa-de-sobre-mejorada-con-huevo-y-jamon.jpg",
   "autor": "Silar",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:07994_chicken_soup,_with_egg_noodles,_Sanok.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:07994_chicken_soup,_with_egg_noodles,_Sanok.JPG",
+  "realce": 1
  },
  "Pizza de pan de molde": {
   "img": "img/recetas/pizza-de-pan-de-molde.jpg",
   "autor": "Triplec85",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:2023-02-18_Pizzabr%C3%B6tchen_in_Tauberbischofsheim.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:2023-02-18_Pizzabr%C3%B6tchen_in_Tauberbischofsheim.jpg",
+  "realce": 1
  },
  "Muslos de pollo en freidora de aire": {
   "img": "img/recetas/muslos-de-pollo-en-freidora-de-aire.jpg",
   "autor": "Willis Lam",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Roast_Chicken_Legs_and_Thighs_(31196736704).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Roast_Chicken_Legs_and_Thighs_(31196736704).jpg",
+  "realce": 1
  },
  "Croquetas congeladas en freidora de aire": {
   "img": "img/recetas/croquetas-congeladas-en-freidora-de-aire.jpg",
   "autor": "Jonathan Pincas from Leon, Spain",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Croquetas_Caseras_(7068664101).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Croquetas_Caseras_(7068664101).jpg",
+  "realce": 1
  },
  "Patatas fritas caseras en freidora de aire": {
   "img": "img/recetas/patatas-fritas-caseras-en-freidora-de-aire.jpg",
   "autor": "Horacio Cambeiro",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Homemade_Argentine_French_fries.png"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Homemade_Argentine_French_fries.png",
+  "realce": 1
  },
  "Huevos cocidos en freidora de aire": {
   "img": "img/recetas/huevos-cocidos-en-freidora-de-aire.jpg",
   "autor": "Ramesh NG",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Boiled_Egg_-_Crossection.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Boiled_Egg_-_Crossection.jpg",
+  "realce": 1
  },
  "Lomo de cerdo con patatas en freidora de aire": {
   "img": "img/recetas/lomo-de-cerdo-con-patatas-en-freidora-de-aire.jpg",
   "autor": "MOs810",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pork_loin_with_apricots_and_potatoes.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pork_loin_with_apricots_and_potatoes.jpg",
+  "realce": 1
  },
  "Albóndigas en freidora de aire con tomate": {
   "img": "img/recetas/albondigas-en-freidora-de-aire-con-tomate.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Meatballs_with_tomato_sauce_(Spain).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Meatballs_with_tomato_sauce_(Spain).jpg",
+  "realce": 1
  },
  "Merluza empanada en freidora de aire": {
   "img": "img/recetas/merluza-empanada-en-freidora-de-aire.jpg",
   "autor": "Aerous",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Fish_fillet_in_aluminum_tray.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Fish_fillet_in_aluminum_tray.jpg",
+  "realce": 1
  },
  "Champiñones rellenos en freidora de aire": {
   "img": "img/recetas/champinones-rellenos-en-freidora-de-aire.jpg",
   "autor": "Tomwsulcer",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Stuffed_mushrooms_at_a_party.JPG"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Stuffed_mushrooms_at_a_party.JPG",
+  "realce": 1
  },
  "Pechugas rellenas de jamón y queso en freidora de aire": {
   "img": "img/recetas/pechugas-rellenas-de-jamon-y-queso-en-freidora-de-aire.jpg",
   "autor": "bjacobdawson",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Cordon_Bleu_Mit_Kroketten.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Cordon_Bleu_Mit_Kroketten.jpg",
+  "realce": 1
  },
  "Tostadas francesas en freidora de aire": {
   "img": "img/recetas/tostadas-francesas-en-freidora-de-aire.jpg",
   "autor": "Ocdp",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:French_toast_001.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:French_toast_001.jpg",
+  "realce": 1
  },
  "Boniato asado en freidora de aire": {
   "img": "img/recetas/boniato-asado-en-freidora-de-aire.jpg",
   "autor": "User:O'Dea",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Baked_potato,_baked_sweet_potato,_and_steamed_kale.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Baked_potato,_baked_sweet_potato,_and_steamed_kale.jpg",
+  "realce": 1
  },
  "Garbanzos crujientes en freidora de aire": {
   "img": "img/recetas/garbanzos-crujientes-en-freidora-de-aire.jpg",
   "autor": "Physicistjedi",
   "licencia": "Public domain",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Leblebi.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Leblebi.jpg",
+  "realce": 1
  },
  "Manzanas asadas con canela en freidora de aire": {
   "img": "img/recetas/manzanas-asadas-con-canela-en-freidora-de-aire.jpg",
   "autor": "Alabama Extension",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Hot_and_Sweet_Baked_Apples_-_50495420941.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Hot_and_Sweet_Baked_Apples_-_50495420941.jpg",
+  "realce": 1
  },
  "Salmón con verduras en freidora de aire": {
   "img": "img/recetas/salmon-con-verduras-en-freidora-de-aire.jpg",
   "autor": "Gerda Arendt",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Steckenroth,_salmon_on_baked_vegetables.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Steckenroth,_salmon_on_baked_vegetables.jpg",
+  "realce": 1
  },
  "Hamburguesas caseras en freidora de aire": {
   "img": "img/recetas/hamburguesas-caseras-en-freidora-de-aire.jpg",
   "autor": "Acabashi",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Cheeseburger_with_onions_at_Hatfield_Heath_Festival_2017.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Cheeseburger_with_onions_at_Hatfield_Heath_Festival_2017.jpg",
+  "realce": 1
  },
  "Tequeños de hojaldre en freidora de aire": {
   "img": "img/recetas/tequenos-de-hojaldre-en-freidora-de-aire.jpg",
   "autor": "Rodolfo pimentel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Teque%C3%B1os_Venezolanos.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Teque%C3%B1os_Venezolanos.jpg",
+  "realce": 1
  },
  "Brochetas de pollo y pimiento en freidora de aire": {
   "img": "img/recetas/brochetas-de-pollo-y-pimiento-en-freidora-de-aire.jpg",
   "autor": "Netha Hussain",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_tandoori_and_bell_pepper_on_skewers.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_tandoori_and_bell_pepper_on_skewers.jpg",
+  "realce": 1
  },
  "Tostas de tomate, atún y huevo duro": {
   "img": "img/recetas/tostas-de-tomate-atun-y-huevo-duro.jpg",
   "autor": "Javier Lastras from España/Spain",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Pan_con_Tumaca.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pan_con_Tumaca.jpg",
+  "realce": 1
  },
  "Salchichas con tomate y arroz blanco": {
   "img": "img/recetas/salchichas-con-tomate-y-arroz-blanco.jpg",
   "autor": "regan76",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Tomato_sauce_with_sausages.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Tomato_sauce_with_sausages.jpg",
+  "realce": 1
  },
  "Tortitas de avena en sartén para desayunar": {
   "img": "img/recetas/tortitas-de-avena-en-sarten-para-desayunar.jpg",
   "autor": "Mae Mu",
   "licencia": "CC0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Foodiesfeed.com_pouring-honey-on-pancakes-with-walnuts.jpg",
+  "realce": 1
  },
  "Verduras asadas en freidora de aire": {
   "img": "img/recetas/verduras-asadas-en-freidora-de-aire.jpg",
   "autor": "HaJunkiyada",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Roasted_Antipasti_Vegetables.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Roasted_Antipasti_Vegetables.jpg",
+  "realce": 1
  },
  "Berenjenas crujientes con miel en freidora de aire": {
   "img": "img/recetas/berenjenas-crujientes-con-miel-en-freidora-de-aire.jpg",
   "autor": "HaJunkiyada",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Fried_Eggplant_Slices.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Fried_Eggplant_Slices.jpg",
+  "realce": 1
  },
  "Inicio Comunidad": {
   "img": "img/recetas/inicio-comunidad.jpg",
@@ -2061,24 +2397,28 @@
   "img": "img/recetas/ensalada-de-arroz.jpg",
   "autor": "Steven Depolo from Grand Rapids, MI, USA",
   "licencia": "CC BY 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Bean_Rice_Salad.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bean_Rice_Salad.jpg",
+  "realce": 1
  },
  "Curry de lentejas y boniato": {
   "img": "img/recetas/curry-de-lentejas-y-boniato.jpg",
   "autor": "pelican from Tokyo, Japan",
   "licencia": "CC BY-SA 2.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Sweet_potato_curry_(10362720945).jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Sweet_potato_curry_(10362720945).jpg",
+  "realce": 1
  },
  "Merluza al microondas con limón": {
   "img": "img/recetas/merluza-al-microondas-con-limon.jpg",
   "autor": "Juan Emilio Prades Bel",
   "licencia": "CC BY-SA 4.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:Rodaja_de_merluza_a_la_plancha_y_salsa_de_picada_valenciana.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:Rodaja_de_merluza_a_la_plancha_y_salsa_de_picada_valenciana.jpg",
+  "realce": 1
  },
  "Bonito con tomate": {
   "img": "img/recetas/bonito-con-tomate.jpg",
   "autor": "Soledadsanjose",
   "licencia": "CC BY-SA 3.0",
-  "fuente": "https://commons.wikimedia.org/wiki/File:12-atun-encebollado1.jpg"
+  "fuente": "https://commons.wikimedia.org/wiki/File:12-atun-encebollado1.jpg",
+  "realce": 1
  }
 }

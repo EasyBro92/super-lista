@@ -2,7 +2,7 @@
 # img/recetas/inicio-*.jpg y en su copia webp. Uso: python3 tools/inicio.py CARPETA
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from PIL import Image
+from PIL import Image, ImageFilter
 from realce import realce
 import json
 
@@ -18,6 +18,8 @@ for k, (cx, cy, z) in CORTE.items():
     x = min(max(im.width * cx - w / 2, 0), im.width - w); y = min(max(im.height * cy - h / 2, 0), im.height - h)
     im = im.crop((round(x), round(y), round(x + w), round(y + h)))
     if im.width > W: im = im.resize((W, H), Image.LANCZOS)
+    # La del carro solo existe en pequeño: se agranda aquí con cuidado, que queda mejor que si la estira el móvil.
+    if im.width < 640: im = im.resize((im.width * 2, im.height * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6, 70, 2))
     im = realce(im); f = f"img/recetas/inicio-{k}.jpg"
     im.save(f, "JPEG", quality=74, optimize=True, progressive=True)
     im.save(f"img/recetas/mini/inicio-{k}.webp", "WEBP", quality=62, method=6)

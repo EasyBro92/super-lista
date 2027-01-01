@@ -451,7 +451,7 @@ addEventListener("popstate", () => {
 // Foto de cada tarjeta (autores en data/recetas-fotos.json, como «Inicio …»)
 const HOME_FOTO = { list: "lista", recipes: "recetas", plan: "menu", tengo: "en-casa", history: "compras", com: "comunidad" };
 // Encuadre de las fotos apaisadas en la tarjeta vertical (por defecto, el centro)
-const FOTO_POS = { list: "24% 50%", com: "26% 50%" };
+const FOTO_POS = { list: "42% 50%", com: "62% 50%" };
 const HOME_CARDS = [
   ["list", "Lista", "🛒", 150, "Apunta, dicta o escanea lo que necesitas y márcalo en el súper."],
   ["recipes", "Recetas", "🍳", 25, "Recetas con foto para cada momento del día, con raciones y paso a paso."],
