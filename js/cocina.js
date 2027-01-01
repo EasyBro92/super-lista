@@ -1552,7 +1552,7 @@ const mainOf = (r) => (r._main ??= norm([r.n, ...r.i.map((x) => x[0]).filter((n)
 const TW_CON = [
   ["pollo", "Pollo", "🍗", /pollo|pechuga|muslo|alitas|pavo/, "Pollo al ajillo"],
   ["carne", "Carne", "🥩", /ternera|cerdo|lomo|carne|chuleta|costilla|cordero|solomillo|hamburguesa|chorizo|salchich|albondiga|secreto|presa|panceta|bacon/, "Estofado de ternera"],
-  ["pescado", "Pescado y marisco", "🐟", /merluza|salmon|bacalao|atun|lubina|dorada|sardina|gamba|langostino|calamar|mejillon|pulpo|sepia|boqueron|pescado|marisco|almeja|rape|caballa|emperador/, "Merluza en salsa verde"],
+  ["pescado", "Pescado y marisco", "🐟", /merluza|salmon|bacalao|atun|lubina|dorada|sardina|gamba|langostino|calamar|mejillon|pulpo|sepia|boqueron|pescado|marisco|almeja|rape|caballa|emperador/, "Salmón en freidora de aire con limón"],
   ["huevos", "Huevos", "🥚", /huevo/, "Huevos rotos con jamón"],
   ["pasta", "Pasta", "🍝", /pasta|macarr|espagu|fideo|tallar|lasana|noqui|gnocchi|tortellini|penne|tagliatel|spaghetti|ramen|noodle/, "Espaguetis a la carbonara"],
   ["arroz", "Arroz", "🍚", /arroz|paella|risotto/, "Paella de marisco"],
