@@ -1,0 +1,354 @@
+{
+ "+Revuelto de champiñones y jamón": [
+  "scrambled eggs mushrooms",
+  "mushroom omelette plate"
+ ],
+ "+Lentejas con verduras": [
+  "lentil stew vegetables bowl",
+  "lentil soup carrots"
+ ],
+ "+Alubias blancas con almejas": [
+  "white beans clams",
+  "bean stew clams"
+ ],
+ "+Estofado de ternera": [
+  "beef stew bowl",
+  "beef stew carrots potatoes"
+ ],
+ "+Merluza en salsa verde": [
+  "white fish parsley sauce",
+  "hake green sauce"
+ ],
+ "+Atún encebollado": [
+  "tuna steak onions",
+  "grilled tuna onions plate"
+ ],
+ "+Pollo al ajillo": [
+  "garlic chicken skillet",
+  "garlic roasted chicken thighs"
+ ],
+ "+Lomo adobado": [
+  "pork loin slices plate",
+  "grilled pork loin"
+ ],
+ "+Salchichas al vino blanco": [
+  "sausages pan onions",
+  "cooked sausages plate"
+ ],
+ "+Menestra de verduras": [
+  "sauteed vegetables peas carrots",
+  "vegetable medley plate"
+ ],
+ "+Berenjenas rellenas": [
+  "stuffed eggplant",
+  "baked stuffed aubergine"
+ ],
+ "+Judías verdes con patatas": [
+  "green beans potatoes",
+  "green beans dish"
+ ],
+ "+Crema de calabacín": [
+  "zucchini soup bowl",
+  "green cream soup bowl"
+ ],
+ "+Sopa de fideos": [
+  "noodle soup broth bowl",
+  "chicken noodle soup bowl"
+ ],
+ "+Arroz con leche": [
+  "rice pudding cinnamon",
+  "arroz con leche"
+ ],
+ "+Natillas caseras": [
+  "custard cinnamon dessert",
+  "natillas"
+ ],
+ "+Bizcocho de yogur": [
+  "sponge cake slice",
+  "yogurt cake"
+ ],
+ "+Leche frita": [
+  "leche frita",
+  "fried custard dessert"
+ ],
+ "+Tortellini con nata y jamón": [
+  "tortellini cream sauce",
+  "tortellini plate"
+ ],
+ "+Wraps de pollo César": [
+  "chicken caesar wrap",
+  "chicken wrap"
+ ],
+ "+Hamburguesas con cebolla caramelizada y bacon": [
+  "bacon burger onions",
+  "gourmet burger bacon"
+ ],
+ "+Pollo al curry con leche de coco": [
+  "chicken curry rice bowl",
+  "coconut chicken curry"
+ ],
+ "+Gyozas a la plancha con salsa de soja": [
+  "gyoza plate",
+  "pan fried dumplings soy sauce"
+ ],
+ "+Alitas de pollo crujientes en freidora de aire": [
+  "chicken wings plate",
+  "crispy chicken wings"
+ ],
+ "+Calabacín crujiente con parmesano en freidora de aire": [
+  "zucchini fries parmesan",
+  "zucchini chips"
+ ],
+ "+Coliflor asada con especias y salsa de yogur": [
+  "roasted cauliflower",
+  "roasted cauliflower spices yogurt"
+ ],
+ "+Tortitas de avena y plátano": [
+  "banana pancakes stack",
+  "oat pancakes banana"
+ ],
+ "+Sándwich mixto": [
+  "grilled ham cheese sandwich",
+  "toasted sandwich cheese"
+ ],
+ "+Batido de plátano y fresa": [
+  "strawberry banana smoothie",
+  "strawberry smoothie glass"
+ ],
+ "+Tortilla de espinacas y queso": [
+  "spinach omelette",
+  "spinach frittata"
+ ],
+ "+Tostas de queso brie con miel y nueces": [
+  "brie honey walnuts",
+  "baked brie toast"
+ ],
+ "+Onigiris de atún": [
+  "onigiri",
+  "onigiri plate"
+ ],
+ "+Curry verde tailandés de pollo": [
+  "thai green curry",
+  "green curry chicken bowl"
+ ],
+ "+Dal de lentejas rojas": [
+  "dal lentil bowl",
+  "red lentil dal"
+ ],
+ "+Arepas de reina pepiada": [
+  "arepa avocado chicken",
+  "arepas"
+ ],
+ "+Tajine de pollo con limón y aceitunas": [
+  "chicken tagine olives lemon",
+  "tagine chicken"
+ ],
+ "+Harira": [
+  "harira soup",
+  "moroccan soup"
+ ],
+ "+Musaka griega": [
+  "moussaka",
+  "moussaka plate"
+ ],
+ "+Kofta de cordero": [
+  "lamb kofta",
+  "kofta kebab plate"
+ ],
+ "+Caldo gallego": [
+  "kale white bean soup",
+  "caldo verde soup"
+ ],
+ "+Escalivada": [
+  "roasted peppers eggplant",
+  "escalivada"
+ ],
+ "+Rabo de toro": [
+  "oxtail stew",
+  "braised oxtail"
+ ],
+ "+Pollo al chilindrón": [
+  "chicken peppers tomato stew",
+  "chicken cacciatore"
+ ],
+ "+Merluza a la gallega": [
+  "cod potatoes paprika",
+  "fish potatoes paprika"
+ ],
+ "+Sardinas a la plancha": [
+  "grilled sardines",
+  "grilled sardines lemon"
+ ],
+ "+Boquerones en vinagre": [
+  "marinated anchovies",
+  "boquerones"
+ ],
+ "+Calamares encebollados": [
+  "squid onions",
+  "calamari onions plate"
+ ],
+ "+Crema de champiñones": [
+  "mushroom soup bowl",
+  "cream of mushroom soup"
+ ],
+ "+Ensalada de lentejas": [
+  "lentil salad",
+  "lentil salad feta"
+ ],
+ "+Revuelto de espárragos trigueros": [
+  "scrambled eggs asparagus",
+  "asparagus eggs"
+ ],
+ "+Solomillo de cerdo al whisky": [
+  "pork tenderloin sauce",
+  "pork medallions sauce"
+ ],
+ "+Albóndigas de pollo en salsa de tomate": [
+  "meatballs tomato sauce",
+  "chicken meatballs"
+ ],
+ "+Risotto de setas": [
+  "mushroom risotto",
+  "risotto mushrooms parmesan"
+ ],
+ "+Pasta con brócoli y ajo": [
+  "pasta broccoli",
+  "broccoli garlic pasta"
+ ],
+ "+Merluza al horno con patatas": [
+  "baked fish potatoes",
+  "baked cod potatoes"
+ ],
+ "+Lubina a la espalda": [
+  "grilled sea bass",
+  "whole grilled fish plate"
+ ],
+ "+Pechuga a la plancha con verduras": [
+  "grilled chicken breast vegetables",
+  "grilled chicken vegetables plate"
+ ],
+ "+Bulgogi de ternera": [
+  "bulgogi",
+  "bulgogi rice"
+ ],
+ "+Arroz con huevo y tomate": [
+  "rice fried egg tomato",
+  "fried egg rice bowl"
+ ],
+ "+Revuelto de calabacín y gambas": [
+  "shrimp zucchini",
+  "scrambled eggs shrimp"
+ ],
+ "+Pechuga de pollo al limón en sartén": [
+  "lemon chicken skillet",
+  "lemon chicken breast"
+ ],
+ "+Huevos cocidos en freidora de aire": [
+  "boiled eggs",
+  "soft boiled egg halves"
+ ],
+ "+Lomo de cerdo con patatas en freidora de aire": [
+  "roast pork potatoes",
+  "pork loin roast potatoes"
+ ],
+ "+Champiñones rellenos en freidora de aire": [
+  "stuffed mushrooms",
+  "stuffed mushrooms cheese"
+ ],
+ "+Pechugas rellenas de jamón y queso en freidora de aire": [
+  "chicken cordon bleu",
+  "stuffed chicken breast"
+ ],
+ "+Boniato asado en freidora de aire": [
+  "roasted sweet potato",
+  "sweet potato fries"
+ ],
+ "+Merluza al microondas con limón": [
+  "steamed fish lemon",
+  "cod lemon plate"
+ ],
+ "+Bonito con tomate": [
+  "tuna tomato sauce",
+  "fish tomato sauce"
+ ],
+ "+Porrusalda": [
+  "leek potato soup",
+  "leek soup"
+ ],
+ "#Frutas y verduras": [
+  "fresh vegetables market colorful",
+  "fruit vegetables basket"
+ ],
+ "#Carne": [
+  "raw beef steak board",
+  "butcher meat"
+ ],
+ "#Pescado": [
+  "fresh fish market ice",
+  "fresh salmon fillet"
+ ],
+ "#Charcutería y quesos": [
+  "charcuterie board",
+  "cheese board"
+ ],
+ "#Lácteos y huevos": [
+  "milk bottle glass",
+  "eggs basket"
+ ],
+ "#Despensa": [
+  "pantry jars",
+  "pasta rice legumes jars"
+ ],
+ "#Congelados": [
+  "ice cubes blue",
+  "frozen berries"
+ ],
+ "#Bebidas": [
+  "colorful drinks ice",
+  "soft drinks glass"
+ ],
+ "#Limpieza": [
+  "cleaning supplies",
+  "cleaning bottles colorful"
+ ],
+ "#Higiene": [
+  "soap towels bathroom",
+  "toiletries"
+ ],
+ "#Otros": [
+  "shopping bag groceries",
+  "paper bag groceries"
+ ],
+ "=1 persona": [
+  "breakfast plate overhead",
+  "single plate food top view"
+ ],
+ "=2 personas": [
+  "table for two food",
+  "two plates dinner"
+ ],
+ "=3 personas": [
+  "sharing food table overhead",
+  "pizza sharing hands"
+ ],
+ "=4 personas": [
+  "family dinner table food",
+  "dinner table overhead"
+ ],
+ "=6 personas": [
+  "feast table food",
+  "party food table"
+ ],
+ "#Panadería": [
+  "fresh bread loaves",
+  "bakery bread"
+ ],
+ "#Dulces y desayuno": [
+  "cookies plate",
+  "breakfast cereal bowl"
+ ],
+ "#Bebé y mascotas": [
+  "puppy",
+  "rubber duck baby"
+ ]
+}
