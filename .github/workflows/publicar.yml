@@ -34,6 +34,8 @@ jobs:
       - run: pip install -q pillow && python3 tools/minis.py
       - run: node tools/muestra.mjs
       - run: node tools/repartir.mjs
+      # Junta y encoge el código. Si no se puede, se publica tal cual.
+      - run: node tools/empaquetar.mjs
       - run: node tools/version.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

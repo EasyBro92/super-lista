@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "candidatas, ingredientes o final"
+        description: "candidatas, ingredientes, libres, inicio o final"
         required: true
         default: "candidatas"
   push:
@@ -36,6 +36,13 @@ jobs:
       - name: Buscar fotos
         run: |
           if [ "${{ steps.modo.outputs.modo }}" = "ingredientes" ]; then node tools/ingredientes-fotos.mjs
+          elif [ "${{ steps.modo.outputs.modo }}" = "inicio" ]; then node tools/inicio-fotos.mjs
+          elif [ "${{ steps.modo.outputs.modo }}" = "libres" ]; then
+            node tools/fotos-libres.mjs && pip install -q pillow && python3 -c '
+          import glob
+          from PIL import Image
+          for f in glob.glob("out/cand/*.jpg"):
+              im = Image.open(f).convert("RGB"); im.thumbnail((960, 960)); im.save(f, "JPEG", quality=80)'
           else node tools/fotos-recetas.mjs ${{ steps.modo.outputs.modo }}; fi
       - name: Guardar candidatas en su rama
         if: steps.modo.outputs.modo != 'final'

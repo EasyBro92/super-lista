@@ -31,7 +31,9 @@ Los catálogos se guardan en `data/stores/` y la web se publica en GitHub Pages 
 
 - `js/tamano.js` pide la foto de cada súper al tamaño justo. `node tools/comprobar-fotos.mjs` mira que cargan y cuánto pesan (lo hace el workflow `Capturas`).
 - `js/tipo.js` tiene una foto de muestra de cada producto básico, para los súpers que no lo tienen en su catálogo. Lo escribe `tools/muestra.mjs`, que se ejecuta también al publicar.
-- `img/ing/` son ingredientes y aparatos (Wikimedia Commons; autores en `data/ingredientes-fotos.json`), `img/emo/` los dibujos 3D (`tools/iconos.py`) e `img/recetas/mini/` las copias pequeñas (`tools/minis.py`).
+- `img/ing/` son ingredientes, aparatos, pasillos, momentos del día y mesas (Wikimedia Commons y Flickr; autores en `data/ingredientes-fotos.json`), `img/emo/` los dibujos 3D (`tools/iconos.py`) e `img/recetas/mini/` las copias pequeñas (`tools/minis.py`).
+- Para buscar fotos mejores: workflow `Fotos de recetas` con modo `libres` (`tools/fotos-libres.mjs`, busca en los títulos de Open Images) y se eligen a ojo. `tools/realce.py` les da luz y color una sola vez; `tools/inicio.py` recorta las de las tarjetas de Inicio.
+- Al publicar, `tools/empaquetar.mjs` junta y encoge el código, y `tools/version.mjs` cambia la versión y, si alguna foto es distinta, hace que los móviles la bajen otra vez.
 
 ## Probar en local
 

@@ -7,7 +7,7 @@ n = b = 0
 for f in sorted(glob.glob("img/recetas/*.jpg")):
     out = "img/recetas/mini/" + os.path.basename(f)[:-4] + ".webp"
     if os.path.exists(out): continue
-    w = 640 if os.path.basename(f).startswith("inicio-") else 400
+    w = 900 if os.path.basename(f).startswith("inicio-") else 400
     im = Image.open(f).convert("RGB")
     if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     im.save(out, "WEBP", quality=66, method=6)

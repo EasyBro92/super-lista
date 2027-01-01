@@ -19,6 +19,15 @@ export function photoLayer(url, cls = "photo-img", alt = "") {
   return ok.has(url) ? `<span class="${cls} on" style="background-image:url('${esc(css(url))}')"></span>`
     : `<span class="${cls}" data-src="${esc(url)}"${alt ? ` data-alt="${esc(alt)}"` : ""}></span>`;
 }
+// Fotos que ya estaban puestas al abrir la app (las tarjetas de Inicio).
+export const seenPhotos = (el) => { for (const x of el.querySelectorAll(".hc-img.on")) ok.add((x.style.backgroundImage.match(/url\("?([^")]+)/) ?? [])[1]); };
+// Deja bajadas y listas las fotos de recetas que se van a ver enseguida (si el móvil no está ahorrando datos).
+export function warm(urls) {
+  if (navigator.connection?.saveData) return;
+  for (const u of urls.map(mini)) if (!ok.has(u)) { const i = new Image(); i.src = u; i.decode().then(() => ok.add(u), () => {}); }
+}
+// Lo mismo con las fotos de un grupo: los pasillos («@Pasillo»), los momentos del día («@Momento»)…
+export const warmGroup = (...gs) => warm(ING.split("|").filter((n) => gs.some((g) => n.startsWith(g))).map(ingImg));
 // Cuadro con la foto de un producto. Debajo queda preparada la del ingrediente («Fresas») o el dibujo, por si no llega.
 export function photoBox(url, emoji, label = "", extra = "") {
   url = url && foto(url);
@@ -115,21 +124,27 @@ export function startImages() {
 // ---------- Foto de cada ingrediente o producto básico ----------
 // Nombres con foto propia en img/ing (de Wikimedia Commons; autores en data/ingredientes-fotos.json). Los demás usan la de
 // un producto de muestra (js/tipo.js).
-const ING = "@Batidora|@Freidora de aire|@Fuego|@Gluten|@Horno|@Microondas|@Robot de cocina|@Sandwichera|@Semillas de mostaza|@Tostadora|@Wok|Ajo en polvo|Alga nori|Almidón de yuca|Anís estrellado|Arroz arborio|Azafrán|Bizcochos de soletilla|Brotes de soja|Bulgur|Carne picada de cordero|Cebolla morada|Chipotle|Edamame|Garam masala|Grelos|Laurel|Limones en conserva|Pan de hamburguesa|Pasta de curry verde|Pasta de soja picante|Pimienta de Jamaica|Pimienta de Sichuan|Pimientos de padrón|Rabo de toro|Salsa de pescado|Tahini|Varitas de merluza|Wasabi|Zumaque";
+const ING = "@Batidora|@Freidora de aire|@Fuego|@Gluten|@Horno|@Mesa 1|@Mesa 2|@Mesa 3|@Mesa 4|@Mesa 5|@Mesa 6|@Microondas|@Momento Brunch|@Momento Cena|@Momento Comida|@Momento Desayuno|@Momento Merienda|@Momento Todo|@Pasillo Bebidas|@Pasillo Bebé y mascotas|@Pasillo Carne|@Pasillo Charcutería y quesos|@Pasillo Congelados|@Pasillo Despensa|@Pasillo Dulces y desayuno|@Pasillo Frutas y verduras|@Pasillo Higiene|@Pasillo Limpieza|@Pasillo Lácteos y huevos|@Pasillo Otros|@Pasillo Panadería|@Pasillo Pescado|@Robot de cocina|@Sandwichera|@Semillas de mostaza|@Tostadora|@Wok|Ajo en polvo|Alga nori|Almidón de yuca|Anís estrellado|Arroz arborio|Azafrán|Bizcochos de soletilla|Brotes de soja|Bulgur|Carne picada de cordero|Cebolla morada|Chipotle|Edamame|Garam masala|Grelos|Laurel|Limones en conserva|Pan de hamburguesa|Pasta de curry verde|Pasta de soja picante|Pimienta de Jamaica|Pimienta de Sichuan|Pimientos de padrón|Rabo de toro|Salsa de pescado|Tahini|Varitas de merluza|Wasabi|Zumaque";
 const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const OWN = new Map(Object.entries(TIPO).map(([n, u]) => [tokens(n).join(" "), foto(/^\w+$/.test(u) ? `https://prod-mercadona.imgix.net/images/${u}.jpg?fit=crop&h=300&w=300` : u)]));
-for (const n of ING.split("|").filter(Boolean)) OWN.set(tokens(n).join(" "), `img/ing/${slug(n)}.webp`);
+let OWN = null; // se prepara la primera vez que hace falta una
+function own(k) {
+  if (!OWN) {
+    OWN = new Map(Object.entries(TIPO).map(([n, u]) => [tokens(n).join(" "), foto(/^\w+$/.test(u) ? `https://prod-mercadona.imgix.net/images/${u}.jpg?fit=crop&h=300&w=300` : u)]));
+    for (const n of ING.split("|").filter(Boolean)) OWN.set(tokens(n).join(" "), `img/ing/${slug(n)}.webp`);
+  }
+  return OWN.get(k) ?? null;
+}
 const NOT_FOOD = /corporal|solar|facial|manos|oxigenada|micelar|limpiador|cosmetic|labial|ambientador|insectic/;
 const memo = new Map();
 export function ingImg(label) {
   if (!label) return null;
   if (memo.has(label)) return memo.get(label);
   const t = tokens(label), at = label[0] === "@"; // «@Horno» es el aparato, no algo que se compre
-  let r = OWN.get(t.join(" ")) ?? null;
+  let r = own(t.join(" "));
   if (!r && !at && !NOT_FOOD.test(t.join(" "))) {
     // «Leche entera Hacendado» → la foto de «Leche»; «Filetes de pechuga de pollo» → «Pechuga de pollo».
-    for (let n = Math.min(4, t.length); n > 0 && !r; n--) r = OWN.get(t.slice(0, n).join(" ")) ?? null;
-    for (let i = 1; i < t.length - 1 && !r; i++) for (let n = Math.min(4, t.length - i); n > 1 && !r; n--) r = OWN.get(t.slice(i, i + n).join(" ")) ?? null;
+    for (let n = Math.min(4, t.length); n > 0 && !r; n--) r = own(t.slice(0, n).join(" "));
+    for (let i = 1; i < t.length - 1 && !r; i++) for (let n = Math.min(4, t.length - i); n > 1 && !r; n--) r = own(t.slice(i, i + n).join(" "));
   }
   if (memo.size > 3000) memo.clear();
   memo.set(label, r);

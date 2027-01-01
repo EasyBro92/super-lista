@@ -1,6 +1,7 @@
 import { parseCommand, voiceDelta, search, indexCatalog, guess, norm, capital, tokens } from "./parser.js";
 import { BASICS } from "./basics.js";
-import { initCocina, openRecipes, learnPurchase, cookBack, renderIdeas, homeInfo } from "./cocina.js";
+import { eur, diaMes } from "./numeros.js";
+import { initCocina, openRecipes, learnPurchase, cookBack, renderIdeas, homeInfo, warmRecipes } from "./cocina.js";
 import { barcodeSVG, bestFormat } from "./barcode.js";
 import { readTicket, parseTicket } from "./ticket.js";
 import { webUrl, SELLS_ONLINE, offerTag, offerHTML, offerLineHTML, cheaperAlts, altWords, unitPrice, filterBarHTML, filterBarClick, applyFilters, fichaData, priceHistory, fichaSections } from "./ficha.js";
@@ -11,7 +12,7 @@ import { initComunidad, openComunidad, openCuenta, comReady, meNow } from "./com
 import { initInstalar, showBanner, canInstall, install, later as installLater } from "./instalar.js";
 import { ready as fotosReady, allFotos, replaceFotos } from "./fotos.js";
 import { metaReady, getMeta, checkMeta, storeVersion, getData, altProducts } from "./datos.js";
-import { startImages, photoLayer, photoBox, icon, mini } from "./imagenes.js";
+import { startImages, photoLayer, photoBox, icon, mini, warm, warmGroup, seenPhotos } from "./imagenes.js";
 import { initEnviar, sendReady, sendHTML, pickupHTML, bindSend, inboxNow, openInbox } from "./enviar.js";
 
 const STORES = [
@@ -46,12 +47,12 @@ const CAT_LOOK = {
   "Lácteos y huevos": ["🥛", 210], "Panadería": ["🥖", 30], "Despensa": ["🥫", 18], "Dulces y desayuno": ["🍪", 330],
   "Bebidas": ["🧃", 270], "Congelados": ["🧊", 190], "Limpieza": ["🧽", 170], "Higiene": ["🧴", 290], "Bebé y mascotas": ["🍼", 50], "Otros": ["🛍️", 90],
 };
+// Foto de cada pasillo (img/ing/pasillo-….webp); si no la hay, su dibujo.
+const aislePhoto = (c) => photoBox(null, (CAT_LOOK[c] ?? CAT_LOOK.Otros)[0], `@Pasillo ${CAT_LOOK[c] ? c : "Otros"}`);
 const KEY = "superlista.v2";
 const $ = (id) => document.getElementById(id);
 const uid = () => Math.random().toString(36).slice(2, 10);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const EUR = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
-const eur = (n) => EUR.format(n);
 const TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
 
@@ -143,8 +144,9 @@ async function freshPrices() {
 
 // Para los básicos y los ingredientes de recetas («Sandía», «Ternera») mejor sin foto que con un producto
 // que solo los menciona de pasada.
-const BASIC_SET = new Set(Object.values(BASICS).flat().map(norm));
-const markGeneric = (names) => { for (const n of names) BASIC_SET.add(norm(n)); };
+const BASIC_SET = new Set(); let basicNames = Object.values(BASICS).flat(); // se preparan al buscar algo por primera vez, no al abrir la app
+const markGeneric = (names) => { for (const n of names) basicNames.push(n); };
+const isBasic = (q) => { if (basicNames.length) { for (const n of new Set(basicNames)) BASIC_SET.add(norm(n)); basicNames = []; } return BASIC_SET.has(norm(q)); };
 // Cómo llaman los súpers a algunos genéricos («Ternera» es «vacuno añojo» en Mercadona).
 const ALIAS = {
   "ternera": "tacos de vacuno añojo", "filetes de ternera": "filetes de vacuno añojo plancha", "queso parmesano": "queso grana padano",
@@ -169,7 +171,7 @@ function bestProd(cat, query) {
   // Y el formato de siempre, no el pack grande: «leche» es un brik, no 6 litros.
   const bulk = (p) => /(?<![\d.])([3-9]|\d\d+)(\.\d+)? ?l\b/i.test(p.f ?? "");
   const qs = new Set(tokens(query)), plain = (p) => !p._t.some((t) => VARIANT.has(t) && !qs.has(t)) && !bulk(p);
-  if (!BASIC_SET.has(norm(query)) && !alias) { const q0 = tokens(query)[0], ok = (p) => p._t.indexOf(q0) <= 1 && p._t.includes(q0); return pick(r.find((p) => ok(p) && plain(p)) ?? r.find(ok) ?? r[0]); }
+  if (!isBasic(query) && !alias) { const q0 = tokens(query)[0], ok = (p) => p._t.indexOf(q0) <= 1 && p._t.includes(q0); return pick(r.find((p) => ok(p) && plain(p)) ?? r.find(ok) ?? r[0]); }
   const q0 = tokens(query)[0], c = guess(query).cat;
   // Mejor el producto normal que una variante que no has pedido («papel higiénico» no es el húmedo).
   return pick(r.find((p) => p._t.indexOf(q0) === 0 && plain(p)) ?? r.find((p) => p._t.indexOf(q0) === 0) ?? r.find((p) => p._t.indexOf(q0) === 1 && (c === "Otros" || p.c === c || tokens(query).length > 1)));
@@ -446,10 +448,10 @@ addEventListener("popstate", () => {
   }
   if (!home) showHome(true, false);
 });
-// Nombre de la foto de cada tarjeta en recetas-fotos.json (sin el prefijo «Inicio »)
-const FOTO_NAME = { list: "Lista", recipes: "Recetas", plan: "Menú", tengo: "En casa", history: "Compras", com: "Comunidad" };
+// Foto de cada tarjeta (autores en data/recetas-fotos.json, como «Inicio …»)
+const HOME_FOTO = { list: "lista", recipes: "recetas", plan: "menu", tengo: "en-casa", history: "compras", com: "comunidad" };
 // Encuadre de las fotos apaisadas en la tarjeta vertical (por defecto, el centro)
-const FOTO_POS = { list: "24% 50%", com: "26% 50%" };
+const FOTO_POS = { list: "42% 50%", com: "62% 50%" };
 const HOME_CARDS = [
   ["list", "Lista", "🛒", 150, "Apunta, dicta o escanea lo que necesitas y márcalo en el súper."],
   ["recipes", "Recetas", "🍳", 25, "Recetas con foto para cada momento del día, con raciones y paso a paso."],
@@ -459,7 +461,15 @@ const HOME_CARDS = [
 ];
 // Solo si la comunidad está activada (js/config.js con los datos de Supabase).
 if (comReady()) HOME_CARDS.push(["com", "Comunidad", "👥", 100, "Recetas de la gente, estrellas, comentarios con foto y una charla para todos."]);
-let homeHTML = "";
+// Las tarjetas de la última vez ya están puestas (index.html las pinta antes de que arranque esto): solo se cambian las que digan otra cosa.
+const HOME_KEY = "superlista.inicio";
+let homeCards = [], homeNow = null;
+if ($("hcards").firstElementChild) try { homeCards = JSON.parse(localStorage.getItem(HOME_KEY)).c; seenPhotos($("hcards")); } catch {}
+function saveHome() {
+  const box = $("hcards");
+  if (!home || !box.querySelector(".hcard:first-child .hc-img.on")) return; // las fotos de las demás se cargan al acercarse
+  try { localStorage.setItem(HOME_KEY, JSON.stringify({ c: homeCards, h: box.innerHTML, n: $("homeName").textContent })); } catch {}
+}
 // Saludo: con tu cuenta, «Hola, Nombre»; sin ella, una invitación a entrar y poner tu nombre.
 function renderHello() {
   const me = comReady() ? meNow() : null, b = $("homeMe");
@@ -484,7 +494,11 @@ async function renderHome() {
   const box = inboxNow(), hb = $("homeBox");
   hb.hidden = !box.length;
   if (box.length) hb.querySelector(".hi-t").innerHTML = `<b>📬 ${esc(box[0].de)} te ha enviado ${box[0].tipo === "lista" ? `«${esc(box[0].nombre || "una lista")}»` : "sus datos"}</b><small>${box.length > 1 ? `Y ${box.length - 1} cosa${box.length > 2 ? "s" : ""} más. ` : ""}Toca para verlo.</small>`;
-  const info = await homeInfo().catch(() => null);
+  if (homeNow || !homeCards.length) paintHome(homeNow);
+  homeNow = await homeInfo().catch(() => homeNow);
+  if (home) paintHome(homeNow);
+}
+function paintHome(info) {
   const l = list(), left = l.items.filter((i) => !i.done);
   const total = left.reduce((a, i) => a + (itemPrice(i) ?? 0), 0);
   const last = st.history.at(-1), nc = (st.cards ?? []).length;
@@ -495,25 +509,21 @@ async function renderHome() {
     plan: info?.hoy.length ? `Hoy: ${info.hoy[0]}` : info?.planN ? `${info.planN} recetas esta semana` : "Aún sin planificar",
     tengo: info?.soon.length ? `⏰ ${info.soon[0].n} caduca pronto` : info?.ready ? `Puedes hacer ${info.ready} recetas ya` : "Marca lo que tienes en casa",
     com: meNow()?.nombre ? `Hola, ${meNow().nombre}` : "Entra o crea tu cuenta gratis",
-    history: spent ? `Este mes: ${eur(spent)}${st.budget ? ` de ${eur(st.budget)}` : ""}` : last ? `Última: ${new Date(last.date).toLocaleDateString("es-ES", { day: "numeric", month: "short" })}${last.total ? ` · ${eur(last.total)}` : ""}${nc ? ` · ${nc} tarjeta${nc === 1 ? "" : "s"}` : ""}` : nc ? `${nc} tarjeta${nc === 1 ? "" : "s"} de cliente` : "Aún no has terminado ninguna compra",
+    history: spent ? `Este mes: ${eur(spent)}${st.budget ? ` de ${eur(st.budget)}` : ""}` : last ? `Última: ${diaMes(last.date)}${last.total ? ` · ${eur(last.total)}` : ""}${nc ? ` · ${nc} tarjeta${nc === 1 ? "" : "s"}` : ""}` : nc ? `${nc} tarjeta${nc === 1 ? "" : "s"} de cliente` : "Aún no has terminado ninguna compra",
   };
-  // Lista y Compras: si aún no hay foto propia, las fotos de tus productos.
-  const prodImgs = (items) => items.map((i) => i.prod?.img).filter(Boolean).slice(0, 4);
-  const mosaic = { list: prodImgs(left), history: prodImgs(last?.items ?? []) };
-  const html = HOME_CARDS.map(([k, t, e, hue, d]) => {
-    const img = info?.fotos?.[FOTO_NAME[k]]?.img ?? info?.alt?.[FOTO_NAME[k]];
-    const mo = !img && mosaic[k]?.length ? `<span class="hc-mosaic">${mosaic[k].map((u) => `<span>${photoLayer(u)}</span>`).join("")}</span>` : "";
-    const pos = FOTO_POS[k] && info?.fotos?.[FOTO_NAME[k]] ? ` style="--pos:${FOTO_POS[k]}"` : "";
-    return `<button type="button" class="hcard" data-go="${k}" style="--h:${hue}">
-      <span class="hc-bg"${pos}>${img ? photoLayer(mini(img), "hc-img", img) : mo}${img || mo ? "" : `<span class="hc-big" aria-hidden="true">${e}</span>`}</span>
+  const card = ([k, t, e, hue, d], foto) => `<button type="button" class="hcard" data-go="${k}" style="--h:${hue}">
+      <span class="hc-bg"${FOTO_POS[k] ? ` style="--pos:${FOTO_POS[k]}"` : ""}>${foto}</span>
       <span class="hc-body"><span class="hc-e" aria-hidden="true">${e}</span><b class="hc-t">${esc(t)}</b><span class="hc-d">${esc(d)}</span>
         ${live[k] ? `<span class="hc-live">${esc(live[k])}</span>` : ""}<span class="hc-go">Abrir ›</span></span></button>`;
-  }).join("");
-  if (html !== homeHTML) {
-    $("hcards").innerHTML = html; homeHTML = html;
+  const full = (c) => { const img = `img/recetas/inicio-${HOME_FOTO[c[0]]}.jpg`; return card(c, photoLayer(mini(img), "hc-img", img)); };
+  const box = $("hcards"), now = HOME_CARDS.map((c) => card(c, "")), all = box.children.length !== now.length || homeCards.length !== now.length;
+  if (all) {
+    box.innerHTML = HOME_CARDS.map(full).join("");
     $("hdots").innerHTML = HOME_CARDS.map((_, k) => `<span${k === 0 ? ' class="on"' : ""}></span>`).join("");
-  }
+  } else HOME_CARDS.forEach((c, k) => { if (now[k] !== homeCards[k]) box.children[k].replaceWith(nodeOf(full(c))); });
+  if (all || now.some((h, k) => h !== homeCards[k])) { homeCards = now; clearTimeout(tHome); tHome = setTimeout(saveHome, 1500); }
 }
+let tHome = 0;
 // La barra de secciones también se ve dentro de las secciones que se abren como hoja (Recetas, Menú, En casa, Compras).
 $("sheetTabs").innerHTML = $("tabbar").innerHTML;
 function markSheetTab(k) {
@@ -575,7 +585,7 @@ function renderList() {
   $("finishWrap").hidden = !l.items.some((i) => i.done);
   if (!l.items.length && !lfilter) {
     el.classList.remove("grid"); rowsSeen.clear();
-    el.innerHTML = `<div class="empty"><span class="empty-art" aria-hidden="true">🧺</span><b>La lista está vacía</b><span>Escribe o dicta lo que necesitas, por ejemplo:</span>
+    el.innerHTML = `<div class="empty"><span class="empty-art pic" aria-hidden="true">${photoBox(null, "🧺", "@Pasillo Frutas y verduras")}</span><b>La lista está vacía</b><span>Escribe o dicta lo que necesitas, por ejemplo:</span>
       <button class="btn ghost" type="button" data-try="apunta leche, huevos y oreos">«apunta leche, huevos y oreos»</button>
       <span>o elige de la lista de productos:</span>
       <button class="btn" type="button" data-browse>Ver productos</button></div>`;
@@ -607,7 +617,7 @@ function renderList() {
     s.lastElementChild.append(...nodes);
     return s;
   };
-  const head = (c, n) => `<h2 style="--h:${hueOf(c)}"><span class="cat-ic" aria-hidden="true">${icon((CAT_LOOK[c] ?? CAT_LOOK.Otros)[0])}</span>${esc(c)}<span class="cat-n">${n}</span></h2>`;
+  const head = (c, n) => `<h2 style="--h:${hueOf(c)}"><span class="cat-ic" aria-hidden="true">${aislePhoto(c)}</span>${esc(c)}<span class="cat-n">${n}</span></h2>`;
   // En cuadrícula todo va seguido por pasillos (el color de la ficha dice cuál); en lista, con un título por pasillo.
   const order = aisleOrder(l.store).filter((c) => by[c]);
   const out = grid ? (order.length ? [section('class="cat"', "", order.flatMap((c) => by[c].sort(byAge).map((it) => li(it, c))))] : [])
@@ -823,11 +833,16 @@ function openEdit(id, focusName = true) {
   $("qDel").onclick = () => { closeSheet(); removeItem(it.id); };
 }
 
+// Unas cuantas fotos seguidas de lo que hay en una lista o en una compra.
+function photoStrip(items, n) {
+  const con = items.filter((i) => i.prod?.img).concat(items.filter((i) => !i.prod?.img)).slice(0, n), mas = items.length - con.length;
+  return con.length ? `<span class="strip" aria-hidden="true">${con.map((i) => `<span>${photoBox(i.prod?.img, i.emoji, i.label)}</span>`).join("")}${mas > 0 ? `<span class="strip-n">+${mas}</span>` : ""}</span>` : "";
+}
 function openLists() {
   const rows = st.lists.map((l) => {
     const left = l.items.filter((i) => !i.done).length;
     const tag = l.got ? `<small class="l-from">📥 Compartida${l.from ? ` por ${esc(l.from)}` : " contigo"}</small>` : "";
-    return `<button class="l" type="button" data-list="${l.id}" aria-current="${l.id === st.current}"><span>${esc(l.name)}${tag}</span><span class="meta">${left} · ${esc(STORE_NAME[l.store])}</span></button>`;
+    return `<button class="l" type="button" data-list="${l.id}" aria-current="${l.id === st.current}"><span class="l-n">${esc(l.name)}${tag}<small class="meta">${left} por comprar · ${esc(STORE_NAME[l.store])}</small></span>${photoStrip(l.items.filter((i) => !i.done), 4)}</button>`;
   }).join("");
   openSheet("Tus listas", `<div class="lists">${rows}</div>
     <label class="field">Nueva lista<input id="newList" placeholder="Cumpleaños, Lidl, Casa de la playa…"></label>
@@ -968,6 +983,7 @@ function openHistory() {
     const n = h.items.length, logo = logoOf(h.store);
     return `<div class="sw" data-sw="h:${st.history.length - 1 - k}"><div class="sw-act"><button type="button" class="sw-del">${TRASH_SVG}Borrar</button></div><article class="sw-in"><div class="h-top">${logo ? `<span class="h-logo" style="background-image:url('${logo}')" aria-hidden="true"></span>` : `<span class="h-logo any" aria-hidden="true">🛒</span>`}
         <span class="h-who"><b>${esc(STORE_NAME[h.store] ?? "Compra")}</b><small>${esc(d)}</small></span>${h.total ? `<b class="h-tot">${eur(h.total)}</b>` : ""}</div>
+      ${photoStrip(h.items, 6)}
       <p class="h-items"><span>${n} producto${n === 1 ? "" : "s"}:</span> ${esc(h.items.map((i) => i.label).join(", "))}</p>
       <div class="h-btns"><button class="btn ghost small" type="button" data-repeat="${st.history.length - 1 - k}">↺ Volver a apuntar</button>
         <button class="btn ghost small" type="button" data-fix="${st.history.length - 1 - k}">✎ Corregir</button>
@@ -1223,7 +1239,7 @@ function openAisles() {
   const draw = () => {
     const o = aisleOrder(l.store);
     openSheet(`Pasillos de ${name}`, `<p class="note">Pon los pasillos en el orden en que recorres ${esc(name)}. La lista se ordenará igual y no tendrás que volver atrás.</p>
-      <ol class="aisles">${o.map((c, i) => `<li><span class="a-n">${i + 1}</span><span class="a-ic" aria-hidden="true">${(CAT_LOOK[c] ?? CAT_LOOK.Otros)[0]}</span><span class="a-t">${esc(c)}</span>
+      <ol class="aisles">${o.map((c, i) => `<li><span class="a-n">${i + 1}</span><span class="a-ic" aria-hidden="true">${aislePhoto(c)}</span><span class="a-t">${esc(c)}</span>
         <button type="button" class="icon a-mv" data-up="${i}" aria-label="Subir ${esc(c)}"${i ? "" : " disabled"}>↑</button>
         <button type="button" class="icon a-mv" data-down="${i}" aria-label="Bajar ${esc(c)}"${i === o.length - 1 ? " disabled" : ""}>↓</button></li>`).join("")}</ol>
       ${st.aisles?.[l.store] ? '<button class="btn ghost" type="button" id="aReset">Volver al orden normal</button>' : ""}`);
@@ -1351,7 +1367,7 @@ async function openBrowse(tab, q0 = "") {
   openSheet("Añadir productos", `
     <label class="vh" for="bq">Buscar producto</label>
     <input id="bq" class="bsearch" type="search" placeholder="Buscar en ${esc(STORE_NAME[l.store])}…" enterkeyhint="search" autocomplete="off">
-    <div class="btabs" id="btabs">${tabs.map((t) => `<button type="button" class="chip" data-tab="${esc(t)}" aria-pressed="${t === browse.tab}">${esc(t)}</button>`).join("")}</div>
+    <div class="btabs" id="btabs">${tabs.map((t) => `<button type="button" class="chip${CAT_LOOK[t] ? " pic" : ""}" data-tab="${esc(t)}" aria-pressed="${t === browse.tab}">${CAT_LOOK[t] ? `<span class="chip-ph" aria-hidden="true">${aislePhoto(t)}</span>` : ""}${esc(t)}</button>`).join("")}</div>
     <div id="bfbar" hidden></div>
     <div class="bgrid" id="bgrid"><p class="note">Cargando productos…</p></div>
     <div class="bfoot"><span id="bcount"></span><button class="btn" type="button" id="bdone">Listo</button></div>`, "browsing");
@@ -1790,7 +1806,7 @@ function openSettings() {
     st.alerts = { ...(st.alerts ?? {}), notif: ok }; persist();
   };
 }
-// Autores y licencias de las fotos (Wikimedia Commons). Van aquí, en Ajustes, para que el resto de pantallas quede limpio.
+// Autores y licencias de las fotos. Van aquí, en Ajustes, para que el resto de pantallas quede limpio.
 async function openCredits() {
   openSheet("Fotos y dibujos", `<p class="note">Cargando…</p>`);
   const get = (f) => fetch(f).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
@@ -1798,7 +1814,7 @@ async function openCredits() {
   const rows = (o) => Object.entries(o).filter(([, f]) => f?.autor).sort(([a], [b]) => a.localeCompare(b, "es"))
     .map(([n, f]) => `<li><span>${esc(n.replace(/^[@+]/, ""))}</span><a href="${esc(f.fuente)}" target="_blank" rel="noopener">${esc(f.autor)}</a><small>${esc(f.licencia)}</small></li>`).join("");
   if (!sheet.open) return;
-  $("sheetBody").innerHTML = `<p class="note">Las fotos son de Wikimedia Commons y se usan con licencias libres; algunas están recortadas. Gracias a sus autores. Los dibujos son Fluent Emoji, de Microsoft (licencia MIT).</p>
+  $("sheetBody").innerHTML = `<p class="note">Las fotos son de Wikimedia Commons, Flickr y otros bancos de fotos libres. Están recortadas y con la luz y el color ajustados. Gracias a sus autores. Los dibujos son Fluent Emoji, de Microsoft (licencia MIT).</p>
     <h3 class="cgroup">Ingredientes y productos</h3><ul class="creds">${rows(ing)}</ul>
     <h3 class="cgroup">Recetas</h3><ul class="creds">${rows(rec)}</ul>`;
 }
@@ -1952,11 +1968,13 @@ startImages();
 render();
 if (st.shop) keepAwake();
 // Con la pantalla ya pintada: el catálogo de tu súper (para apuntar sin esperas) y si hay precios nuevos.
-later("start", async () => { await catalogFor(list().store); await freshPrices(); });
+later("start", async () => { await catalogFor(list().store); warmGroup("@Pasillo", "@Momento"); await freshPrices(); warmRecipes(() => new Promise(idle), warm).catch(() => {}); });
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible" || Date.now() - lastCheck < 36e5) return;
   freshPrices(); swReg?.update().catch(() => {});
 });
+// Si tocaste una sección antes de que la app terminara de arrancar, se abre ahora (ver index.html).
+{ const t = window.__toque; window.__toque = null; if (t) goSection(t); }
 // La app se abre con lo guardado en el móvil. Si hay una versión nueva, se baja por detrás y se usa la próxima vez;
 // si acabas de abrirla y aún no has tocado nada, se cambia en el momento.
 let swReg = null;

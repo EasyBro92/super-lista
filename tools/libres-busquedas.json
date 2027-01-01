@@ -1,0 +1,441 @@
+{
+ "+Revuelto de champiñones y jamón": [
+  "scrambled eggs mushroom",
+  "scrambled eggs ham",
+  "mushroom omelette",
+  "scrambled eggs"
+ ],
+ "+Lentejas con verduras": [
+  "lentejas",
+  "lentil stew",
+  "lentil soup"
+ ],
+ "+Alubias blancas con almejas": [
+  "fabes almejas",
+  "beans clams",
+  "alubias",
+  "white bean stew"
+ ],
+ "+Estofado de ternera": [
+  "beef stew",
+  "beef bourguignon",
+  "boeuf bourguignon"
+ ],
+ "+Merluza en salsa verde": [
+  "merluza",
+  "hake",
+  "cod parsley"
+ ],
+ "+Atún encebollado": [
+  "atún",
+  "tuna steak",
+  "seared tuna"
+ ],
+ "+Pollo al ajillo": [
+  "pollo ajillo",
+  "garlic chicken",
+  "roast chicken thighs"
+ ],
+ "+Lomo adobado": [
+  "pork loin",
+  "grilled pork chop"
+ ],
+ "+Salchichas al vino blanco": [
+  "salchichas",
+  "sausages onions",
+  "grilled sausages",
+  "bratwurst"
+ ],
+ "+Menestra de verduras": [
+  "menestra",
+  "vegetable medley",
+  "sauteed vegetables",
+  "steamed vegetables",
+  "mixed vegetables"
+ ],
+ "+Berenjenas rellenas": [
+  "stuffed eggplant",
+  "baked stuffed aubergine"
+ ],
+ "+Judías verdes con patatas": [
+  "judías verdes",
+  "green beans potato",
+  "green beans"
+ ],
+ "+Crema de calabacín": [
+  "crema calabacín",
+  "zucchini soup",
+  "courgette soup",
+  "green soup",
+  "pea soup"
+ ],
+ "+Sopa de fideos": [
+  "sopa fideos",
+  "chicken noodle soup",
+  "noodle soup"
+ ],
+ "+Arroz con leche": [
+  "rice pudding cinnamon",
+  "arroz con leche"
+ ],
+ "+Natillas caseras": [
+  "natillas",
+  "custard -apple -pie -tart",
+  "crema catalana"
+ ],
+ "+Bizcocho de yogur": [
+  "bizcocho",
+  "yogurt cake",
+  "sponge cake",
+  "pound cake",
+  "lemon cake"
+ ],
+ "+Leche frita": [
+  "leche frita",
+  "fried milk"
+ ],
+ "+Tortellini con nata y jamón": [
+  "tortellini"
+ ],
+ "+Wraps de pollo César": [
+  "chicken caesar wrap",
+  "chicken wrap"
+ ],
+ "+Hamburguesas con cebolla caramelizada y bacon": [
+  "bacon burger",
+  "bacon cheeseburger"
+ ],
+ "+Pollo al curry con leche de coco": [
+  "chicken curry rice bowl",
+  "coconut chicken curry"
+ ],
+ "+Gyozas a la plancha con salsa de soja": [
+  "gyoza",
+  "potstickers",
+  "pan fried dumplings"
+ ],
+ "+Alitas de pollo crujientes en freidora de aire": [
+  "chicken wings",
+  "buffalo wings"
+ ],
+ "+Calabacín crujiente con parmesano en freidora de aire": [
+  "zucchini fries",
+  "zucchini parmesan",
+  "fried zucchini",
+  "zucchini chips"
+ ],
+ "+Coliflor asada con especias y salsa de yogur": [
+  "roasted cauliflower",
+  "roasted cauliflower spices yogurt"
+ ],
+ "+Tortitas de avena y plátano": [
+  "banana pancakes",
+  "oatmeal pancakes",
+  "pancakes banana",
+  "pancakes"
+ ],
+ "+Sándwich mixto": [
+  "ham cheese sandwich",
+  "croque monsieur",
+  "grilled cheese sandwich",
+  "toasted sandwich"
+ ],
+ "+Batido de plátano y fresa": [
+  "strawberry banana",
+  "strawberry smoothie",
+  "strawberry milkshake"
+ ],
+ "+Tortilla de espinacas y queso": [
+  "spinach omelette",
+  "spinach frittata"
+ ],
+ "+Tostas de queso brie con miel y nueces": [
+  "brie honey",
+  "brie toast",
+  "baked brie",
+  "brie walnut"
+ ],
+ "+Onigiris de atún": [
+  "onigiri",
+  "onigiri plate"
+ ],
+ "+Curry verde tailandés de pollo": [
+  "thai green curry",
+  "green curry chicken bowl"
+ ],
+ "+Dal de lentejas rojas": [
+  "dal lentil",
+  "red lentil",
+  "dal makhani",
+  "daal"
+ ],
+ "+Arepas de reina pepiada": [
+  "arepa avocado chicken",
+  "arepas"
+ ],
+ "+Tajine de pollo con limón y aceitunas": [
+  "chicken tagine",
+  "tajine",
+  "tagine"
+ ],
+ "+Harira": [
+  "harira",
+  "moroccan soup",
+  "chickpea soup"
+ ],
+ "+Musaka griega": [
+  "moussaka",
+  "moussaka plate"
+ ],
+ "+Kofta de cordero": [
+  "lamb kofta",
+  "kofta",
+  "lamb kebab"
+ ],
+ "+Caldo gallego": [
+  "caldo gallego",
+  "caldo verde",
+  "kale soup"
+ ],
+ "+Escalivada": [
+  "escalivada",
+  "roasted peppers",
+  "roasted vegetables"
+ ],
+ "+Rabo de toro": [
+  "oxtail stew",
+  "braised oxtail"
+ ],
+ "+Pollo al chilindrón": [
+  "chilindrón",
+  "cacciatore",
+  "chicken peppers"
+ ],
+ "+Merluza a la gallega": [
+  "merluza gallega",
+  "fish potatoes paprika",
+  "cod potatoes",
+  "pescado patatas"
+ ],
+ "+Sardinas a la plancha": [
+  "sardinas",
+  "grilled sardines",
+  "sardines grill"
+ ],
+ "+Boquerones en vinagre": [
+  "marinated anchovies",
+  "boquerones"
+ ],
+ "+Calamares encebollados": [
+  "calamares",
+  "squid onion",
+  "grilled squid",
+  "calamari"
+ ],
+ "+Crema de champiñones": [
+  "mushroom soup"
+ ],
+ "+Ensalada de lentejas": [
+  "lentil salad",
+  "lentil salad feta"
+ ],
+ "+Revuelto de espárragos trigueros": [
+  "scrambled eggs asparagus",
+  "asparagus eggs"
+ ],
+ "+Solomillo de cerdo al whisky": [
+  "solomillo",
+  "pork tenderloin",
+  "pork medallion"
+ ],
+ "+Albóndigas de pollo en salsa de tomate": [
+  "meatballs tomato sauce",
+  "chicken meatballs"
+ ],
+ "+Risotto de setas": [
+  "mushroom risotto",
+  "risotto mushrooms parmesan"
+ ],
+ "+Pasta con brócoli y ajo": [
+  "pasta broccoli",
+  "broccoli garlic pasta"
+ ],
+ "+Merluza al horno con patatas": [
+  "baked cod",
+  "baked fish",
+  "roasted cod",
+  "pescado horno"
+ ],
+ "+Lubina a la espalda": [
+  "lubina",
+  "sea bass",
+  "grilled whole fish",
+  "dorada"
+ ],
+ "+Pechuga a la plancha con verduras": [
+  "grilled chicken vegetables",
+  "grilled chicken breast",
+  "chicken breast vegetables"
+ ],
+ "+Bulgogi de ternera": [
+  "bulgogi",
+  "bulgogi rice"
+ ],
+ "+Arroz con huevo y tomate": [
+  "arroz cubana",
+  "rice fried egg",
+  "nasi goreng"
+ ],
+ "+Revuelto de calabacín y gambas": [
+  "revuelto gambas",
+  "shrimp zucchini",
+  "shrimp eggs",
+  "scrambled shrimp"
+ ],
+ "+Pechuga de pollo al limón en sartén": [
+  "lemon chicken"
+ ],
+ "+Huevos cocidos en freidora de aire": [
+  "boiled eggs",
+  "soft boiled egg halves"
+ ],
+ "+Lomo de cerdo con patatas en freidora de aire": [
+  "roast pork potatoes",
+  "pork roast",
+  "pork loin"
+ ],
+ "+Champiñones rellenos en freidora de aire": [
+  "stuffed mushrooms",
+  "stuffed mushrooms cheese"
+ ],
+ "+Pechugas rellenas de jamón y queso en freidora de aire": [
+  "chicken cordon bleu",
+  "stuffed chicken breast"
+ ],
+ "+Boniato asado en freidora de aire": [
+  "roasted sweet potato",
+  "sweet potato fries"
+ ],
+ "+Merluza al microondas con limón": [
+  "fish lemon plate",
+  "steamed fish",
+  "white fish lemon",
+  "halibut"
+ ],
+ "+Bonito con tomate": [
+  "bonito tomate",
+  "tuna tomato",
+  "fish tomato sauce",
+  "fish stew"
+ ],
+ "+Porrusalda": [
+  "leek potato soup",
+  "leek soup"
+ ],
+ "#Frutas y verduras": [
+  "farmers market vegetables",
+  "colorful vegetables",
+  "fresh vegetables",
+  "vegetables market"
+ ],
+ "#Carne": [
+  "raw steak",
+  "raw beef",
+  "butcher -shop"
+ ],
+ "#Pescado": [
+  "fresh fish market",
+  "fish market",
+  "salmon fillet",
+  "fresh fish"
+ ],
+ "#Charcutería y quesos": [
+  "charcuterie",
+  "cheese board",
+  "cheese plate"
+ ],
+ "#Lácteos y huevos": [
+  "milk bottle",
+  "eggs basket",
+  "fresh eggs",
+  "glass milk"
+ ],
+ "#Despensa": [
+  "pantry",
+  "mason jars",
+  "jars spices",
+  "spices market"
+ ],
+ "#Congelados": [
+  "frozen berries",
+  "frozen raspberries",
+  "ice cubes",
+  "popsicles"
+ ],
+ "#Bebidas": [
+  "cocktails colorful",
+  "soda bottles",
+  "lemonade",
+  "orange juice"
+ ],
+ "#Limpieza": [
+  "cleaning supplies",
+  "cleaning products",
+  "dish soap",
+  "laundry detergent"
+ ],
+ "#Higiene": [
+  "soap towel",
+  "handmade soap",
+  "soap bars",
+  "toiletries"
+ ],
+ "#Otros": [
+  "groceries bag",
+  "grocery bag",
+  "shopping groceries",
+  "groceries"
+ ],
+ "=1 persona": [
+  "breakfast plate",
+  "lunch plate",
+  "full breakfast"
+ ],
+ "=2 personas": [
+  "dinner for two",
+  "table for two",
+  "breakfast for two"
+ ],
+ "=3 personas": [
+  "tapas table",
+  "sharing plates",
+  "brunch table",
+  "tapas"
+ ],
+ "=4 personas": [
+  "dinner table",
+  "family dinner table",
+  "thanksgiving table"
+ ],
+ "=6 personas": [
+  "feast",
+  "dinner spread",
+  "buffet table",
+  "party food"
+ ],
+ "#Panadería": [
+  "fresh bread",
+  "bread loaves",
+  "bakery bread"
+ ],
+ "#Dulces y desayuno": [
+  "breakfast cereal",
+  "cookies plate",
+  "chocolate chip cookies",
+  "granola"
+ ],
+ "#Bebé y mascotas": [
+  "puppy",
+  "rubber duck"
+ ]
+}
