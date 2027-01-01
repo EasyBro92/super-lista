@@ -35,6 +35,42 @@
   "licencia": "CC BY-SA 4.0",
   "fuente": "https://commons.wikimedia.org/wiki/File:Panasonic_NN-SD69LS_20220410.jpg"
  },
+ "@Momento Brunch": {
+  "img": "img/ing/momento-brunch.webp",
+  "autor": "Mark Miller",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Traditional_Eggs_Benedict.jpg"
+ },
+ "@Momento Cena": {
+  "img": "img/ing/momento-cena.webp",
+  "autor": "Fabryx98",
+  "licencia": "CC BY-SA 4.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Pizza-napoletana.jpg"
+ },
+ "@Momento Comida": {
+  "img": "img/ing/momento-comida.webp",
+  "autor": "Manuel M. Vicente from Spain",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Paella_de_marisco_01_(cropped)_4.3.jpg"
+ },
+ "@Momento Desayuno": {
+  "img": "img/ing/momento-desayuno.webp",
+  "autor": "Andy Li",
+  "licencia": "CC0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:American_Pancakes_with_banana_and_blueberries_-_Jonny%27s_Goring_Bar_%26_Kitchen_2026-01-29.jpg"
+ },
+ "@Momento Merienda": {
+  "img": "img/ing/momento-merienda.webp",
+  "autor": "Parkerman &amp; Christie from San Diego, USA",
+  "licencia": "CC BY 2.0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Waffles_with_Strawberries.jpg"
+ },
+ "@Momento Todo": {
+  "img": "img/ing/momento-todo.webp",
+  "autor": "Andy Li",
+  "licencia": "CC0",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Salmon_Poke_Bowl_(S)_with_Spicy_mayo_sauce_-_Kitokito.jpg"
+ },
  "@Robot de cocina": {
   "img": "img/ing/robot-de-cocina.webp",
   "autor": "Donovan Govan",
