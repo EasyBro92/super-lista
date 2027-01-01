@@ -58,7 +58,7 @@ li.to-del .swipe-bg{background:var(--danger);color:var(--danger-ink)}
 li.to-done .bg-del,li.to-del .bg-done{visibility:hidden}
 li.armed .swipe-bg span{opacity:1;transform:scale(1.08)}
 li.leaving{transition:opacity .18s;opacity:0}
-.thumb{flex:none;width:66px;height:66px;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);padding:0;cursor:pointer}
+.thumb{flex:none;width:72px;height:72px;border-radius:14px;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);padding:0;cursor:pointer}
 .thumb img{width:100%;height:100%;object-fit:contain}
 .thumb .emo{font-size:30px;line-height:1}
 .info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -128,10 +128,11 @@ form.bar input:focus{outline:none}
 .field input{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:500 1rem var(--body);background:var(--bg);color:var(--fg)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .lists{display:flex;flex-direction:column;gap:6px}
-.lists button.l{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);cursor:pointer;text-align:left;color:var(--fg)}
+.lists button.l{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);cursor:pointer;text-align:left;color:var(--fg)}
 .lists button.l .l-from{display:block;font-size:.75rem;color:var(--accent);font-weight:600;margin-top:2px}
 .lists button.l[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.lists .meta{color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
+.lists .l-n{min-width:0;overflow-wrap:anywhere;font-weight:700}
+.lists .meta{display:block;font-weight:500;margin-top:2px;color:var(--muted);font-size:.85rem;font-variant-numeric:tabular-nums}
 .hist{display:flex;flex-direction:column;gap:12px}
 .hist article{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
 .h-top{display:flex;align-items:center;gap:12px}
@@ -308,12 +309,12 @@ body.shop .ideas{display:none}
 /* Recetas por momento del día */
 .moments{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;flex:none;margin-inline:-6px}
 .moments button{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid transparent;border-radius:14px;background:none;padding:7px 0 6px;cursor:pointer;color:var(--muted);min-width:0}
-.mo-e{font-size:1.45rem;line-height:1;transition:transform .2s}
+.mo-e{position:relative;overflow:hidden;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);font-size:1.45rem;line-height:1;transition:transform .2s}
 .mo-n{font:700 .69rem var(--body);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .moments button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--fg)}
-.moments button[aria-pressed="true"] .mo-e{transform:scale(1.12)}
+.moments button[aria-pressed="true"] .mo-e{transform:scale(1.06);box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent)}
 .chip.sub{font-weight:700}
-@media (max-width:370px){.mo-n{font-size:.62rem}.mo-e{font-size:1.3rem}}
+@media (max-width:370px){.mo-n{font-size:.62rem}.mo-e{width:42px;height:42px;font-size:1.3rem}}
 .chip-sep{flex:none;width:1px;align-self:stretch;margin:4px 4px;background:var(--line)}
 .ideas-mo{align-self:flex-start;border:1px solid var(--line);background:var(--accent-soft);color:var(--fg);border-radius:999px;padding:5px 12px;font:600 .82rem var(--body);cursor:pointer;margin-top:-4px}
 .rmo{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
@@ -433,7 +434,7 @@ body.shop .thumb .slogo{width:22px;height:22px}
 
 /* Secciones con icono y color */
 .cat h2{display:flex;align-items:center;gap:8px;font:800 .95rem var(--display);letter-spacing:0;text-transform:none;color:var(--fg);margin:0 0 8px 2px}
-.cat-ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:hsl(var(--h,90) 70% 90%)}
+.cat-ic{position:relative;overflow:hidden;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:20px;background:hsl(var(--h,90) 70% 90%)}
 .cat-n{margin-left:auto;font:700 .78rem var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
 .cat.cart h2{color:var(--muted)}
 .cat.cart .cat-ic{background:var(--accent-soft)}
@@ -714,7 +715,7 @@ body.home .wrap{padding-bottom:110px}
 .aisles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .aisles li{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
 .a-n{width:22px;text-align:center;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
-.a-ic{font-size:1.3rem} .a-t{flex:1;font-weight:600;min-width:0}
+.a-ic{position:relative;overflow:hidden;flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem} .a-t{flex:1;font-weight:600;min-width:0}
 .a-mv{width:38px;height:38px;font-size:1.1rem;font-weight:800}
 .a-mv:disabled{opacity:.3}
 /* Escanear ticket */
@@ -1541,3 +1542,19 @@ img.e3{display:inline-block;width:1.22em;height:1.22em;max-width:none;object-fit
 .bfoot:has(.btn+.btn) .btn{min-width:0;flex-shrink:1}
 input:placeholder-shown{text-overflow:ellipsis}
 @media (max-width:400px){.sum-store{max-width:50%;gap:5px;padding-right:6px;font-size:.8rem}.bfoot{gap:8px}.bfoot .btn{padding-inline:14px}.bfoot:has(.btn+.btn) .btn{padding-inline:11px;font-size:.92rem}}
+
+/* Fotos en los pasillos, los momentos del día, las listas y las compras */
+.cat-ic .photo,.mo-e .photo,.a-ic .photo,.chip-ph .photo,.strip .photo,.empty-art.pic .photo{position:absolute;inset:0;border-radius:inherit;overflow:hidden}
+.chip.pic{display:flex;align-items:center;gap:7px;padding:4px 13px 4px 4px}
+.chip-ph{position:relative;flex:none;width:30px;height:30px;border-radius:50%;overflow:hidden;display:grid;place-items:center}
+.strip{flex:none;display:flex;align-items:center}
+.strip>span{position:relative;flex:none;width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 0 0 2px var(--surface);display:grid;place-items:center;overflow:hidden;font-size:20px}
+.strip>span+span{margin-left:-10px}
+.strip .photo-img{inset:5px;border-radius:0}
+.strip .slogo{display:none}
+.strip .strip-n{background:var(--accent-soft);color:var(--accent);font:800 .8rem var(--body)}
+.lists .strip>span{width:38px;height:38px}
+.hist .strip{margin:4px 0 2px}
+.empty-art.pic{position:relative;width:132px;height:132px;border-radius:50%;overflow:hidden;display:grid;place-items:center;box-shadow:0 10px 26px rgb(0 0 0 / .14)}
+/* Hojas sencillas (listas, editar…): algo de aire entre un bloque y el siguiente */
+.sheet:not(.browsing) #sheetBody>:is(.field,.row,.share)+:is(.field,.row,.share),.sheet:not(.browsing) #sheetBody>.lists+*{margin-top:12px}

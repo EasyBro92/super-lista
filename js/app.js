@@ -47,6 +47,8 @@ const CAT_LOOK = {
   "Lácteos y huevos": ["🥛", 210], "Panadería": ["🥖", 30], "Despensa": ["🥫", 18], "Dulces y desayuno": ["🍪", 330],
   "Bebidas": ["🧃", 270], "Congelados": ["🧊", 190], "Limpieza": ["🧽", 170], "Higiene": ["🧴", 290], "Bebé y mascotas": ["🍼", 50], "Otros": ["🛍️", 90],
 };
+// Foto de cada pasillo (img/ing/pasillo-….webp); si no la hay, su dibujo.
+const aislePhoto = (c) => photoBox(null, (CAT_LOOK[c] ?? CAT_LOOK.Otros)[0], `@Pasillo ${CAT_LOOK[c] ? c : "Otros"}`);
 const KEY = "superlista.v2";
 const $ = (id) => document.getElementById(id);
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -583,7 +585,7 @@ function renderList() {
   $("finishWrap").hidden = !l.items.some((i) => i.done);
   if (!l.items.length && !lfilter) {
     el.classList.remove("grid"); rowsSeen.clear();
-    el.innerHTML = `<div class="empty"><span class="empty-art" aria-hidden="true">🧺</span><b>La lista está vacía</b><span>Escribe o dicta lo que necesitas, por ejemplo:</span>
+    el.innerHTML = `<div class="empty"><span class="empty-art pic" aria-hidden="true">${photoBox(null, "🧺", "@Pasillo Frutas y verduras")}</span><b>La lista está vacía</b><span>Escribe o dicta lo que necesitas, por ejemplo:</span>
       <button class="btn ghost" type="button" data-try="apunta leche, huevos y oreos">«apunta leche, huevos y oreos»</button>
       <span>o elige de la lista de productos:</span>
       <button class="btn" type="button" data-browse>Ver productos</button></div>`;
@@ -615,7 +617,7 @@ function renderList() {
     s.lastElementChild.append(...nodes);
     return s;
   };
-  const head = (c, n) => `<h2 style="--h:${hueOf(c)}"><span class="cat-ic" aria-hidden="true">${icon((CAT_LOOK[c] ?? CAT_LOOK.Otros)[0])}</span>${esc(c)}<span class="cat-n">${n}</span></h2>`;
+  const head = (c, n) => `<h2 style="--h:${hueOf(c)}"><span class="cat-ic" aria-hidden="true">${aislePhoto(c)}</span>${esc(c)}<span class="cat-n">${n}</span></h2>`;
   // En cuadrícula todo va seguido por pasillos (el color de la ficha dice cuál); en lista, con un título por pasillo.
   const order = aisleOrder(l.store).filter((c) => by[c]);
   const out = grid ? (order.length ? [section('class="cat"', "", order.flatMap((c) => by[c].sort(byAge).map((it) => li(it, c))))] : [])
@@ -831,11 +833,16 @@ function openEdit(id, focusName = true) {
   $("qDel").onclick = () => { closeSheet(); removeItem(it.id); };
 }
 
+// Unas cuantas fotos seguidas de lo que hay en una lista o en una compra.
+function photoStrip(items, n) {
+  const con = items.filter((i) => i.prod?.img).concat(items.filter((i) => !i.prod?.img)).slice(0, n), mas = items.length - con.length;
+  return con.length ? `<span class="strip" aria-hidden="true">${con.map((i) => `<span>${photoBox(i.prod?.img, i.emoji, i.label)}</span>`).join("")}${mas > 0 ? `<span class="strip-n">+${mas}</span>` : ""}</span>` : "";
+}
 function openLists() {
   const rows = st.lists.map((l) => {
     const left = l.items.filter((i) => !i.done).length;
     const tag = l.got ? `<small class="l-from">📥 Compartida${l.from ? ` por ${esc(l.from)}` : " contigo"}</small>` : "";
-    return `<button class="l" type="button" data-list="${l.id}" aria-current="${l.id === st.current}"><span>${esc(l.name)}${tag}</span><span class="meta">${left} · ${esc(STORE_NAME[l.store])}</span></button>`;
+    return `<button class="l" type="button" data-list="${l.id}" aria-current="${l.id === st.current}"><span class="l-n">${esc(l.name)}${tag}<small class="meta">${left} por comprar · ${esc(STORE_NAME[l.store])}</small></span>${photoStrip(l.items.filter((i) => !i.done), 4)}</button>`;
   }).join("");
   openSheet("Tus listas", `<div class="lists">${rows}</div>
     <label class="field">Nueva lista<input id="newList" placeholder="Cumpleaños, Lidl, Casa de la playa…"></label>
@@ -976,6 +983,7 @@ function openHistory() {
     const n = h.items.length, logo = logoOf(h.store);
     return `<div class="sw" data-sw="h:${st.history.length - 1 - k}"><div class="sw-act"><button type="button" class="sw-del">${TRASH_SVG}Borrar</button></div><article class="sw-in"><div class="h-top">${logo ? `<span class="h-logo" style="background-image:url('${logo}')" aria-hidden="true"></span>` : `<span class="h-logo any" aria-hidden="true">🛒</span>`}
         <span class="h-who"><b>${esc(STORE_NAME[h.store] ?? "Compra")}</b><small>${esc(d)}</small></span>${h.total ? `<b class="h-tot">${eur(h.total)}</b>` : ""}</div>
+      ${photoStrip(h.items, 6)}
       <p class="h-items"><span>${n} producto${n === 1 ? "" : "s"}:</span> ${esc(h.items.map((i) => i.label).join(", "))}</p>
       <div class="h-btns"><button class="btn ghost small" type="button" data-repeat="${st.history.length - 1 - k}">↺ Volver a apuntar</button>
         <button class="btn ghost small" type="button" data-fix="${st.history.length - 1 - k}">✎ Corregir</button>
@@ -1231,7 +1239,7 @@ function openAisles() {
   const draw = () => {
     const o = aisleOrder(l.store);
     openSheet(`Pasillos de ${name}`, `<p class="note">Pon los pasillos en el orden en que recorres ${esc(name)}. La lista se ordenará igual y no tendrás que volver atrás.</p>
-      <ol class="aisles">${o.map((c, i) => `<li><span class="a-n">${i + 1}</span><span class="a-ic" aria-hidden="true">${(CAT_LOOK[c] ?? CAT_LOOK.Otros)[0]}</span><span class="a-t">${esc(c)}</span>
+      <ol class="aisles">${o.map((c, i) => `<li><span class="a-n">${i + 1}</span><span class="a-ic" aria-hidden="true">${aislePhoto(c)}</span><span class="a-t">${esc(c)}</span>
         <button type="button" class="icon a-mv" data-up="${i}" aria-label="Subir ${esc(c)}"${i ? "" : " disabled"}>↑</button>
         <button type="button" class="icon a-mv" data-down="${i}" aria-label="Bajar ${esc(c)}"${i === o.length - 1 ? " disabled" : ""}>↓</button></li>`).join("")}</ol>
       ${st.aisles?.[l.store] ? '<button class="btn ghost" type="button" id="aReset">Volver al orden normal</button>' : ""}`);
@@ -1359,7 +1367,7 @@ async function openBrowse(tab, q0 = "") {
   openSheet("Añadir productos", `
     <label class="vh" for="bq">Buscar producto</label>
     <input id="bq" class="bsearch" type="search" placeholder="Buscar en ${esc(STORE_NAME[l.store])}…" enterkeyhint="search" autocomplete="off">
-    <div class="btabs" id="btabs">${tabs.map((t) => `<button type="button" class="chip" data-tab="${esc(t)}" aria-pressed="${t === browse.tab}">${esc(t)}</button>`).join("")}</div>
+    <div class="btabs" id="btabs">${tabs.map((t) => `<button type="button" class="chip${CAT_LOOK[t] ? " pic" : ""}" data-tab="${esc(t)}" aria-pressed="${t === browse.tab}">${CAT_LOOK[t] ? `<span class="chip-ph" aria-hidden="true">${aislePhoto(t)}</span>` : ""}${esc(t)}</button>`).join("")}</div>
     <div id="bfbar" hidden></div>
     <div class="bgrid" id="bgrid"><p class="note">Cargando productos…</p></div>
     <div class="bfoot"><span id="bcount"></span><button class="btn" type="button" id="bdone">Listo</button></div>`, "browsing");
@@ -1798,7 +1806,7 @@ function openSettings() {
     st.alerts = { ...(st.alerts ?? {}), notif: ok }; persist();
   };
 }
-// Autores y licencias de las fotos (Wikimedia Commons). Van aquí, en Ajustes, para que el resto de pantallas quede limpio.
+// Autores y licencias de las fotos. Van aquí, en Ajustes, para que el resto de pantallas quede limpio.
 async function openCredits() {
   openSheet("Fotos y dibujos", `<p class="note">Cargando…</p>`);
   const get = (f) => fetch(f).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
@@ -1806,7 +1814,7 @@ async function openCredits() {
   const rows = (o) => Object.entries(o).filter(([, f]) => f?.autor).sort(([a], [b]) => a.localeCompare(b, "es"))
     .map(([n, f]) => `<li><span>${esc(n.replace(/^[@+]/, ""))}</span><a href="${esc(f.fuente)}" target="_blank" rel="noopener">${esc(f.autor)}</a><small>${esc(f.licencia)}</small></li>`).join("");
   if (!sheet.open) return;
-  $("sheetBody").innerHTML = `<p class="note">Las fotos son de Wikimedia Commons y se usan con licencias libres; algunas están recortadas. Gracias a sus autores. Los dibujos son Fluent Emoji, de Microsoft (licencia MIT).</p>
+  $("sheetBody").innerHTML = `<p class="note">Las fotos son de Wikimedia Commons, Flickr y otros bancos de fotos libres. Están recortadas y con la luz y el color ajustados. Gracias a sus autores. Los dibujos son Fluent Emoji, de Microsoft (licencia MIT).</p>
     <h3 class="cgroup">Ingredientes y productos</h3><ul class="creds">${rows(ing)}</ul>
     <h3 class="cgroup">Recetas</h3><ul class="creds">${rows(rec)}</ul>`;
 }

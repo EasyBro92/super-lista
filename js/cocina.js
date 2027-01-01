@@ -415,7 +415,7 @@ function showList(restore = false) {
   A.setTitle(ui.pickDay ? "Elige una receta" : "Recetas", !!ui.pickDay);
   const n = Object.keys(pantry()).length, np = plan().length;
   const tabs = [...MOMENTS, [ALL, "📖"]].map(([mo, emo]) => `<button type="button" data-moment="${mo}" aria-pressed="${mo === ui.moment}">
-      <span class="mo-e" aria-hidden="true">${emo}</span><span class="mo-n">${mo}</span></button>`).join("");
+      <span class="mo-e" aria-hidden="true">${photoBox(null, emo, `@Momento ${mo}`)}</span><span class="mo-n">${mo}</span></button>`).join("");
   A.body().innerHTML = `<div class="cwrap"><div class="chead" id="chead"><div class="chead-top" id="cheadTop">
     <div class="moments" id="cmoment" role="group" aria-label="Momento del día">${tabs}</div>
     ${ui.pickDay ? `<div class="pickbar"><span>📅 Toca una receta para el menú <b>${A.esc(delDay(ui.pickDay))}</b></span><button type="button" class="lnk" id="cpickx">Cancelar</button></div>`
@@ -1587,8 +1587,8 @@ const usesHome = (r) => { const st = new Set(STAPLES.map(key)); return ingsOf(r)
 
 function twQ(id) {
   const a = ui.tw.a;
-  if (id === "kit") return { say: "¡Hola! Te hago unas preguntas rápidas y te digo qué cocinar.", q: "¿Qué tienes en tu cocina?", hint: "Toca todo lo que tengas. Solo te lo pregunto esta vez.", multi: true, cols: 3,
-    opts: KIT.map(([k, e, t]) => [k, t, e]) };
+  if (id === "kit") return { say: "¡Hola! Te hago unas preguntas rápidas y te digo qué cocinar.", q: "¿Qué tienes en tu cocina?", hint: "Toca todo lo que tengas. Solo te lo pregunto esta vez.", multi: true, cols: 3, pics: true,
+    opts: KIT.map(([k, e, t]) => [k, t, e, "", `@${KIT_PHOTO[k] ?? k}`]) };
   if (id === "alg") return { say: "Así no te enseño nada que no podáis comer.", q: "¿Alguien tiene alergias o no come algo?", cols: 2,
     opts: [["no", "Comemos de todo", "🍽️"], ["si", "Sí, quiero marcarlo", "🛡️"]] };
   if (id === "con") return { say: "¡Vamos a cocinar! 👋", q: "¿Con qué quieres cocinar?", hint: "Puedes tocar varias.", multi: true, cols: 3, pics: true,
@@ -1598,10 +1598,10 @@ function twQ(id) {
     return { say: "¿De qué te apetece hoy?", q: "¿Qué tipo de cocina?", hint: "Puedes tocar varias.", multi: true, cols: 2, pics: true,
       opts: TW_COC.map(([v, l, e, fn, f]) => { const n = v === "*" ? base.length : base.filter(fn).length; return [v, l, e, plural(n, "receta", "recetas"), f, !n]; }) };
   }
-  if (id === "pax") return { say: "Así te calculo las cantidades.", q: "¿Para cuántas personas?", cols: 3,
-    opts: [1, 2, 3, 4, 5, 6].map((n) => [String(n), n === 6 ? "6 o más" : n === 1 ? "Solo yo" : `${n} personas`, PAX_E[n - 1]]) };
-  if (id === "t") return { say: "Sin agobios.", q: "¿Lo quieres rápido?", cols: 2,
-    opts: [["15", "Rapidísimo", "⚡", "15 min o menos"], ["30", "Rápido", "⏱️", "Media hora"], ["60", "Con calma", "🕐", "Una hora"], ["999", "Sin prisa", "😌", "Lo que haga falta"]] };
+  if (id === "pax") return { say: "Así te calculo las cantidades.", q: "¿Para cuántas personas?", cols: 3, pics: true,
+    opts: [1, 2, 3, 4, 5, 6].map((n) => [String(n), n === 6 ? "6 o más" : n === 1 ? "Solo yo" : `${n} personas`, PAX_E[n - 1], "", `@Mesa ${n}`]) };
+  if (id === "t") return { say: "Sin agobios.", q: "¿Lo quieres rápido?", cols: 2, pics: true,
+    opts: [["15", "Rapidísimo", "⚡", "15 min o menos", "Ensalada caprese"], ["30", "Rápido", "⏱️", "Media hora", "Espaguetis al pesto con tomates cherry"], ["60", "Con calma", "🕐", "Una hora", "Lasaña de carne"], ["999", "Sin prisa", "😌", "Lo que haga falta", "Estofado de ternera"]] };
   if (id === "compra") return { say: "Última pregunta.", q: "¿Puedes comprar algo?", cols: 2,
     opts: [["0", "No, solo lo que tengo", "🏠", "Sin salir de casa"], ["2", "Sí, si es poquito", "🛒", "Hasta 2 cosas"], ["9", "Me da igual", "🛍️", "Compro lo que haga falta"]] };
 }
@@ -1652,7 +1652,7 @@ function twPick() {
   return { names: pool.map((x) => x.r.n), relaxed };
 }
 const twTile = ([v, l, e, sub, foto, off], j, on, pics) => {
-  const img = pics && fotoOf(foto);
+  const img = pics && (foto?.[0] === "@" ? ingImg(foto) : fotoOf(foto));
   return `<button type="button" class="aq-t${pics ? " pic" : ""}${img ? "" : " nopic"}${v === "*" ? " any" : ""}" data-v="${A.esc(v)}" data-l="${A.esc(l)}" aria-pressed="${on}"${off ? " data-off" : ""} style="--h:${(j * 47 + 140) % 360}">
   ${img ? photoLayer(mini(img), "aq-img", img) : ""}<span class="aq-ck" aria-hidden="true">✓</span><span class="aq-ic" aria-hidden="true">${e}</span><b>${A.esc(l)}</b>${sub ? `<small>${A.esc(sub)}</small>` : ""}</button>`;
 };

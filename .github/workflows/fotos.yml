@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "candidatas, ingredientes, libres o final"
+        description: "candidatas, ingredientes, libres, inicio o final"
         required: true
         default: "candidatas"
   push:
@@ -36,6 +36,7 @@ jobs:
       - name: Buscar fotos
         run: |
           if [ "${{ steps.modo.outputs.modo }}" = "ingredientes" ]; then node tools/ingredientes-fotos.mjs
+          elif [ "${{ steps.modo.outputs.modo }}" = "inicio" ]; then node tools/inicio-fotos.mjs
           elif [ "${{ steps.modo.outputs.modo }}" = "libres" ]; then
             node tools/fotos-libres.mjs && pip install -q pillow && python3 -c '
           import glob
