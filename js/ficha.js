@@ -2,9 +2,11 @@
 // información nutricional, Nutri-Score, gráfico del precio y enlace a la web del súper.
 // Los datos salen de la ficha de Mercadona (descargada cada noche), de la web de Dia y de Open Food Facts.
 import { norm, tokens } from "./parser.js";
+import { getData, metaReady, storeVersion } from "./datos.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const eur = (n) => n.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
+const EUR = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+const eur = (n) => EUR.format(n);
 const num = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString("es-ES");
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const fecha = (d) => { const [, m, dd] = d.split("-"); return `${+dd} ${MESES[+m - 1]}`; };
@@ -111,9 +113,14 @@ const SHARDS = 16;
 export const shardOf = (id) => [...String(id)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 997, 7) % SHARDS;
 const getJSON = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 const shards = new Map();
-const mercShard = (k) => { if (!shards.has(k)) shards.set(k, getJSON(`data/fichas/mercadona/${k}.json`)); return shards.get(k); };
+// Con lo guardado en el móvil salen al momento; si no se han podido cargar, se vuelve a intentar la próxima vez.
+const once = (map, k, path, slug) => {
+  if (!map.has(k)) map.set(k, metaReady.then(() => getData(path, storeVersion(slug))).then((d) => { if (!d) map.delete(k); return d; }));
+  return map.get(k);
+};
+const mercShard = (k) => once(shards, k, `data/fichas/mercadona/${k}.json`, "mercadona");
 const hist = new Map();
-const histFor = (s) => { if (!hist.has(s)) hist.set(s, getJSON(`data/precios/${s}.json`)); return hist.get(s); };
+const histFor = (s) => once(hist, s, `data/precios/${s}.json`, s);
 
 const ALLERGENS = {
   gluten: "gluten", milk: "leche", eggs: "huevo", nuts: "frutos de cáscara", peanuts: "cacahuetes", soybeans: "soja",
@@ -278,14 +285,18 @@ export function offerLineHTML(p) {
 // Busca el mismo tipo de producto (sin la marca) en los catálogos con precio y se queda con los que salen
 // más baratos por kilo o litro (o por unidad si no hay precio por kilo). Si el producto no tiene precio
 // (p. ej. escaneado), enseña dónde se encuentra más barato.
-export function cheaperAlts(p, catalog, searchFn, n = 3) {
+// Palabras con las que se busca lo mismo en otros súpers: sin la marca, el envase ni los números.
+export function altWords(p) {
   if (!p?.n) return [];
   // Sin marca conocida (Mercadona), la marca son las palabras en mayúscula del final: «Leche semidesnatada Asturiana».
   let bname = p.b ?? "";
   if (!bname) { const w = String(p.n).split(/\s+/); const tail = []; while (w.length > 2 && /^\p{Lu}/u.test(w[w.length - 1])) tail.unshift(w.pop()); bname = tail.join(" "); }
   const brand = new Set(tokens(bname));
   const PACK = /^(brik|brick|botella|lata|pack|paquete|bolsa|garrafa|tarro|bote|caja|bandeja|malla|unidad|ud|uds|formato|envase|tetrabrik)$/;
-  const qt = tokens(p.n).filter((t) => !brand.has(t) && !/^\d/.test(t) && !PACK.test(t)).slice(0, 3);
+  return tokens(p.n).filter((t) => !brand.has(t) && !/^\d/.test(t) && !PACK.test(t)).slice(0, 3);
+}
+export function cheaperAlts(p, catalog, searchFn, n = 3) {
+  const qt = altWords(p);
   if (!qt.length) return [];
   const same = (x) => x.s === p.s && x.n === p.n && (x.f ?? "") === (p.f ?? "");
   // Tiene que llevar todas las palabras (para no cambiar semidesnatada por desnatada).

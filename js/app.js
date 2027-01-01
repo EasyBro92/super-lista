@@ -3,13 +3,15 @@ import { BASICS } from "./basics.js";
 import { initCocina, openRecipes, learnPurchase, cookBack, renderIdeas, homeInfo } from "./cocina.js";
 import { barcodeSVG, bestFormat } from "./barcode.js";
 import { readTicket, parseTicket } from "./ticket.js";
-import { webUrl, SELLS_ONLINE, offerTag, offerHTML, offerLineHTML, cheaperAlts, unitPrice, filterBarHTML, filterBarClick, applyFilters, fichaData, priceHistory, fichaSections } from "./ficha.js";
+import { webUrl, SELLS_ONLINE, offerTag, offerHTML, offerLineHTML, cheaperAlts, altWords, unitPrice, filterBarHTML, filterBarClick, applyFilters, fichaData, priceHistory, fichaSections } from "./ficha.js";
 import { haptic, swipeRows, sheetGestures, pullToRefresh } from "./gestos.js";
 import { avoidSet, conflicts, labelAllergens, ALLER } from "./alergias.js";
 import { initSync, stamp, syncReady, syncCurrent, share, unshare, shareURL, shareError } from "./sync.js";
 import { initComunidad, openComunidad, openCuenta, comReady, meNow } from "./comunidad.js";
 import { initInstalar, showBanner, canInstall, install, later as installLater } from "./instalar.js";
 import { ready as fotosReady, allFotos, replaceFotos } from "./fotos.js";
+import { metaReady, getMeta, checkMeta, storeVersion, getData, altProducts } from "./datos.js";
+import { startImages, photoLayer, photoBox, icon, mini } from "./imagenes.js";
 import { initEnviar, sendReady, sendHTML, pickupHTML, bindSend, inboxNow, openInbox } from "./enviar.js";
 
 const STORES = [
@@ -48,7 +50,8 @@ const KEY = "superlista.v2";
 const $ = (id) => document.getElementById(id);
 const uid = () => Math.random().toString(36).slice(2, 10);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const eur = (n) => n.toLocaleString("es-ES", { style: "currency", currency: "EUR" });
+const EUR = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+const eur = (n) => EUR.format(n);
 const TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>';
 const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
 
@@ -83,22 +86,59 @@ const list = () => st.lists.find((l) => l.id === st.current) ?? st.lists[0];
 const catalogs = new Map(); // slug -> productos indexados
 const loading = new Map();
 let meta = null;
-fetch("data/meta.json").then((r) => (r.ok ? r.json() : null)).then((m) => { meta = m; renderSummary(); renderDeals().catch(() => {}); priceAlerts().catch(() => {}); }).catch(() => {});
+// Lo que no corre prisa se hace cuando el móvil está libre, para no frenar lo que estás tocando.
+const idle = globalThis.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 1200 }) : (f) => setTimeout(f, 60);
+const pending = new Set();
+function later(key, f) {
+  if (pending.has(key)) return;
+  pending.add(key);
+  idle(() => { pending.delete(key); f(); });
+}
+const breath = () => new Promise((ok) => setTimeout(ok));
 
+// Prepara el catálogo por trozos: hacerlo de golpe deja la pantalla parada un instante en móviles lentos.
+async function putStore(slug, items) {
+  for (let i = 0; i < items.length; i += 1500) { indexCatalog(items.slice(i, i + 1500), slug); if (i + 1500 < items.length) await breath(); }
+  catalogs.set(slug, items);
+  return items;
+}
 function loadStore(slug) {
   if (catalogs.has(slug)) return Promise.resolve(catalogs.get(slug));
   if (!loading.has(slug)) {
-    loading.set(slug, fetch(`data/stores/${slug}.json`)
-      .then((r) => (r.ok ? r.json() : []))
-      .catch(() => [])
-      .then((items) => { const idx = indexCatalog(items, slug); catalogs.set(slug, idx); return idx; }));
+    // Si hay un catálogo de otro día guardado, se usa ya y se cambia por el nuevo cuando llega.
+    loading.set(slug, metaReady.then(() => getData(`data/stores/${slug}.json`, storeVersion(slug), (items) => later(`new-${slug}`, () => putStore(slug, items).then(pricesChanged))))
+      .then((items) => { if (!items) { loading.delete(slug); return []; } return putStore(slug, items); }));
   }
   return loading.get(slug);
 }
+let anyCat = { src: [], all: [] };
 async function catalogFor(store) {
   if (store !== "any") return loadStore(store);
-  const all = await Promise.all(STORES.slice(1).map(([s]) => loadStore(s)));
-  return all.flat();
+  const src = await Promise.all(STORES.slice(1).map(([s]) => loadStore(s)));
+  if (src.some((c, i) => c !== anyCat.src[i])) anyCat = { src, all: src.flat() };
+  return anyCat.all;
+}
+// Han llegado precios nuevos: se repasa lo que se ve.
+function pricesChanged() {
+  meta = getMeta();
+  if (home) return;
+  renderSummary(); renderDeals().catch(() => {});
+}
+metaReady.then((m) => {
+  meta = m;
+  if (!home) { renderSummary(); renderDeals().catch(() => {}); }
+  later("alerts", () => priceAlerts().catch(() => {}));
+});
+// ¿Hay catálogos más nuevos que los guardados? Se mira al abrir y al volver a la app después de un rato.
+let lastCheck = 0;
+async function freshPrices() {
+  lastCheck = Date.now();
+  const { ok, nuevos } = await checkMeta();
+  meta = getMeta();
+  for (const s of nuevos) if (loading.has(s) || catalogs.has(s)) { catalogs.delete(s); loading.delete(s); }
+  if (nuevos.includes(list().store)) await loadStore(list().store);
+  if (nuevos.length) pricesChanged();
+  return ok;
 }
 
 // Para los básicos y los ingredientes de recetas («Sandía», «Ternera») mejor sin foto que con un producto
@@ -234,7 +274,7 @@ async function flyOne(id) {
   const card = document.createElement("div");
   card.className = "fly";
   card.setAttribute("aria-hidden", "true");
-  card.innerHTML = `<span class="thumb">${thumbHTML(it.prod, it.emoji)}</span>
+  card.innerHTML = `<span class="thumb">${thumbHTML(it.prod, it.emoji, it.label)}</span>
     <span class="info"><span class="name">${esc(it.label)}</span><span class="sub">${esc(it.prod?.n ?? "Añadido a la lista")}</span></span>
     <span class="fly-ok">${CHECK_SVG}</span>`;
   document.body.append(card);
@@ -314,13 +354,8 @@ function setStatus(t, err) {
 // ---------- Pintar ----------
 // Las fotos se pintan como fondo (no como <img>) para que Chrome no muestre su menú de «Descargar imagen»
 // al mantener pulsado. Debajo queda el emoji, que se ve si la foto no carga.
-const cssUrl = (u) => esc(String(u).replace(/'/g, "%27").replace(/"/g, "%22").replace(/\s/g, "%20"));
-function photoHTML(url, emoji, label = "", only = null) {
-  const emo = `<span class="emo" aria-hidden="true">${esc(emoji || "🛒")}</span>`;
-  if (!url) return only ? `<span class="photo">${emo}${logoHTML(only)}</span>` : emo;
-  return `<span class="photo" role="img" aria-label="${esc(label)}">${emo}<span class="photo-img" style="background-image:url('${cssUrl(url)}')"></span>${logoHTML(only)}</span>`;
-}
-function thumbHTML(prod, emoji) { return photoHTML(prod?.img, emoji, prod?.n, onlyAt(prod)); }
+const photoHTML = (url, emoji, label = "", only = null) => photoBox(url, emoji, label, logoHTML(only));
+function thumbHTML(prod, emoji, label) { return photoHTML(prod?.img, emoji, label ?? prod?.n, onlyAt(prod)); }
 // Ha bajado de precio en el último catálogo (precio de antes en «pb»).
 const dropPct = (p) => p?.pb != null && p.p != null && p.p < p.pb ? Math.round((1 - p.p / p.pb) * 100) : 0;
 const dropHTML = (p) => { const d = dropPct(p); return d >= 3 ? `<span class="drop" title="Antes ${eur(p.pb)}">⬇ ${d}%</span>` : ""; };
@@ -328,8 +363,11 @@ const dropHTML = (p) => { const d = dropPct(p); return d >= 3 ? `<span class="dr
 const badgeHTML = (p) => (offerTag(p) || p?.nw ? offerHTML(p) : dropHTML(p));
 const itemPrice = (i) => (i.prod?.p != null ? i.prod.p * (i.count || 1) : null);
 
+let storesFor = null;
 function renderStores() {
   const cur = list().store;
+  if (cur === storesFor) return;
+  storesFor = cur;
   $("stores").innerHTML = STORES.map(([s, n]) => `<button class="chip store" type="button" data-s="${s}" aria-pressed="${cur === s}">${s === "any"
     ? `<span class="clogo any" aria-hidden="true">🛒</span>` : `<span class="clogo" style="background-image:url('img/logos/${s}.png')" aria-hidden="true"></span>`}${esc(n)}</button>`).join("");
 }
@@ -409,9 +447,9 @@ addEventListener("popstate", () => {
   if (!home) showHome(true, false);
 });
 // Nombre de la foto de cada tarjeta en recetas-fotos.json (sin el prefijo «Inicio »)
-const FOTO_NAME = { list: "Lista", recipes: "Recetas", plan: "Menú", tengo: "En casa", history: "Compras" };
+const FOTO_NAME = { list: "Lista", recipes: "Recetas", plan: "Menú", tengo: "En casa", history: "Compras", com: "Comunidad" };
 // Encuadre de las fotos apaisadas en la tarjeta vertical (por defecto, el centro)
-const FOTO_POS = { list: "24% 50%" };
+const FOTO_POS = { list: "24% 50%", com: "26% 50%" };
 const HOME_CARDS = [
   ["list", "Lista", "🛒", 150, "Apunta, dicta o escanea lo que necesitas y márcalo en el súper."],
   ["recipes", "Recetas", "🍳", 25, "Recetas con foto para cada momento del día, con raciones y paso a paso."],
@@ -464,9 +502,10 @@ async function renderHome() {
   const mosaic = { list: prodImgs(left), history: prodImgs(last?.items ?? []) };
   const html = HOME_CARDS.map(([k, t, e, hue, d]) => {
     const img = info?.fotos?.[FOTO_NAME[k]]?.img ?? info?.alt?.[FOTO_NAME[k]];
-    const mo = !img && mosaic[k]?.length ? `<span class="hc-mosaic">${mosaic[k].map((u) => `<span style="background-image:url('${cssUrl(u)}')"></span>`).join("")}</span>` : "";
+    const mo = !img && mosaic[k]?.length ? `<span class="hc-mosaic">${mosaic[k].map((u) => `<span>${photoLayer(u)}</span>`).join("")}</span>` : "";
+    const pos = FOTO_POS[k] && info?.fotos?.[FOTO_NAME[k]] ? ` style="--pos:${FOTO_POS[k]}"` : "";
     return `<button type="button" class="hcard" data-go="${k}" style="--h:${hue}">
-      <span class="hc-bg"${img ? ` style="background-image:url('${cssUrl(img)}')${FOTO_POS[k] && info?.fotos?.[FOTO_NAME[k]] ? `;background-position:${FOTO_POS[k]}` : ""}"` : ""}>${mo}${img || mo ? "" : `<span class="hc-big" aria-hidden="true">${e}</span>`}</span>
+      <span class="hc-bg"${pos}>${img ? photoLayer(mini(img), "hc-img", img) : mo}${img || mo ? "" : `<span class="hc-big" aria-hidden="true">${e}</span>`}</span>
       <span class="hc-body"><span class="hc-e" aria-hidden="true">${e}</span><b class="hc-t">${esc(t)}</b><span class="hc-d">${esc(d)}</span>
         ${live[k] ? `<span class="hc-live">${esc(live[k])}</span>` : ""}<span class="hc-go">Abrir ›</span></span></button>`;
   }).join("");
@@ -508,21 +547,34 @@ function render() {
   for (const b of $("tabbar").children) b.toggleAttribute("aria-current", false);
   $("tabbar").querySelector(`[data-tab="${home ? "home" : "list"}"]`)?.setAttribute("aria-current", "page");
   document.body.classList.toggle("has-items", l.items.some((i) => !i.done));
-  if (home) renderHome();
-  renderIdeas($("ideas")).catch(() => {});
-  renderDeals().catch(() => {});
-  if (lfilter) renderLres().catch(() => {});
-  $("listName").textContent = l.sid ? `${l.name} 👥` : l.got ? `${l.name} 📥` : l.name;
-  syncCurrent();
   document.body.classList.toggle("shop", !!st.shop);
+  syncCurrent();
+  // En el inicio la lista no se ve: se pinta al entrar en ella.
+  if (home) return void renderHome();
+  $("listName").textContent = l.sid ? `${l.name} 👥` : l.got ? `${l.name} 📥` : l.name;
   $("shopBtn").setAttribute("aria-pressed", String(!!st.shop));
   renderStores();
   renderSummary();
+  renderList();
   renderFavs();
+  // Lo de debajo de la lista (bajadas de precio, ideas de recetas) puede esperar un momento.
+  later("below", () => {
+    renderIdeas($("ideas")).catch(() => {});
+    renderDeals().catch(() => {});
+  });
+  if (lfilter) renderLres().catch(() => {});
+}
+// Las filas que no han cambiado se dejan como están (sin volver a cargar su foto); solo se rehace la que tocas.
+let rowsSeen = new Map();
+// Lo que dice la fila, sin lo que no cambia su contenido: si es nueva y si su foto ya había llegado.
+const rowKey = (html) => html.replace(/ fresh(?=[ "])/, "").replace(/ ok"/g, '"').replace(/" data-src="([^"]*)"|(?: on)?" style="background-image:url\('([^']*)'\)"/g, "|$1$2");
+const mold = document.createElement("template");
+const nodeOf = (html) => { mold.innerHTML = html; return mold.content.firstElementChild; };
+function renderList() {
+  const l = list(), el = $("list");
   $("finishWrap").hidden = !l.items.some((i) => i.done);
-  const el = $("list");
   if (!l.items.length && !lfilter) {
-    el.classList.remove("grid");
+    el.classList.remove("grid"); rowsSeen.clear();
     el.innerHTML = `<div class="empty"><span class="empty-art" aria-hidden="true">🧺</span><b>La lista está vacía</b><span>Escribe o dicta lo que necesitas, por ejemplo:</span>
       <button class="btn ghost" type="button" data-try="apunta leche, huevos y oreos">«apunta leche, huevos y oreos»</button>
       <span>o elige de la lista de productos:</span>
@@ -531,29 +583,40 @@ function render() {
   }
   const grid = (st.view ?? "list") === "grid";
   el.classList.toggle("grid", grid);
-  const by = {};
   // Con el buscador escrito solo se ven los productos de la lista que coinciden.
   const qt = lfilter ? tokens(lfilter) : [];
   const shown = qt.length ? l.items.filter((i) => { const t = tokens(`${i.label} ${i.prod?.n ?? ""}`); return qt.every((w) => t.some((x) => x.startsWith(w))); }) : l.items;
   if (lfilter && !shown.length) {
-    el.classList.remove("grid");
+    el.classList.remove("grid"); rowsSeen.clear();
     el.innerHTML = `<p class="lnone">«${esc(lfilter)}» no está en tu lista.${l.items.length ? "" : " La lista está vacía."}</p>`;
     return;
   }
-  const left = shown.filter((i) => !i.done), cart = shown.filter((i) => i.done);
+  const left = shown.filter((i) => !i.done), cart = shown.filter((i) => i.done), by = {};
   for (const it of left) (by[CATS.includes(it.cat) ? it.cat : "Otros"] ??= []).push(it);
-  const one = (it) => grid ? tileHTML(it, l) : rowHTML(it, l);
-  const head = (c, n) => { const [e, h] = CAT_LOOK[c] ?? CAT_LOOK.Otros; return `<h2 style="--h:${h}"><span class="cat-ic" aria-hidden="true">${e}</span>${esc(c)}<span class="cat-n">${n}</span></h2>`; };
+  const hueOf = (c) => (CAT_LOOK[c] ?? CAT_LOOK.Otros)[1];
+  const rows = new Map(), byAge = (a, b) => a.added - b.added;
+  const li = (it, c) => {
+    const html = grid ? (c ? tileHTML(it, l).replace('class="item gt', `style="--h:${hueOf(c)}" class="item gt`) : tileHTML(it, l)) : rowHTML(it, l);
+    const key = rowKey(html), was = rowsSeen.get(it.id), node = was?.key === key ? was.node : nodeOf(html);
+    if (node === was?.node) node.classList.remove("fresh");
+    rows.set(it.id, { key, node });
+    return node;
+  };
+  const section = (attrs, head, nodes) => {
+    const s = nodeOf(`<section ${attrs}>${head}<ul class="items"></ul></section>`);
+    s.lastElementChild.append(...nodes);
+    return s;
+  };
+  const head = (c, n) => `<h2 style="--h:${hueOf(c)}"><span class="cat-ic" aria-hidden="true">${icon((CAT_LOOK[c] ?? CAT_LOOK.Otros)[0])}</span>${esc(c)}<span class="cat-n">${n}</span></h2>`;
   // En cuadrícula todo va seguido por pasillos (el color de la ficha dice cuál); en lista, con un título por pasillo.
   const order = aisleOrder(l.store).filter((c) => by[c]);
-  el.innerHTML = (grid ? `<section class="cat"><ul class="items">${order.map((c) => by[c].sort((a, b) => a.added - b.added)
-      .map((it) => one(it).replace('class="item gt', `style="--h:${(CAT_LOOK[c] ?? CAT_LOOK.Otros)[1]}" class="item gt`)).join("")).join("")}</ul></section>`
-    : order.map((c) => `<section class="cat" style="--h:${(CAT_LOOK[c] ?? CAT_LOOK.Otros)[1]}">${head(c, by[c].length)}
-      <ul class="items">${by[c].sort((a, b) => a.added - b.added).map(one).join("")}</ul></section>`).join(""))
-    + (cart.length ? `<section class="cat cart"><h2><span class="cat-ic" aria-hidden="true">✅</span>En el carro<span class="cat-n">${cart.length}</span></h2>
-      <ul class="items">${cart.sort((a, b) => a.added - b.added).map(one).join("")}</ul></section>` : "")
-    + (st.gestured || lfilter ? "" : `<p class="hint">${grid ? "Consejo: toca un producto para meterlo en el carro, deslízalo a la izquierda para quitarlo o mantenlo pulsado para cambiarlo o editarlo."
-      : "Consejo: desliza un producto a la izquierda para borrarlo, a la derecha para marcarlo como comprado, o mantenlo pulsado para ver más opciones."}</p>`);
+  const out = grid ? (order.length ? [section('class="cat"', "", order.flatMap((c) => by[c].sort(byAge).map((it) => li(it, c))))] : [])
+    : order.map((c) => section(`class="cat" style="--h:${hueOf(c)}"`, head(c, by[c].length), by[c].sort(byAge).map((it) => li(it))));
+  if (cart.length) out.push(section('class="cat cart"', `<h2><span class="cat-ic" aria-hidden="true">${icon("✅")}</span>En el carro<span class="cat-n">${cart.length}</span></h2>`, cart.sort(byAge).map((it) => li(it))));
+  if (!st.gestured && !lfilter) out.push(nodeOf(`<p class="hint">${grid ? "Consejo: toca un producto para meterlo en el carro, deslízalo a la izquierda para quitarlo o mantenlo pulsado para cambiarlo o editarlo."
+      : "Consejo: desliza un producto a la izquierda para borrarlo, a la derecha para marcarlo como comprado, o mantenlo pulsado para ver más opciones."}</p>`));
+  el.replaceChildren(...out);
+  rowsSeen = rows;
   fresh.clear();
 }
 // Aviso en la lista si algo lleva lo que has marcado en 🛡️ Alergias (por el nombre del producto).
@@ -570,7 +633,7 @@ function rowHTML(it, l) {
   return `<li class="item${it.done ? " done" : ""}${fresh.has(it.id) ? " fresh" : ""}${incoming.has(it.id) ? " incoming" : ""}" data-id="${it.id}">
     <div class="swipe-bg" aria-hidden="true"><span class="bg-done">${CHECK_SVG}${it.done ? "Pendiente" : "Comprado"}</span><span class="bg-del">Borrar${TRASH_SVG}</span></div>
     <div class="row-in">
-    <button class="thumb" type="button" data-pick="${it.id}" aria-label="Cambiar producto de ${esc(it.label)}">${thumbHTML(p, it.emoji)}</button>
+    <button class="thumb" type="button" data-pick="${it.id}" aria-label="Cambiar producto de ${esc(it.label)}">${thumbHTML(p, it.emoji, it.label)}</button>
     <span class="info"><span class="name">${esc(it.label)}${algWarn(it)}</span><span class="sub">${esc(sub)}</span></span>
     <span class="right">
       <button class="qty" type="button" data-qty="${it.id}">${esc(it.qty || "1")}</button>
@@ -586,7 +649,7 @@ function tileHTML(it, l) {
   const q = it.qty && it.qty !== "1" ? it.qty : it.count > 1 ? `×${it.count}` : "";
   return `<li class="item gt${it.done ? " done" : ""}${fresh.has(it.id) ? " fresh" : ""}${incoming.has(it.id) ? " incoming" : ""}" data-id="${it.id}"
       role="checkbox" aria-checked="${it.done}" aria-label="${esc(it.label)}${q ? `, ${esc(q)}` : ""}" tabindex="0">
-    <span class="gt-ph">${thumbHTML(p, it.emoji)}${q ? `<span class="gt-q">${esc(q)}</span>` : ""}${badgeHTML(p)}<span class="gt-cat" aria-hidden="true">${(CAT_LOOK[CATS.includes(it.cat) ? it.cat : "Otros"] ?? CAT_LOOK.Otros)[0]}</span><span class="gt-ck" aria-hidden="true">${CHECK_SVG}</span><span class="gt-del" aria-hidden="true">${TRASH_SVG}Quitar</span></span>
+    <span class="gt-ph">${thumbHTML(p, it.emoji, it.label)}${q ? `<span class="gt-q">${esc(q)}</span>` : ""}${badgeHTML(p)}<span class="gt-cat" aria-hidden="true">${(CAT_LOOK[CATS.includes(it.cat) ? it.cat : "Otros"] ?? CAT_LOOK.Otros)[0]}</span><span class="gt-ck" aria-hidden="true">${CHECK_SVG}</span><span class="gt-del" aria-hidden="true">${TRASH_SVG}Quitar</span></span>
     <span class="gt-n">${esc(it.label)}</span>${algWarn(it)}
     <span class="gt-s">${esc(it.note || (p ? [p.f, l.store === "any" ? STORE_NAME[p.s] : ""].filter(Boolean).join(" · ") : ""))}</span>
     ${price != null ? `<span class="gt-p">${eur(price)}</span>` : ""}
@@ -646,14 +709,14 @@ function renderFavs() {
     .sort((a, b) => due.has(b[0]) - due.has(a[0]) || b[1].count - a[1].count || b[1].last - a[1].last).slice(0, 12);
   $("favs").hidden = !favs.length;
   $("favs").innerHTML = favs.map(([k, f]) => { const d = due.get(k);
-    return `<button class="fav${d ? " due" : ""}" type="button" data-fav="${esc(k)}"${d ? ` title="Sueles comprarlo cada ${d.every} días y hace ${d.days}"` : ""}>${thumbHTML(f.prod, f.emoji)}${d ? '<span class="due-ic" aria-hidden="true">⏰</span>' : ""}${esc(f.label)}</button>`; }).join("");
+    return `<button class="fav${d ? " due" : ""}" type="button" data-fav="${esc(k)}"${d ? ` title="Sueles comprarlo cada ${d.every} días y hace ${d.days}"` : ""}>${thumbHTML(f.prod, f.emoji, f.label)}${d ? '<span class="due-ic" aria-hidden="true">⏰</span>' : ""}${esc(f.label)}</button>`; }).join("");
 }
 
 // ---------- Hojas ----------
 const sheet = $("sheet");
 // Versión grande de la foto: Mercadona (imgix) y Open Food Facts permiten pedir más resolución.
 function bigImg(u) {
-  return String(u).replace(/([?&])h=\d+&w=\d+/, "$1h=800&w=800").replace(/\.(100|200)\.jpg$/, ".400.jpg");
+  return String(u).replace(/([?&])h=\d+&w=\d+/, "$1h=800&w=800&fm=webp&q=75").replace(/\.(100|200)\.jpg$/, ".400.jpg").replace(/^(https:\/\/www\.dia\.es\/[^?]+)$/, "$1?imwidth=800").replace(/(an-pcm\.com\/[^?]+)\?.*$/, "$1?width=800&format=webply&optimize=medium").replace(/(aktiosdigitalservices\.com\/.*\/\d+)\.jpg(\?.*)?$/, "$1_001.jpg");
 }
 function openSheet(title, html, cls = "") {
   sheet.className = `sheet ${cls}`.trim();
@@ -701,7 +764,7 @@ async function openPicker(id, query) {
   if (all.length > 1) $("pickBar").innerHTML = filterBarHTML(fs);
   $("pickNote").textContent = res.length ? "Elige el producto que quieres:" : filtered ? "No hay productos así. Quita algún filtro." : (cat.length ? "No encuentro ese producto. Prueba con otras palabras." : "Aún no hay catálogo de este supermercado.");
   $("pickOpts").innerHTML = opts.map((p, k) => p.none
-    ? `<button class="opt" type="button" data-choose="none" aria-pressed="${!it.prod}"><span class="ph"><span class="emo">${esc(it.emoji)}</span></span><span class="on">Sin producto concreto</span></button>`
+    ? `<button class="opt" type="button" data-choose="none" aria-pressed="${!it.prod}"><span class="ph">${photoHTML(null, it.emoji, it.label)}</span><span class="on">Sin producto concreto</span></button>`
     : `<button class="opt" type="button" data-choose="${k}" aria-pressed="${it.prod?.n === p.n && it.prod?.s === p.s}">
         <span class="ph">${thumbHTML(p, it.emoji)}</span><span class="on">${esc(p.n)}</span>
         <span class="op">${offerHTML(p)}${esc([p.f, p.p != null ? eur(p.p) : "", p.u, l.store === "any" ? STORE_NAME[p.s] : ""].filter(Boolean).join(" · "))}</span></button>`).join("");
@@ -835,13 +898,21 @@ function bindShare() {
 
 // ---------- Comparar el precio de la lista en cada súper ----------
 const pricedStores = () => STORES.slice(1).map(([s]) => s).filter((s) => meta?.stores?.[s]?.prices && meta.stores[s].count);
+// Para comparar unos cuantos productos no hacen falta los catálogos enteros: solo lo que empieza por esas palabras.
+async function catalogsFor(stores, names) {
+  const some = stores.every((s) => catalogs.has(s)) ? null : await altProducts(names.flatMap((n) => [n, ALIAS[norm(n)] ?? ""].flatMap((q) => tokens(q).slice(0, 2))));
+  if (!some) return Promise.all(stores.map(loadStore));
+  const by = Object.fromEntries(stores.map((s) => [s, []]));
+  for (const p of indexCatalog(some)) by[p.s]?.push(p);
+  return stores.map((s) => catalogs.get(s) ?? by[s]);
+}
 async function openCompare() {
   const l = list(), items = l.items.filter((i) => !i.done);
   if (!items.length) return;
   // Aldi solo tiene precio en las ofertas del folleto: no sirve para comparar la lista entera.
   const stores = pricedStores().filter((s) => !meta.stores[s].partial);
   openSheet("¿Dónde sale más barata?", `<p class="note">Buscando cada producto en ${stores.map((s) => STORE_NAME[s]).join(", ")}…</p>`);
-  const cats = await Promise.all(stores.map(loadStore));
+  const cats = await catalogsFor(stores, items.map((i) => i.label));
   if (!sheet.open) return;
   const res = stores.map((s, k) => {
     const rows = items.map((it) => {
@@ -1242,8 +1313,14 @@ function offers(cat, n) {
 }
 // Lo que más ha bajado; primero comida y bebida, que es lo que más se compra.
 const NON_FOOD = new Set(["Limpieza", "Higiene", "Bebé y mascotas"]);
+const dealsOf = new WeakMap();
 function deals(cat, n) {
-  return cat.filter((p) => dropPct(p) >= 5).sort((a, b) => NON_FOOD.has(a.c) - NON_FOOD.has(b.c) || dropPct(b) - dropPct(a)).slice(0, n);
+  let ds = dealsOf.get(cat);
+  if (!ds) dealsOf.set(cat, ds = allDeals(cat));
+  return ds.slice(0, n);
+}
+function allDeals(cat) {
+  return cat.filter((p) => dropPct(p) >= 5).sort((a, b) => NON_FOOD.has(a.c) - NON_FOOD.has(b.c) || dropPct(b) - dropPct(a));
 }
 // Tira de «Ha bajado de precio» en la pantalla principal (como los folletos de Bring!).
 let dealsHTML = "";
@@ -1251,8 +1328,8 @@ async function renderDeals() {
   const el = $("deals"), l = list();
   const stores = l.store === "any" ? pricedStores() : [l.store];
   if (!stores.length || (l.store !== "any" && !meta?.stores?.[l.store]?.prices)) { el.hidden = true; return; }
-  const cat = (await Promise.all(stores.map(loadStore))).flat();
-  if (list() !== l) return;
+  const cat = stores.length === 1 ? await loadStore(stores[0]) : (await catalogFor("any")).filter((p) => stores.includes(p.s));
+  if (list() !== l || home) return;
   const ds = deals(cat, 12);
   if (!ds.length) { el.hidden = true; return; }
   const inL = new Set(l.items.filter((i) => !i.done).map((i) => i.prod && `${i.prod.s}|${i.prod.n}`));
@@ -1655,7 +1732,8 @@ function openOptions(id) {
 }
 // «Hay uno más barato»: lo mismo (sin la marca) en los súpers con precio, más barato por kilo o litro.
 async function showAlts(p, it, mine) {
-  const cat = (await Promise.all(pricedStores().map(loadStore))).flat();
+  const some = await altProducts(altWords(p).slice(0, 1));
+  const cat = some ? indexCatalog(some) : (await Promise.all(pricedStores().map(loadStore))).flat();
   const alts = cheaperAlts(p, cat, search, 3);
   const el = $("fAlt");
   if (!alts.length || !el || !sheet.open || $("sheetBody").firstElementChild !== mine) return;
@@ -1687,12 +1765,14 @@ function openSettings() {
     <p class="note" id="setNote"></p>
     <h3 class="cgroup">Comida</h3>
     ${link("setDiet", "🛡️ Alergias y dieta", st.diet?.evita?.length ? `Marcadas: ${st.diet.evita.map((k) => ALLER.get(k)?.[2]).filter(Boolean).join(", ")}` : "Marca lo que no puedes tomar y adapto las recetas", "Cambiar ›")}
+    ${link("setKit", "🍳 Tu cocina", "Marca los aparatos que tienes y no salen recetas que no puedas hacer", "Cambiar ›")}
     <h3 class="cgroup">Tus datos</h3>
     ${link("setBackup", send ? "💾 Pasar o guardar tus datos" : "💾 Copia de seguridad", st.lastBackup ? `Última copia: ${new Date(st.lastBackup).toLocaleDateString("es-ES", { day: "numeric", month: "long" })}` : send ? "A otro móvil o a un archivo, por si cambias de móvil" : "Guárdalo todo en un archivo, por si cambias de móvil")}
     <h3 class="cgroup">Más</h3>
-    ${link("setCred", "📷 Fotos de las recetas", "De dónde salen y su licencia", "Ver ›")}`, "settings");
+    ${link("setCred", "📷 Fotos y dibujos", "De dónde salen y su licencia", "Ver ›")}`, "settings");
   $("setBackup").onclick = () => openBackup();
   $("setCred").onclick = () => openCredits();
+  $("setKit").onclick = () => openRecipes(null, null, "kit", openSettings);
   $("setDiet").onclick = () => openRecipes(null, null, "diet", openSettings, "Ajustes");
   if ($("setAcct")) $("setAcct").onclick = () => openCuenta({ back: null });
   if ($("setIns")) $("setIns").onclick = () => install(openSheet);
@@ -1712,11 +1792,15 @@ function openSettings() {
 }
 // Autores y licencias de las fotos (Wikimedia Commons). Van aquí, en Ajustes, para que el resto de pantallas quede limpio.
 async function openCredits() {
-  openSheet("Fotos de las recetas", `<p class="note">Cargando…</p>`);
-  const fotos = await fetch("data/recetas-fotos.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-  const rows = Object.entries(fotos).filter(([, f]) => f?.autor).sort(([a], [b]) => a.localeCompare(b, "es"));
-  $("sheetBody").innerHTML = `<p class="note">Las fotos son de Wikimedia Commons y se usan con licencias libres. Gracias a sus autores.</p>
-    <ul class="creds">${rows.map(([n, f]) => `<li><span>${esc(n)}</span><a href="${esc(f.fuente)}" target="_blank" rel="noopener">${esc(f.autor)}</a><small>${esc(f.licencia)}</small></li>`).join("")}</ul>`;
+  openSheet("Fotos y dibujos", `<p class="note">Cargando…</p>`);
+  const get = (f) => fetch(f).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  const [rec, ing] = await Promise.all([get("data/recetas-fotos.json"), get("data/ingredientes-fotos.json")]);
+  const rows = (o) => Object.entries(o).filter(([, f]) => f?.autor).sort(([a], [b]) => a.localeCompare(b, "es"))
+    .map(([n, f]) => `<li><span>${esc(n.replace(/^[@+]/, ""))}</span><a href="${esc(f.fuente)}" target="_blank" rel="noopener">${esc(f.autor)}</a><small>${esc(f.licencia)}</small></li>`).join("");
+  if (!sheet.open) return;
+  $("sheetBody").innerHTML = `<p class="note">Las fotos son de Wikimedia Commons y se usan con licencias libres; algunas están recortadas. Gracias a sus autores. Los dibujos son Fluent Emoji, de Microsoft (licencia MIT).</p>
+    <h3 class="cgroup">Ingredientes y productos</h3><ul class="creds">${rows(ing)}</ul>
+    <h3 class="cgroup">Recetas</h3><ul class="creds">${rows(rec)}</ul>`;
 }
 // Bajadas y ofertas de lo que compras a menudo (2 veces o más), una vez por cada bajada u oferta.
 async function priceAlerts(force = false) {
@@ -1849,10 +1933,9 @@ SWIPE_DEL.h = (i) => {
 swipeRows($("sheetBody"), (key) => { const k = key.indexOf(":"); SWIPE_DEL[key.slice(0, k)]?.(key.slice(k + 1)); });
 // Tirar hacia abajo en Inicio o en la lista: vuelve a mirar los precios.
 pullToRefresh(async () => {
-  const m = await fetch("data/meta.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  if (m) { if (m.generated !== meta?.generated) { catalogs.clear(); loading.clear(); } meta = m; }
-  render(); renderSummary(); await renderDeals().catch(() => {});
-  setStatus(m ? "Precios al día." : "Sin conexión: sigues con los precios guardados.", !m);
+  const ok = await freshPrices();
+  render();
+  setStatus(ok ? "Precios al día." : "Sin conexión: sigues con los precios guardados.", !ok);
 });
 $("favs").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-fav]"); if (!b) return;
@@ -1860,20 +1943,27 @@ $("favs").addEventListener("click", async (e) => {
   const it = await addItem({ query: f.label }, f.prod);
   save(); render(); setStatus(`Apuntado: ${it.label}`);
 });
-// Si una foto no carga, se muestra el emoji del producto.
-document.addEventListener("error", (e) => {
-  const img = e.target;
-  if (img.tagName === "IMG" && img.classList.contains("pimg")) {
-    const s = document.createElement("span"); s.className = "emo"; s.textContent = img.dataset.emoji || "🛒"; img.replaceWith(s);
-  }
-}, true);
-
 // ---------- Arranque ----------
 initSync({ st, list, persist, render: () => render(), setStatus, uid });
 initComunidad({ st, save, setStatus, buzz, esc, openSheet, sheet, body: () => $("sheetBody"), setTitle: (t, sub) => { setSheetTitle(t); setSheetBack(!!sub); } });
 initEnviar({ st, list, uid, save, setStatus, buzz, esc, openSheet, closeSheet, backupData, restore: restoreBackup,
   showList: () => { showHome(false); render(); }, inboxChanged: () => { if (home) renderHome(); } });
+startImages();
 render();
-catalogFor(list().store);
 if (st.shop) keepAwake();
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+// Con la pantalla ya pintada: el catálogo de tu súper (para apuntar sin esperas) y si hay precios nuevos.
+later("start", async () => { await catalogFor(list().store); await freshPrices(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible" || Date.now() - lastCheck < 36e5) return;
+  freshPrices(); swReg?.update().catch(() => {});
+});
+// La app se abre con lo guardado en el móvil. Si hay una versión nueva, se baja por detrás y se usa la próxima vez;
+// si acabas de abrirla y aún no has tocado nada, se cambia en el momento.
+let swReg = null;
+if ("serviceWorker" in navigator) {
+  let touched = false, had = !!navigator.serviceWorker.controller;
+  const born = Date.now();
+  for (const ev of ["pointerdown", "keydown"]) addEventListener(ev, () => { touched = true; }, { once: true, capture: true });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !touched && Date.now() - born < 15000) location.reload(); had = true; });
+  navigator.serviceWorker.register("sw.js").then((r) => { swReg = r; }).catch(() => {});
+}

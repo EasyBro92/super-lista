@@ -27,6 +27,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Copias pequeñas de fotos nuevas, otra foto de muestra si alguna ya no está en venta, trozos para comparar súpers y la huella de la versión. No se guarda en el repositorio.
+      - run: pip install -q pillow && python3 tools/minis.py
+      - run: node tools/muestra.mjs
+      - run: node tools/repartir.mjs
+      - run: node tools/version.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

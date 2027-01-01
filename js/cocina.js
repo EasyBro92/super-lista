@@ -5,6 +5,7 @@ import { ALLERGENS, ALLER, allergensOf, avoidSet, substitute } from "./alergias.
 import { mountSocial, openComunidad, comReady } from "./comunidad.js";
 import { ready as fotosReady, getFoto, allFotos, setFoto } from "./fotos.js";
 import { recipeCost } from "./coste.js";
+import { photoBox, photoLayer, dishPhoto, ingImg, icon, mini } from "./imagenes.js";
 
 // Sección de cada ingrediente, para ordenar «Lo que tengo en casa» como en el súper.
 const SECTIONS = {
@@ -19,13 +20,18 @@ const SECTIONS = {
   "Congelados": "Guisantes, Menestra, Patatas congeladas, Croquetas, Varitas de merluza, Pizza, Helado, Gyozas, Verduras para wok",
 };
 const ORDER = [...Object.keys(SECTIONS), "Otros"];
-const key = (n) => tokens(n).join(" ");
+const keys = new Map(); // los mismos ingredientes salen cientos de veces
+const key = (n) => { let k = keys.get(n); if (k == null) keys.set(n, k = tokens(n).join(" ")); return k; };
+// Dato que se calcula la primera vez que hace falta, no al abrir la app.
+const lazy = (o, k, f) => Object.defineProperty(o, k, { configurable: true, enumerable: true, get() { const v = f(); lazyDone(o, k, v); return v; }, set(v) { lazyDone(o, k, v); } });
+const lazyDone = (o, k, value) => Object.defineProperty(o, k, { configurable: true, enumerable: true, writable: true, value });
 const SECTION_OF = new Map();
 for (const [s, names] of Object.entries(SECTIONS)) for (const n of names.split(", ")) SECTION_OF.set(key(n), s);
 // Calorías: por nombre exacto o, en mis recetas, por las mismas palabras («2 huevos» → Huevos).
 const NUT_K = new Map(Object.entries(NUT).map(([n, v]) => [key(n), v]));
 const nutFind = (n) => NUT[n] ?? NUT_K.get(key(n));
-const kcal = (n) => `${n.toLocaleString("es-ES")} kcal`;
+const NF = new Intl.NumberFormat("es-ES");
+const kcal = (n) => `${NF.format(n)} kcal`;
 const sectionOf = (n) => SECTION_OF.get(key(n)) ?? (ORDER.includes(guess(n).cat) ? guess(n).cat : "Otros");
 
 // Lo que casi todo el mundo tiene; se puede quitar en «En casa».
@@ -142,7 +148,7 @@ async function lockScreen() {
 function prep(r, idx) {
   r.id = idx;
   r.ings = r.i.map(([n, q]) => ({ n, q, k: key(n), opt: !!r.o?.includes(n) }));
-  r.toks = new Set(tokens(`${r.n} ${r.z ?? ""} ${r.i.map((x) => x[0]).join(" ")}`));
+  lazy(r, "toks", () => new Set(tokens(`${r.n} ${r.z ?? ""} ${r.i.map((x) => x[0]).join(" ")}`)));
   r.filters = [...r.tags, ...(r.t <= 20 ? ["Rápidas"] : []), ...(r.tags.includes("Vegana") ? ["Vegetariana"] : []), ...(r.z ? ["Del mundo"] : [])];
   r.lleva = allergens(r);
   r.llevaOpt = allergens(r, true).filter((a) => !r.lleva.includes(a));
@@ -152,8 +158,7 @@ function prep(r, idx) {
   if (r.kit.some((g) => g.includes("horno"))) r.filters.push("Al horno");
   if (r.kit.some((g) => g.includes("micro"))) r.filters.push("Microondas");
   if (r.kit.some((g) => g.includes("freidora")) && !r.filters.includes("Freidora de aire")) r.filters.push("Freidora de aire");
-  const nu = nutrition(r, nutFind);
-  r.nut = nu.kcal ? nu : null;
+  lazy(r, "nut", () => { const nu = nutrition(r, nutFind); return nu.kcal ? nu : null; });
   return r;
 }
 let baseCount = 0, homeFotos = {};
@@ -193,6 +198,8 @@ function loadRecipes() {
 function allergens(r, opt = false) {
   return [...new Set(r.i.filter(([n]) => !!r.o?.includes(n) === opt).flatMap(([n]) => allergensOf(n)))];
 }
+// Con qué ingrediente se enseña cada alergia (su foto está en img/ing).
+const ALLER_PHOTO = { gluten: "@Gluten", lactosa: "Leche", leche: "Queso curado", huevo: "Huevos", frutos: "Frutos secos", marisco: "Gambas", pescado: "Salmón", soja: "Tofu", sesamo: "Sésamo", mostaza: "@Semillas de mostaza", apio: "Apio", sulfitos: "Vino tinto", cerdo: "Chorizo" };
 // st.diet = { tipo: "" | "vegetariana" | "vegana", evita: [alergias], modo: "adaptar" | "ocultar", asked: ya se preguntó }
 const diet = () => { const d = (A.st.diet ??= { tipo: "", evita: [] }); d.modo ??= "adaptar"; return d; };
 const dietSig = () => { const d = diet(); return `${d.modo}|${[...d.evita].sort().join(",")}`; };
@@ -250,7 +257,7 @@ function showDiet() {
   const d = diet();
   d.asked = true; A.save();
   const ALG = ALLERGENS.filter(([k]) => k !== "cerdo");
-  const btn = ([k, e, t, x]) => `<button type="button" class="dbtn" data-evita="${k}" aria-pressed="${d.evita.includes(k)}"><span aria-hidden="true">${e}</span>${A.esc(t)}<small>${A.esc(x)}</small></button>`;
+  const btn = ([k, e, t, x]) => `<button type="button" class="dbtn" data-evita="${k}" aria-pressed="${d.evita.includes(k)}"><span class="dph" aria-hidden="true">${photoBox(null, e, ALLER_PHOTO[k] ?? "")}</span>${A.esc(t)}<small>${A.esc(x)}</small></button>`;
   A.body().innerHTML = `
     <button type="button" class="back" id="cback">‹ ${A.esc((ui.dietBack && ui.dietLabel) || "Recetas")}</button>
     <div class="plan diet">
@@ -334,6 +341,7 @@ export async function openRecipes(id, moment, view, back = null, backLabel = "")
   if (moment && (MOMENT.has(moment) || moment === ALL) && moment !== ui.moment) { ui.moment = moment; ui.tag = "Todas"; ui.scroll = 0; }
   if (view === "plan") return showPlan();
   if (view === "diet") { ui.dietBack = back; ui.dietLabel = backLabel; return showDiet(); }
+  if (view === "kit") return showKit(back);
   if (view === "pantry") return showPantry();
   if (view === "tengo") return showTengo();
   if (view?.startsWith("use:")) { ui.q = view.slice(4); ui.mode = "todas"; ui.moment = ALL; ui.tag = "Todas"; return showList(); }
@@ -388,7 +396,7 @@ export async function renderIdeas(el) {
     <div class="ideas-pills"><button type="button" class="ideas-mo" data-cook-moment="${mo}"><span aria-hidden="true">${emo}</span> ${para} · ver ${recipes.filter(inMo).length} recetas</button>
       <button type="button" class="ideas-mo" data-cook-plan><span aria-hidden="true">📅</span> ${np ? `Tu menú · ${plural(np, "receta", "recetas")}` : "Planificar el menú"}</button></div>
     <div class="ideas-row">${pick.map(({ r, c }) => `<button type="button" class="idea" data-recipe="${r.id}">
-      <span class="idea-ph" style="${r.foto ? `background-image:url('${A.esc(r.foto.img)}')` : ""}">${r.foto ? "" : A.esc(r.e)}</span>
+      <span class="idea-ph">${dishPhoto(r.foto?.img, r.e)}</span>
       <span class="idea-n">${A.esc(r.n)}</span>
       <span class="idea-m${c.missing.length && !hoy.has(r.n) ? "" : " ok"}">${hoy.has(r.n) ? "📅 En tu menú de hoy" : uses(r) ? `⏰ Aprovecha: ${A.esc(uses(r))}` : c.missing.length ? (cooking ? `Faltan ${c.missing.length}` : mins(r.t)) : "✓ Tienes todo"}</span></button>`).join("")}</div>`;
   if (html !== ideasHTML) { el.innerHTML = html; ideasHTML = html; }
@@ -431,7 +439,7 @@ function showList(restore = false) {
   shrinkHead();
   const on = $$("ctags").querySelector('[aria-pressed="true"]');
   if (on && on.dataset.tag !== "Todas") $$("ctags").scrollLeft = on.offsetLeft - $$("ctags").offsetLeft - 16;
-  if (restore) { const l = $$("clist"), y = ui.scroll; l.scrollTop = y; requestAnimationFrame(() => { l.scrollTop = y; }); }
+  if (restore) { const l = $$("clist"), y = ui.scroll; growTo(y); l.scrollTop = y; requestAnimationFrame(() => { l.scrollTop = y; }); }
   if ($$("ctgx")) $$("ctgx").onclick = () => { ui.mode = "todas"; showList(); };
   $$("cmoment").onclick = (e) => {
     const b = e.target.closest("[data-moment]"); if (!b || b.dataset.moment === ui.moment) return;
@@ -458,7 +466,7 @@ function showList(restore = false) {
   $$("cnew").onclick = () => showEdit(null);
   $$("clist").onclick = (e) => {
     const h = e.target.closest("[data-fav-r]");
-    if (h) { const on = toggleFav(recipes[+h.dataset.favR]); h.setAttribute("aria-pressed", String(on)); h.textContent = on ? "❤️" : "🤍"; if (ui.tag === "Favoritas") fillList(); return; }
+    if (h) { const on = toggleFav(recipes[+h.dataset.favR]); h.setAttribute("aria-pressed", String(on)); h.innerHTML = heartIn(on); if (ui.tag === "Favoritas") fillList(); return; }
     const b = e.target.closest("[data-r]");
     if (b && ui.pickDay) { addToPlan(+b.dataset.r, ui.pickDay); return showPlan(); }
     if (b) { ui.from = ui.mode === "tengo" ? "tengo" : null; return showRecipe(+b.dataset.r); }
@@ -477,16 +485,29 @@ function tagChips() {
   return chipsFor(ui.moment).map((t, k, all) => `${subs.length && k === subs.length + 1 ? `<span class="chip-sep" aria-hidden="true"></span>` : ""}<button type="button" class="chip${subs.includes(t) ? " sub" : ""}" data-tag="${A.esc(t)}" aria-pressed="${t === ui.tag}">${A.esc(t)}</button>`).join("");
 }
 
-// Foto de la receta como fondo (sin menú de «Guardar imagen» al mantener pulsado); se carga al aparecer en pantalla.
-const pic = (r) => `<span class="re" style="--h:${hue(r.n)}"${r.foto ? ` data-bg="${A.esc(r.foto.img)}"` : ""}>${A.esc(r.e)}</span>`;
-let seen = null;
-function lazyBg(root) {
-  const els = root.querySelectorAll("[data-bg]");
-  const show = (el) => { el.style.backgroundImage = `url('${el.dataset.bg}')`; el.classList.add("has-foto"); el.removeAttribute("data-bg"); };
-  if (!("IntersectionObserver" in window)) return els.forEach(show);
-  seen?.disconnect();
-  seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { show(e.target); seen.unobserve(e.target); } }), { root: null, rootMargin: "300px" });
-  els.forEach((el) => seen.observe(el));
+// Foto de la receta (la pequeña; las fotos se cargan al acercarse a la pantalla, ver js/imagenes.js).
+const pic = (r) => `<span class="re${r.foto ? " has-foto" : ""}" style="--h:${hue(r.n)}">${dishPhoto(r.foto?.img, r.e)}</span>`;
+// Listas largas: se pintan las primeras tarjetas y el resto según vas bajando.
+let moreObs = null, growTo = () => {};
+function paintCards(el, head, parts) {
+  moreObs?.disconnect(); moreObs = null;
+  let at = 0;
+  const end = document.createElement("div"); end.className = "cend"; end.setAttribute("aria-hidden", "true");
+  const add = (n) => {
+    end.insertAdjacentHTML("beforebegin", parts.slice(at, at + n).map((f) => (typeof f === "string" ? f : f())).join(""));
+    at += n;
+    if (at >= parts.length) { moreObs?.disconnect(); end.remove(); }
+  };
+  el.innerHTML = head; el.append(end); add(12);
+  growTo = (y) => { while (at < parts.length && end.isConnected && el.scrollHeight < y + el.clientHeight * 2) add(24); };
+  if (at >= parts.length) return;
+  if (!("IntersectionObserver" in window)) return add(parts.length);
+  moreObs = new IntersectionObserver((es) => {
+    if (!es.at(-1).isIntersecting) return;
+    add(24);
+    if (end.isConnected) { moreObs.unobserve(end); moreObs.observe(end); } // por si sigue a la vista
+  }, { root: el, rootMargin: "1600px 0px" });
+  moreObs.observe(end);
 }
 
 // Recetas favoritas (corazón en la foto y en la receta).
@@ -499,7 +520,8 @@ function toggleFav(r) {
   A.setStatus(k >= 0 ? `Quitada de favoritas: ${r.n}.` : `❤️ Guardada en favoritas: ${r.n}.`);
   return k < 0;
 }
-const heart = (r) => `<button type="button" class="rfav" data-fav-r="${r.id}" aria-pressed="${isFav(r)}" aria-label="${isFav(r) ? "Quitar de" : "Guardar en"} favoritas">${isFav(r) ? "❤️" : "🤍"}</button>`;
+const heartIn = (on) => on ? icon("❤️") : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.3S3.6 15.4 3.6 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.4 2.5c0 6.1-8.4 11-8.4 11z"/></svg>`;
+const heart = (r) => `<button type="button" class="rfav" data-fav-r="${r.id}" aria-pressed="${isFav(r)}" aria-label="${isFav(r) ? "Quitar de" : "Guardar en"} favoritas">${heartIn(isFav(r))}</button>`;
 // Etiqueta de la tarjeta: «Adaptada: sin gluten» o, si se ve igual (tus recetas), un aviso.
 function adaptTag(r) {
   const a = adapt(r);
@@ -535,9 +557,8 @@ function fillList() {
       if (!by.has(x.r.z)) by.set(x.r.z, []);
       by.get(x.r.z).push(x);
     }
-    el.innerHTML = hideNote + [...by].map(([z, g]) => `<h3 class="cgroup">${FLAGS[z] ?? "🌍"} ${A.esc(z)}</h3>${g.map(({ r, c }) => card(r, c)).join("")}`).join("")
-      || `<p class="note">No hay recetas de fuera para este momento.</p>`;
-    lazyBg(el);
+    paintCards(el, hideNote || (by.size ? "" : `<p class="note">No hay recetas de fuera para este momento.</p>`),
+      [...by].flatMap(([z, g]) => [`<h3 class="cgroup">${FLAGS[z] ?? "🌍"} ${A.esc(z)}</h3>`, ...g.map(({ r, c }) => () => card(r, c))]));
     return;
   }
   if (ui.tag === "Mis recetas" && !rows.length && !qt.length) {
@@ -563,15 +584,12 @@ function fillList() {
     const per = (r) => { const c = costOf(r); return c?.ok ? c.per : Infinity; };
     if (ui.tag === "Más baratas") rows.sort((a, b) => per(a.r) - per(b.r));
     else rows.sort((a, b) => cooked()[b.r.n].n - cooked()[a.r.n].n || (cooked()[b.r.n].last ?? "").localeCompare(cooked()[a.r.n].last ?? ""));
-    el.innerHTML = hideNote + (ui.tag === "Más baratas" ? `<p class="note cgroup-note">💶 Precio por ración en ${A.esc(P().name[costStore()])}, contando solo lo que gastas de cada ingrediente.</p>` : "")
-      + rows.map(({ r, c }) => card(r, c)).join("");
-    lazyBg(el);
+    paintCards(el, hideNote + (ui.tag === "Más baratas" ? `<p class="note cgroup-note">💶 Precio por ración en ${A.esc(P().name[costStore()])}, contando solo lo que gastas de cada ingrediente.</p>` : ""), rows.map(({ r, c }) => () => card(r, c)));
     return;
   }
   if (ui.mode === "todas" || ui.tag === "Favoritas" || ui.tag === "Mis recetas") {
     rows.sort((a, b) => a.c.missing.length - b.c.missing.length || !!b.r.foto - !!a.r.foto || a.r.n.localeCompare(b.r.n, "es"));
-    el.innerHTML = hideNote + (rows.length ? rows.map(({ r, c }) => card(r, c)).join("") : `<p class="note">No hay recetas con eso. Prueba con otra palabra.</p>`);
-    lazyBg(el);
+    paintCards(el, hideNote + (rows.length ? "" : `<p class="note">No hay recetas con eso. Prueba con otra palabra.</p>`), rows.map(({ r, c }) => () => card(r, c)));
     return;
   }
   // «Con lo que tengo»: primero lo que puedes hacer ya, luego lo que necesita 1, 2 o 3 cosas más.
@@ -595,11 +613,10 @@ function fillList() {
   }
   useful.sort((a, b) => a.c.missing.length - b.c.missing.length || b.c.have - a.c.have);
   const groups = [[0, "Puedes hacerlas ya"], [1, "Te falta 1 ingrediente"], [2, "Te faltan 2"], [3, "Te faltan 3"]];
-  el.innerHTML = hideNote + groups.map(([m, t]) => {
+  paintCards(el, hideNote, groups.flatMap(([m, t]) => {
     const g = useful.filter((x) => x.c.missing.length === m);
-    return g.length ? `<h3 class="cgroup">${t}</h3>${g.map(({ r, c }) => card(r, c)).join("")}` : "";
-  }).join("");
-  lazyBg(el);
+    return g.length ? [`<h3 class="cgroup">${t}</h3>`, ...g.map(({ r, c }) => () => card(r, c))] : [];
+  }));
 }
 
 // ---------- Raciones ----------
@@ -661,7 +678,7 @@ function showRecipe(id) {
     const label = { have: "En casa", list: "En la lista", optional: "Opcional", miss: "Falta" }[st];
     const bad = !i.from && allergensOf(i.n).filter((a) => avoid.has(a));
     return `<li><button type="button" class="ing ${st}${i.from ? " swapped" : ""}${bad?.length ? " risky" : ""}" data-ing="${A.esc(i.k)}" data-n="${A.esc(i.n)}" aria-pressed="${st === "have"}">
-      <span class="ic" aria-hidden="true">${A.CHECK_SVG}</span><span class="ie" aria-hidden="true">${A.esc(guess(i.n).emoji)}</span>
+      <span class="ic" aria-hidden="true">${A.CHECK_SVG}</span><span class="ie" aria-hidden="true">${ingPic(i.n)}</span>
       <span class="inm">${A.esc(i.n)}<small>${i.from ? `🔄 en vez de ${A.esc(i.from)} · ` : bad?.length ? `⚠️ lleva ${A.esc(bad.map(algName).join(" y "))} · ` : ""}${A.esc(scaleQty(i.q, f) || "")}</small></span><span class="ist">${label}</span></button></li>`;
   }).join("");
   const adaptBox = !avoid.size ? "" : !ad.ok
@@ -675,8 +692,8 @@ function showRecipe(id) {
   A.body().innerHTML = `
     <button type="button" class="back" id="cback">‹ ${ui.from === "plan" ? "Menú de la semana" : ui.from === "gen" ? "Menú propuesto" : ui.from === "com" ? "Comunidad" : ui.from === "ask" ? "Tus ideas" : ui.from === "tengo" ? "Con lo que tengo" : "Recetas"}</button>
     <div class="cdetail">
-      ${r.foto ? `<figure class="hero"><span class="hero-img" style="background-image:url('${A.esc(r.foto.img)}')" role="img" aria-label="${A.esc(r.n)}"></span>${heart(r)}</figure>` : ""}
-      <div class="rhead">${r.foto ? "" : `<span class="re big" style="--h:${hue(r.n)}">${A.esc(r.e)}</span>${heart(r)}`}
+      ${r.foto ? `<figure class="hero"><span class="hero-img" role="img" aria-label="${A.esc(r.n)}">${dishPhoto(r.foto.img, r.e, true)}</span>${heart(r)}</figure>` : ""}
+      <div class="rhead">${r.foto ? "" : `<span class="re big" style="--h:${hue(r.n)}">${dishPhoto(null, r.e)}</span>${heart(r)}`}
         <div><p class="rm">${A.esc(meta(r, sv))}</p><p class="rtags">${r.tags.map(A.esc).join(" · ")}</p>
           ${r.nut ? `<p class="rnut"><b>≈ ${kcal(r.nut.kcal)}</b> por ración · ${r.nut.p} g proteína · ${r.nut.h} g hidratos · ${r.nut.g} g grasa</p>` : ""}
           ${r.kit?.length ? `<p class="rkit">Necesitas: ${A.esc(kitText(r))}</p>` : ""}
@@ -745,7 +762,7 @@ function showRecipe(id) {
   }
   A.body().querySelector(".cdetail").addEventListener("click", (e) => {
     const h = e.target.closest("[data-fav-r]"); if (!h) return;
-    const on = toggleFav(r); h.setAttribute("aria-pressed", String(on)); h.textContent = on ? "❤️" : "🤍";
+    const on = toggleFav(r); h.setAttribute("aria-pressed", String(on)); h.innerHTML = heartIn(on);
   });
   const add = $$("cadd");
   if (add) add.onclick = async () => {
@@ -1050,7 +1067,7 @@ function showPlan() {
     <div class="plan" id="cplanl">
       <h3 class="cgroup">Menús ya hechos <span>te propongo las recetas</span></h3>
       <div class="mtypes" id="cmtypes">${MENU_TYPES.map((t) => `<button type="button" class="mtype" data-mtype="${t.id}" style="--h:${t.h}">
-        <span class="mt-e" aria-hidden="true">${t.e}</span><b>${A.esc(t.n)}</b><small>${A.esc(t.d)}</small></button>`).join("")}</div>
+        <span class="mt-ph" aria-hidden="true">${dishPhoto(fotoOf(t.f), t.e)}<span class="mt-e">${icon(t.e)}</span></span><b>${A.esc(t.n)}</b><small>${A.esc(t.d)}</small></button>`).join("")}</div>
       <h3 class="cgroup">Tu menú <span>o elige tú cada receta</span></h3>
       ${nextDays().map((d) => { const dk = p.filter((e) => e.d === d).reduce((t, e) => t + (by.get(e.n)?.nut?.kcal ?? 0), 0);
         return `<section class="pday"><h4 class="pday-h">${A.esc(cap(dayName(d)))}${dk ? ` <span>${kcal(dk)} por persona, aprox.</span>` : ""}</h4>
@@ -1067,7 +1084,6 @@ function showPlan() {
     <div class="bfoot"><span>${p.length ? plural(p.length, "receta", "recetas") : "Menú vacío"}</span>
       ${miss.length ? `<button class="btn" type="button" id="pmiss">Apuntar lo que falta (${miss.length})</button>`
         : p.length ? `<span class="ready">✓ Nada que comprar</span>` : ""}</div>`;
-  lazyBg($$("cplanl"));
   $$("cback").onclick = () => cookBack();
   $$("cplanl").onclick = (e) => {
     const o = e.target.closest("[data-open]");
@@ -1108,29 +1124,29 @@ const healthy = (r, slot) => (tag(r, "Legumbres") ? 3 : 0) + (tag(r, "Pescado") 
 // Calorías orientativas por comida para no pasarse (bajar) o llegar (subir).
 const near = (v, goal) => -Math.abs(v - goal) / 100;
 const MENU_TYPES = [
-  { id: "sano", e: "🥗", n: "Saludable", h: 140, d: "Equilibrado: verdura, legumbre y pescado, poca fritura.",
+  { id: "sano", f: "Bowl de quinoa con garbanzos asados", e: "🥗", n: "Saludable", h: 140, d: "Equilibrado: verdura, legumbre y pescado, poca fritura.",
     ok: (r, s) => !isSweet(r) && !fried(r) && (!kc(r) || kc(r) <= 800), score: (r, s) => healthy(r, s) + near(kc(r), s === "Desayuno" ? 350 : 550) },
-  { id: "bajar", e: "⚖️", n: "Para bajar de peso", h: 190, d: "Ligero y saciante: unas 1.000–1.300 kcal en las tres comidas.",
+  { id: "bajar", f: "Pechuga a la plancha con verduras", e: "⚖️", n: "Para bajar de peso", h: 190, d: "Ligero y saciante: unas 1.000–1.300 kcal en las tres comidas.",
     ok: (r, s) => !isSweet(r) && !fried(r) && kc(r) > 0 && kc(r) <= { Desayuno: 380, Comida: 560, Cena: 460 }[s],
     score: (r, s) => (pr(r) * 4) / Math.max(kc(r), 100) * 10 + healthy(r, s) / 2 },
-  { id: "subir", e: "💪", n: "Para subir de peso", h: 25, d: "Platos completos y energéticos: más de 2.000 kcal al día.",
+  { id: "subir", f: "Lasaña de carne", e: "💪", n: "Para subir de peso", h: 25, d: "Platos completos y energéticos: más de 2.000 kcal al día.",
     ok: (r, s) => kc(r) >= { Desayuno: 380, Comida: 650, Cena: 550 }[s] && !(s !== "Desayuno" && isSweet(r)), score: (r) => kc(r) / 100 + pr(r) / 10 },
-  { id: "prote", e: "🍗", n: "Alto en proteína", h: 10, d: "Para hacer deporte o ganar músculo.",
+  { id: "prote", f: "Pollo tandoori", e: "🍗", n: "Alto en proteína", h: 10, d: "Para hacer deporte o ganar músculo.",
     ok: (r, s) => pr(r) >= (s === "Desayuno" ? 14 : 30) && !isSweet(r), score: (r) => pr(r) / 5 + (pr(r) * 4) / Math.max(kc(r), 100) * 5 },
-  { id: "medi", e: "🫒", n: "Mediterráneo", h: 80, d: "Cocina de aquí: aceite de oliva, pescado, legumbre y verdura.",
+  { id: "medi", f: "Ensalada griega", e: "🫒", n: "Mediterráneo", h: 80, d: "Cocina de aquí: aceite de oliva, pescado, legumbre y verdura.",
     ok: (r, s) => !tag(r, "Con productos del súper") && !sub(r, s, "Pizza y hamburguesas") && (s === "Desayuno" ? !isSweet(r) || tag(r, "Española") : !isSweet(r)),
     score: (r, s) => (tag(r, "Española") ? 3 : 0) + (/\b(italia|grecia|libano|marruecos|turquia|tunez)\b/.test(norm(r.z ?? "")) ? 2 : 0) + healthy(r, s) + (/aceite de oliva/.test(ingTxt(r)) ? 1 : 0) },
-  { id: "veggie", e: "🥕", n: "Vegetariano", h: 100, d: "Sin carne ni pescado.",
+  { id: "veggie", f: "Lasaña de verduras", e: "🥕", n: "Vegetariano", h: 100, d: "Sin carne ni pescado.",
     ok: (r, s) => tag(r, "Vegetariana") && (s === "Desayuno" || !isSweet(r)), score: (r, s) => healthy(r, s) + near(kc(r), 500) },
-  { id: "vegan", e: "🌱", n: "Vegano", h: 120, d: "Solo vegetal: sin carne, pescado, huevo ni lácteos.",
+  { id: "vegan", f: "Escalivada", e: "🌱", n: "Vegano", h: 120, d: "Solo vegetal: sin carne, pescado, huevo ni lácteos.",
     ok: (r, s) => tag(r, "Vegana"), score: (r, s) => healthy(r, s) },
-  { id: "barato", e: "💶", n: "Económico", h: 50, d: "Ingredientes baratos y lo que ya tienes en casa.",
+  { id: "barato", f: "Lentejas con verduras", e: "💶", n: "Económico", h: 50, d: "Ingredientes baratos y lo que ya tienes en casa.",
     ok: (r, s) => !CARO.test(ingTxt(r)), score: (r, s) => -check(r).missing.length * 1.5 - r.ings.length / 3 + (tag(r, "Legumbres") || tag(r, "Pasta y arroz") || sub(r, s, "Huevos") ? 3 : 0) },
-  { id: "rapido", e: "⏱️", n: "Rápido", h: 210, d: "Recetas de 25 minutos o menos.",
+  { id: "rapido", f: "Tostadas de aguacate con huevo", e: "⏱️", n: "Rápido", h: 210, d: "Recetas de 25 minutos o menos.",
     ok: (r) => r.t <= 25, score: (r, s) => -r.t / 10 + healthy(r, s) / 3 },
-  { id: "ninos", e: "🧒", n: "Para niños", h: 330, d: "Lo que suele gustar a los peques.",
+  { id: "ninos", f: "Macarrones con queso", e: "🧒", n: "Para niños", h: 330, d: "Lo que suele gustar a los peques.",
     ok: (r, s) => tag(r, "Para niños") || (s !== "Desayuno" && healthy(r, s) >= 3 && r.t <= 40), score: (r, s) => (tag(r, "Para niños") ? 3 : 0) + healthy(r, s) / 2 - (fried(r) ? 1 : 0) },
-  { id: "casa", e: "🏠", n: "Con lo que tengo", h: 260, d: "Lo que menos te obliga a comprar.",
+  { id: "casa", f: "Tortilla de patatas", e: "🏠", n: "Con lo que tengo", h: 260, d: "Lo que menos te obliga a comprar.",
     ok: () => true, score: (r, s) => -check(r).missing.length * 3 + healthy(r, s) / 3 },
 ];
 const MTYPE = new Map(MENU_TYPES.map((t) => [t.id, t]));
@@ -1183,7 +1199,6 @@ function showGen() {
     </div>
     <div class="bfoot"><button class="btn ghost" type="button" id="gagain">↻ Otra propuesta</button>
       <button class="btn" type="button" id="gsave"${total ? "" : " disabled"}>Guardar en mi menú</button></div>`;
-  lazyBg($$("cgen"));
   $$("cback").onclick = () => cookBack();
   $$("cgen").onclick = (e) => {
     const dd = e.target.closest("[data-gdays]");
@@ -1254,12 +1269,12 @@ function showPantry() {
     const chip = ([k, n]) => {
       const d = e[k], left = d ? daysLeft(d) : null;
       const badge = d ? `<small class="pexp${left <= 0 ? " bad" : left <= 3 ? " soon" : ""}">${left < 0 ? "caducado" : left === 0 ? "hoy" : left === 1 ? "mañana" : dateOf(d).toLocaleDateString("es-ES", { day: "numeric", month: "short" })}</small>` : "";
-      return `<button type="button" class="pc${ex ? " ex" : ""}" data-k="${A.esc(k)}" data-n="${A.esc(n)}" aria-pressed="${ex ? k === editing : has(k)}"><span aria-hidden="true">${A.esc(guess(n).emoji)}</span>${A.esc(n)}${badge}</button>`;
+      return `<button type="button" class="pc${ex ? " ex" : ""}" data-k="${A.esc(k)}" data-n="${A.esc(n)}" aria-pressed="${ex ? k === editing : has(k)}"><span class="pc-i" aria-hidden="true">${ingPic(n)}</span>${A.esc(n)}${badge}</button>`;
     };
     const panel = editing ? (() => {
       const n = pantry()[editing] ?? all.get(editing), d = e[editing];
       const q = (k, t) => { const x = new Date(); x.setDate(x.getDate() + k); return `<button type="button" class="chip" data-set="${ymd(x)}">${t}</button>`; };
-      return `<div class="pexpbox" id="pexpbox"><b>${A.esc(guess(n).emoji)} ${A.esc(n)}</b><span>${d ? A.esc(whenTxt(daysLeft(d))) : "¿Cuándo caduca?"}</span>
+      return `<div class="pexpbox" id="pexpbox"><b><span class="pc-i" aria-hidden="true">${ingPic(n)}</span>${A.esc(n)}</b><span>${d ? A.esc(whenTxt(daysLeft(d))) : "¿Cuándo caduca?"}</span>
         <div class="row">${q(0, "Hoy")}${q(1, "Mañana")}${q(3, "En 3 días")}${q(7, "En una semana")}${q(30, "En un mes")}</div>
         <div class="row"><label class="vh" for="pdate">Otra fecha</label><input type="date" id="pdate" value="${d ?? ""}" min="${ymd()}">
           ${d ? `<button type="button" class="btn danger small" data-set="">Quitar fecha</button>` : ""}<button type="button" class="lnk" data-close>Cerrar</button></div></div>`;
@@ -1316,8 +1331,9 @@ function tgPool() {
 // Foto real del ingrediente: la del producto del súper (Mercadona si está, que tiene las fotos más claras).
 function photoStore() { const all = P()?.stores() ?? []; return all.includes("mercadona") ? "mercadona" : costStore(); }
 function ingPhoto(n) { const s = photoStore(), f = s && finder(s); return f ? f(n)?.img ?? null : null; }
-// El dibujo queda debajo por si la foto no carga (sin cobertura).
-const ingPic = (n, cls) => { const u = ingPhoto(n); return `<span class="${cls}${u ? " ph" : ""}" aria-hidden="true">${A.esc(guess(n).emoji)}${u ? `<span class="ph-img" style="background-image:url('${A.esc(u)}')"></span>` : ""}</span>`; };
+// Primero la foto propia del ingrediente suelto (se reconoce mejor y va con la app, también sin cobertura);
+// si no hay, la del producto del súper y, si no, su dibujo.
+const ingPic = (n) => photoBox(ingImg(n) ? null : ingPhoto(n), guess(n).emoji, n);
 
 // ---------- Precio de cada receta ----------
 // Con los precios del súper de tu lista (si no tiene precios, Mercadona): lo que gastas de cada ingrediente,
@@ -1329,11 +1345,11 @@ function costStore() {
   const s = A.list().store;
   return all.includes(s) ? s : all.includes("mercadona") ? "mercadona" : all[0];
 }
-const prodMemo = new Map(); // súper -> (ingrediente -> producto)
+const prodMemo = new Map(); // súper -> { cat, m: ingrediente -> producto }; si llega un catálogo nuevo, se empieza otra vez
 function finder(store) {
   const cat = store && P().cat(store); if (!cat) return null;
-  if (!prodMemo.has(store)) prodMemo.set(store, new Map());
-  const m = prodMemo.get(store);
+  if (prodMemo.get(store)?.cat !== cat) { prodMemo.set(store, { cat, m: new Map() }); costMemo.clear(); }
+  const { m } = prodMemo.get(store);
   return (n) => {
     const q = shopName(n), k = key(q);
     if (!m.has(k)) m.set(k, P().mem(q, store) ?? P().best(cat, q));
@@ -1385,11 +1401,13 @@ async function fillCost(r, sv) {
 
 // ---------- Aparatos de cocina ----------
 // Se deducen de los pasos («precalienta el horno», «en una sartén»…). Si un paso dice «horno o freidora», vale uno de los dos.
-const KIT = [["fuego", "🍳", "Fuego o placa"], ["horno", "♨️", "Horno"], ["micro", "⚡", "Microondas"], ["freidora", "💨", "Freidora de aire"], ["batidora", "🌀", "Batidora"],
+const KIT = [["fuego", "🔥", "Fuego o placa"], ["horno", "♨️", "Horno"], ["micro", "⚡", "Microondas"], ["freidora", "💨", "Freidora de aire"], ["batidora", "🌀", "Batidora"],
   ["robot", "🤖", "Robot de cocina"], ["tostadora", "🍞", "Tostadora"], ["sandwichera", "🥪", "Sandwichera"], ["wok", "🥘", "Wok"]];
 // Lo que hace las veces de otro: el robot de cocina tritura como la batidora; con fuego se puede usar sartén en vez de wok o sandwichera,
 // y la tostadora se cambia por la sartén o el horno.
 const KIT_ALSO = { batidora: ["robot"], wok: ["fuego"], sandwichera: ["fuego"], tostadora: ["fuego", "horno"] };
+// Foto de cada aparato (en img/ing, con los ingredientes).
+const KIT_PHOTO = { fuego: "Fuego", horno: "Horno", micro: "Microondas", freidora: "Freidora de aire", batidora: "Batidora", robot: "Robot de cocina", tostadora: "Tostadora", sandwichera: "Sandwichera", wok: "Wok" };
 const KIT_N = new Map(KIT.map((k) => [k[0], k]));
 const KIT_RE = {
   horno: /\bhorno\b|hornea|gratin/, micro: /microondas/, freidora: /freidora/, batidora: /batidora|tritura|turmix|robot de cocina|licua/,
@@ -1417,6 +1435,7 @@ const kitText = (r) => (r.kit ?? []).map((g) => g.map((k) => `${KIT_N.get(k)[1]}
 const kitMissing = () => KIT.filter(([k]) => A.st.kit && !hasKit(k) && KIT_RE[k]);
 const kitMissingLabel = () => kitMissing().map(([k]) => kitName(k).toLowerCase()).join(" o ");
 const shortKit = () => { const m = kitMissing(); return !A.st.kit || !m.length ? "Todos" : m.length === 1 ? `Sin ${kitName(m[0][0]).toLowerCase()}` : `${KIT.length - m.length} de ${KIT.length}`; };
+const kitPic = (k, e) => `<span class="dph" aria-hidden="true">${photoBox(null, e, `@${KIT_PHOTO[k] ?? k}`)}</span>`;
 function showKit(back = null) {
   keepScroll();
   setView("kit"); ui.kitBack = back;
@@ -1426,7 +1445,7 @@ function showKit(back = null) {
     <button type="button" class="back" id="cback">‹ ${back ? "Volver" : "Recetas"}</button>
     <div class="plan diet">
       <h3 class="cgroup">¿Qué tienes en tu cocina? <span>quita lo que no tengas</span></h3>
-      <div class="dgrid" id="kgrid">${KIT.map(([k, e, t]) => `<button type="button" class="dbtn" data-k="${k}" aria-pressed="${on(k)}"><span aria-hidden="true">${e}</span>${A.esc(t)}</button>`).join("")}</div>
+      <div class="dgrid" id="kgrid">${KIT.map(([k, e, t]) => `<button type="button" class="dbtn" data-k="${k}" aria-pressed="${on(k)}">${kitPic(k, e)}${A.esc(t)}</button>`).join("")}</div>
       <p class="note">Las recetas que necesitan algo que no tienes no saldrán. Si una se puede hacer en el horno o en la freidora, sale con tener uno de los dos.</p>
     </div>
     <div class="bfoot"><span id="kcount"></span><button class="btn" type="button" id="kdone">${back ? "Seguir" : "Ver recetas"}</button></div>`;
@@ -1491,7 +1510,7 @@ function showDone(id) {
   A.body().innerHTML = `
     <button type="button" class="back" id="cback">‹ Receta</button>
     <div class="donescr" id="donescr">
-      ${r.foto ? `<span class="done-ph" style="background-image:url('${A.esc(r.foto.img)}')" aria-hidden="true"></span>` : `<span class="done-art" aria-hidden="true">${A.esc(r.e)}</span>`}
+      ${r.foto ? `<span class="done-ph" aria-hidden="true">${dishPhoto(r.foto.img, r.e)}</span>` : `<span class="done-art" aria-hidden="true">${A.esc(r.e)}</span>`}
       <h2>¡Que aproveche! 🎉</h2>
       <p class="done-sub">${c.n === 1 ? "Es la primera vez que haces esta receta." : `Ya la has hecho ${c.n} veces.`}</p>
       <p class="done-q">¿Qué tal te ha salido?</p>
@@ -1626,7 +1645,7 @@ function twPick() {
 const twTile = ([v, l, e, sub, foto, off], j, on, pics) => {
   const img = pics && fotoOf(foto);
   return `<button type="button" class="aq-t${pics ? " pic" : ""}${img ? "" : " nopic"}${v === "*" ? " any" : ""}" data-v="${A.esc(v)}" data-l="${A.esc(l)}" aria-pressed="${on}"${off ? " data-off" : ""} style="--h:${(j * 47 + 140) % 360}">
-  ${img ? `<span class="aq-img" style="background-image:url('${A.esc(img)}')"></span>` : ""}<span class="aq-ck" aria-hidden="true">✓</span><span class="aq-ic" aria-hidden="true">${e}</span><b>${A.esc(l)}</b>${sub ? `<small>${A.esc(sub)}</small>` : ""}</button>`;
+  ${img ? photoLayer(mini(img), "aq-img", img) : ""}<span class="aq-ck" aria-hidden="true">✓</span><span class="aq-ic" aria-hidden="true">${e}</span><b>${A.esc(l)}</b>${sub ? `<small>${A.esc(sub)}</small>` : ""}</button>`;
 };
 function twTop(k) {
   const shown = k.qs.filter((q) => q !== "kit" && q !== "alg"), cur = k.qs[k.i];
@@ -1720,7 +1739,7 @@ function showTwCasa() {
     const limit = qt.length || k.more ? ks.length : 18;
     $$("tggrid").innerHTML = ks.slice(0, limit).map((kk) => {
       const n = names.get(kk);
-      return `<button type="button" class="tg-it" data-k="${A.esc(kk)}" data-n="${A.esc(n)}" aria-pressed="${has(kk)}">${ingPic(n, "tg-e")}<span class="tg-l">${A.esc(n)}</span></button>`;
+      return `<button type="button" class="tg-it" data-k="${A.esc(kk)}" data-n="${A.esc(n)}" aria-pressed="${has(kk)}"><span class="tg-e ph" aria-hidden="true">${ingPic(n)}</span><span class="tg-l">${A.esc(n)}</span></button>`;
     }).join("") + (!ks.length ? `<p class="note">No encuentro «${A.esc($$("tgq").value)}».</p>` : "")
       + (ks.length > limit ? `<button type="button" class="btn ghost tg-more" id="tgmore">Ver más ingredientes (${ks.length - limit})</button>` : "");
   };
@@ -1760,7 +1779,7 @@ function showTwRes() {
   const card = (r) => {
     const c = check(r), miss = c.missing.filter((i) => !i.gone), co = store && P().cat(store) ? costOf(r, store, pax) : null;
     return `<button type="button" class="tw-card" data-r="${r.id}">
-      <span class="tw-ph${r.foto ? "" : " noph"}" style="${r.foto ? `background-image:url('${A.esc(r.foto.img)}')` : `--h:${hue(r.n)}`}">${r.foto ? "" : `<i>${A.esc(r.e)}</i>`}
+      <span class="tw-ph${r.foto ? "" : " noph"}" style="--h:${hue(r.n)}">${dishPhoto(r.foto?.img, r.e)}
         <span class="tw-badge${miss.length ? "" : " ok"}">${miss.length ? `🛒 Falta ${miss.length}` : "✓ Lo tienes todo"}</span>${r.z ? `<span class="tw-flag">${FLAGS[r.z] ?? "🌍"}</span>` : ""}</span>
       <span class="tw-in"><b>${A.esc(r.n)}</b>
         <span class="tw-meta"><span>⏱ ${mins(r.t)}</span>${co?.ok ? `<span>💶 ${P().eur(co.per)}/ración</span>` : ""}${isFav(r) ? "<span>❤️</span>" : ""}</span>

@@ -2,6 +2,7 @@
 // una charla para todos, denuncias y un apartado para moderar. Solo aparece si js/config.js tiene la URL y la clave pública.
 // Todo pasa por las funciones «com_…» de supabase/comunidad.sql, que comprueban permisos y límites en el servidor.
 import { supaCfg, SDK } from "./sync.js";
+import { dishPhoto } from "./imagenes.js";
 import { openShared, comView, showRecipesList, newRecipe, readPhoto, saveCopy } from "./cocina.js";
 
 let A; // funciones de la app
@@ -354,7 +355,7 @@ function recipeCard(x) {
   const d = x.datos ?? {}, img = fotoURL(x.foto);
   const nota = x.votos ? `★ ${num(x.media)} (${x.votos})` : "Sin votos aún";
   return `<div class="rcw"><button type="button" class="rc" data-cid="${esc(x.id)}">
-    <span class="re${img ? " has-foto" : ""}" style="--h:${hue(d.n)}${img ? `;background-image:url('${esc(img)}')` : ""}">${img ? "" : esc(d.e ?? "🍲")}</span>
+    <span class="re${img ? " has-foto" : ""}" style="--h:${hue(d.n)}">${dishPhoto(img, d.e)}</span>
     <span class="ri"><span class="rn">${esc(d.n)}</span><span class="rm">de ${esc(x.autor)}${iaTag(x.autor_ia)} · ${esc(d.t ?? "?")} min</span>
     <span class="rh com-meta"><span class="cstars">${nota}</span>${x.comentarios ? ` · 💬 ${x.comentarios}` : ""}${x.oculto ? ` · <b class="hid">Oculta</b>` : ""}</span></span></button></div>`;
 }

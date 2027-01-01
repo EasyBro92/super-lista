@@ -27,6 +27,12 @@ máximo cada noche: empiezan cada día por otra parte y conservan lo de noches a
 
 Los catálogos se guardan en `data/stores/` y la web se publica en GitHub Pages con el workflow `Publicar web`.
 
+## Fotos y dibujos
+
+- `js/tamano.js` pide la foto de cada súper al tamaño justo. `node tools/comprobar-fotos.mjs` mira que cargan y cuánto pesan (lo hace el workflow `Capturas`).
+- `js/tipo.js` tiene una foto de muestra de cada producto básico, para los súpers que no lo tienen en su catálogo. Lo escribe `tools/muestra.mjs`, que se ejecuta también al publicar.
+- `img/ing/` son ingredientes y aparatos (Wikimedia Commons; autores en `data/ingredientes-fotos.json`), `img/emo/` los dibujos 3D (`tools/iconos.py`) e `img/recetas/mini/` las copias pequeñas (`tools/minis.py`).
+
 ## Probar en local
 
 ```sh

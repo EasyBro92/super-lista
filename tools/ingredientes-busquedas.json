@@ -1,0 +1,369 @@
+{
+ "+Inicio Comunidad": [
+  "Potluck",
+  "friends dinner table",
+  "paella popular",
+  "community dinner",
+  "people eating tapas",
+  "family meal table"
+ ],
+ "+Inicio Comunidad 2": [
+  "Potluck",
+  "people sharing food dinner table"
+ ],
+ "+Bonito con tomate": [
+  "Tuna",
+  "atún con tomate",
+  "thon tomate",
+  "atún encebollado",
+  "bonito tomate",
+  "tuna stew"
+ ],
+ "+Ensalada de arroz": [
+  "Insalata di riso",
+  "insalata di riso",
+  "rice salad",
+  "ensalada arroz"
+ ],
+ "+Curry de lentejas y boniato": [
+  "Dal",
+  "lentil curry",
+  "dal curry bowl",
+  "sweet potato curry",
+  "lentil sweet potato"
+ ],
+ "+Merluza al microondas con limón": [
+  "Hake",
+  "merluza limón",
+  "hake fillet lemon",
+  "merluza plancha",
+  "fish fillet lemon plate",
+  "merluza horno"
+ ],
+ "@Fuego": [
+  "Gas stove",
+  "gas stove burner flame"
+ ],
+ "@Horno": [
+  "Baking",
+  "cake in oven",
+  "pizza in oven",
+  "bread baking oven",
+  "chicken oven roasting",
+  "oven interior",
+  "cookies in oven"
+ ],
+ "@Microondas": [
+  "Microwave oven",
+  "microwave oven kitchen"
+ ],
+ "@Freidora de aire": [
+  "Air fryer",
+  "air fryer"
+ ],
+ "@Batidora": [
+  "Blender",
+  "hand blender",
+  "stick blender",
+  "immersion blender",
+  "batidora"
+ ],
+ "@Robot de cocina": [
+  "Food processor",
+  "food processor"
+ ],
+ "@Tostadora": [
+  "Toaster",
+  "toaster bread"
+ ],
+ "@Sandwichera": [
+  "Pie iron",
+  "sandwich toaster maker"
+ ],
+ "@Wok": [
+  "Wok",
+  "wok"
+ ],
+ "@Gluten": [
+  "Wheat",
+  "wheat ears bread"
+ ],
+ "@Moluscos": [
+  "Oyster",
+  "oysters"
+ ],
+ "@Altramuces": [
+  "Lupin bean",
+  "lupini beans"
+ ],
+ "@Semillas de mostaza": [
+  "Mustard seed",
+  "mustard seeds"
+ ],
+ "Sandía": [
+  "Watermelon",
+  "watermelon slice"
+ ],
+ "Merluza": [
+  "Merluccius merluccius",
+  "hake fish fillet"
+ ],
+ "Varitas de merluza": [
+  "Fish finger",
+  "fish fingers"
+ ],
+ "Cebolla morada": [
+  "Red onion",
+  "red onion"
+ ],
+ "Batatas": [
+  "Sweet potato",
+  "sweet potatoes"
+ ],
+ "Brotes de soja": [
+  "Mung bean sprout",
+  "bean sprouts"
+ ],
+ "Cebolletas": [
+  "Scallion",
+  "spring onions scallions"
+ ],
+ "Menta": [
+  "Mentha",
+  "mint leaves"
+ ],
+ "Pavo picado": [
+  "Ground turkey",
+  "ground turkey meat"
+ ],
+ "Carne picada de cordero": [
+  "Ground meat",
+  "ground lamb",
+  "minced lamb",
+  "minced meat raw",
+  "hackfleisch"
+ ],
+ "Atún fresco": [
+  "Tuna",
+  "tuna steak raw"
+ ],
+ "Leche de coco": [
+  "Coconut milk",
+  "coconut milk"
+ ],
+ "Pan de hamburguesa": [
+  "Bun",
+  "hamburger buns"
+ ],
+ "Pan de pita": [
+  "Pita",
+  "pita bread"
+ ],
+ "Masa de empanadillas": [
+  "Empanada",
+  "empanadillas"
+ ],
+ "Bizcochos de soletilla": [
+  "Ladyfinger (biscuit)",
+  "ladyfingers savoiardi"
+ ],
+ "Caldo de pescado": [
+  "Stock (food)",
+  "fish stock soup"
+ ],
+ "Tahini": [
+  "Tahini",
+  "tahini"
+ ],
+ "Edamame": [
+  "Edamame",
+  "edamame"
+ ],
+ "Salsa de ostras": [
+  "Oyster sauce",
+  "oyster sauce"
+ ],
+ "Anís": [
+  "Anisette",
+  "anis liqueur bottle"
+ ],
+ "Alga nori": [
+  "Nori",
+  "nori sheets"
+ ],
+ "Lentejas rojas": [
+  "Lentil",
+  "red lentils"
+ ],
+ "Papel de arroz": [
+  "Rice paper",
+  "rice paper spring roll wrappers"
+ ],
+ "Pasta de curry verde": [
+  "Green curry",
+  "green curry paste",
+  "curry paste"
+ ],
+ "Salsa de pescado": [
+  "Fish sauce",
+  "fish sauce"
+ ],
+ "Salsa sriracha": [
+  "Sriracha",
+  "sriracha sauce"
+ ],
+ "Vinagre de arroz": [
+  "Rice vinegar",
+  "rice vinegar"
+ ],
+ "Aceite de sésamo": [
+  "Sesame oil",
+  "sesame oil"
+ ],
+ "Gochujang": [
+  "Gochujang",
+  "고추장",
+  "gochujang jar",
+  "gochujang sauce",
+  "ssamjang"
+ ],
+ "Pasta de soja picante": [
+  "Doubanjiang",
+  "doubanjiang"
+ ],
+ "Wasabi": [
+  "Wasabi",
+  "wasabi paste"
+ ],
+ "Kimchi": [
+  "Kimchi",
+  "kimchi"
+ ],
+ "Bulgur": [
+  "Bulgur",
+  "bulgur"
+ ],
+ "Chipotle": [
+  "Chipotle",
+  "chipotle chili"
+ ],
+ "Limones en conserva": [
+  "Preserved lemon",
+  "preserved lemons"
+ ],
+ "Almidón de yuca": [
+  "Tapioca",
+  "tapioca starch"
+ ],
+ "Laurel": [
+  "Bay leaf",
+  "bay leaves"
+ ],
+ "Azafrán": [
+  "Saffron",
+  "saffron threads"
+ ],
+ "Colorante alimentario": [
+  "Food coloring",
+  "yellow food coloring powder"
+ ],
+ "Guindilla": [
+  "Chili pepper",
+  "dried red chili peppers"
+ ],
+ "Maicena": [
+  "Corn starch",
+  "corn starch"
+ ],
+ "Garam masala": [
+  "Garam masala",
+  "garam masala"
+ ],
+ "Pimienta de Sichuan": [
+  "Sichuan pepper",
+  "sichuan pepper"
+ ],
+ "Pimienta de Jamaica": [
+  "Allspice",
+  "allspice berries",
+  "allspice whole",
+  "piment jamaïque"
+ ],
+ "Anís estrellado": [
+  "Illicium verum",
+  "star anise"
+ ],
+ "Ají amarillo": [
+  "Ají amarillo",
+  "aji amarillo"
+ ],
+ "Gyozas": [
+  "Jiaozi",
+  "gyoza"
+ ],
+ "Pimientos choriceros": [
+  "Ñora",
+  "choricero peppers dried"
+ ],
+ "Tinta de calamar": [
+  "Cephalopod ink",
+  "squid ink"
+ ],
+ "Grelos": [
+  "Rapini",
+  "grelos turnip greens"
+ ],
+ "Pimientos de padrón": [
+  "Padrón pepper",
+  "pimientos de padron"
+ ],
+ "Rabo de toro": [
+  "Oxtail",
+  "oxtail raw"
+ ],
+ "Boquerones": [
+  "European anchovy",
+  "boquerones fresh anchovies"
+ ],
+ "Clavo": [
+  "Clove",
+  "cloves spice"
+ ],
+ "Espárragos trigueros": [
+  "Asparagus",
+  "green asparagus"
+ ],
+ "Arroz arborio": [
+  "Arborio rice",
+  "arborio rice"
+ ],
+ "Rábanos": [
+  "Radish",
+  "radishes"
+ ],
+ "Zumaque": [
+  "Sumac",
+  "sumac spice",
+  "ground sumac",
+  "sumak gewürz"
+ ],
+ "Quesitos": [
+  "The Laughing Cow",
+  "cheese triangles"
+ ],
+ "Ajo en polvo": [
+  "Garlic powder",
+  "garlic powder"
+ ],
+ "Láminas de lasaña": [
+  "Lasagna",
+  "lasagne sheets raw pasta"
+ ],
+ "Hojas de gelatina": [
+  "Gelatin",
+  "gelatine leaves",
+  "Gelatineblätter",
+  "Gelatine Blatt",
+  "feuilles gélatine"
+ ]
+}
