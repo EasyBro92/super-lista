@@ -62,6 +62,7 @@
 <link rel="modulepreload" href="js/imagenes.js">
 <link rel="modulepreload" href="js/tamano.js">
 <link rel="modulepreload" href="js/tipo.js">
+<link rel="modulepreload" href="js/numeros.js">
 <link rel="modulepreload" href="js/gestos.js">
 <link rel="modulepreload" href="js/instalar.js">
 <link rel="modulepreload" href="js/enviar.js">
@@ -97,6 +98,23 @@
     <div class="hdots" id="hdots" aria-hidden="true"></div>
     <p class="home-tip">Desliza para ver todas las secciones</p>
   </section>
+<script>
+// Inicio sale al momento, tal como lo viste la última vez; js/app.js lo pone al día en cuanto arranca.
+// Lo que toques antes de eso no se pierde: se guarda en __toque.
+(() => {
+  const $ = (id) => document.getElementById(id);
+  addEventListener("click", (e) => { if (window.__toque !== null) window.__toque = e.target.closest?.("[data-go],#tabbar [data-tab]")?.dataset.go ?? e.target.closest?.("#tabbar [data-tab]")?.dataset.tab; }, true);
+  if (location.hash.includes("unirse=")) return;
+  try {
+    const s = JSON.parse(localStorage.getItem("superlista.inicio")); if (!s?.h) return;
+    const h = new Date().getHours();
+    $("homeHi").textContent = h >= 6 && h < 14 ? "¡Buenos días!" : h >= 14 && h < 21 ? "¡Buenas tardes!" : "¡Buenas noches!";
+    $("homeName").textContent = s.n; $("hcards").innerHTML = s.h;
+    $("hdots").innerHTML = s.c.map((_, k) => `<span${k ? "" : ' class="on"'}></span>`).join("");
+    document.body.classList.add("home"); $("home").hidden = false;
+  } catch {}
+})();
+</script>
   <header>
     <div class="top">
       <button class="listname" id="listBtn" type="button" aria-haspopup="dialog">

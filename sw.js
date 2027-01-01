@@ -4,7 +4,7 @@
 const VERSION = "v59";
 const CORE = ["index.html", "styles.css", "js/app.js", "js/parser.js", "js/basics.js", "js/cocina.js", "js/sync.js", "js/comunidad.js", "js/config.js", "js/barcode.js",
   "js/nutricion.js", "js/ticket.js", "js/ficha.js", "js/alergias.js", "js/instalar.js", "js/gestos.js", "js/fotos.js", "js/enviar.js", "js/coste.js", "js/datos.js",
-  "js/imagenes.js", "js/tamano.js", "js/tipo.js", "data/recetas.json", "data/recetas-fotos.json", "data/ingredientes-fotos.json", "manifest.webmanifest"];
+  "js/imagenes.js", "js/tamano.js", "js/tipo.js", "js/numeros.js", "data/recetas.json", "data/recetas-fotos.json", "data/ingredientes-fotos.json", "manifest.webmanifest"];
 const EXTRA = ["js/qrcode.js", "fonts/bricolage.woff2", "fonts/figtree.woff2", "icons/icon.svg", "icons/icon-192.png",
   ...["alcampo", "aldi", "carrefour", "consum", "dia", "elcorteingles", "eroski", "lidl", "mercadona", "ahorramas", "gadis"].map((s) => `img/logos/${s}.png`)];
 const SHELL = `shell-${VERSION}`, IMG = "img-1", SHOP = "fotos-2";

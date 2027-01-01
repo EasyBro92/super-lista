@@ -1,12 +1,11 @@
 // Ficha de cada producto, como en la tienda online de cada súper: fotos, oferta, ingredientes, alérgenos,
 // información nutricional, Nutri-Score, gráfico del precio y enlace a la web del súper.
 // Los datos salen de la ficha de Mercadona (descargada cada noche), de la web de Dia y de Open Food Facts.
+import { eur } from "./numeros.js";
 import { norm, tokens } from "./parser.js";
 import { getData, metaReady, storeVersion } from "./datos.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const EUR = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
-const eur = (n) => EUR.format(n);
 const num = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString("es-ES");
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 const fecha = (d) => { const [, m, dd] = d.split("-"); return `${+dd} ${MESES[+m - 1]}`; };

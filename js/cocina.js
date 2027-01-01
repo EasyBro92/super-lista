@@ -1,4 +1,5 @@
 // Recetas: qué cocinar con lo que tienes en casa y apuntar en la lista lo que falta.
+import { entero } from "./numeros.js";
 import { tokens, guess, norm } from "./parser.js";
 import { nutrition, NUT } from "./nutricion.js";
 import { ALLERGENS, ALLER, allergensOf, avoidSet, substitute } from "./alergias.js";
@@ -25,14 +26,14 @@ const key = (n) => { let k = keys.get(n); if (k == null) keys.set(n, k = tokens(
 // Dato que se calcula la primera vez que hace falta, no al abrir la app.
 const lazy = (o, k, f) => Object.defineProperty(o, k, { configurable: true, enumerable: true, get() { const v = f(); lazyDone(o, k, v); return v; }, set(v) { lazyDone(o, k, v); } });
 const lazyDone = (o, k, value) => Object.defineProperty(o, k, { configurable: true, enumerable: true, writable: true, value });
-const SECTION_OF = new Map();
-for (const [s, names] of Object.entries(SECTIONS)) for (const n of names.split(", ")) SECTION_OF.set(key(n), s);
+// Tablas por ingrediente: se preparan la primera vez que se usan, para que la app abra antes.
+const once = (f) => { let v; return () => (v ??= f()); };
+const sections = once(() => new Map(Object.entries(SECTIONS).flatMap(([s, names]) => names.split(", ").map((n) => [key(n), s]))));
 // Calorías: por nombre exacto o, en mis recetas, por las mismas palabras («2 huevos» → Huevos).
-const NUT_K = new Map(Object.entries(NUT).map(([n, v]) => [key(n), v]));
-const nutFind = (n) => NUT[n] ?? NUT_K.get(key(n));
-const NF = new Intl.NumberFormat("es-ES");
-const kcal = (n) => `${NF.format(n)} kcal`;
-const sectionOf = (n) => SECTION_OF.get(key(n)) ?? (ORDER.includes(guess(n).cat) ? guess(n).cat : "Otros");
+const nutKeys = once(() => new Map(Object.entries(NUT).map(([n, v]) => [key(n), v])));
+const nutFind = (n) => NUT[n] ?? nutKeys().get(key(n));
+const kcal = (n) => `${entero(n)} kcal`;
+const sectionOf = (n) => sections().get(key(n)) ?? (ORDER.includes(guess(n).cat) ? guess(n).cat : "Otros");
 
 // Lo que casi todo el mundo tiene; se puede quitar en «En casa».
 const STAPLES = ["Sal", "Aceite de oliva", "Pimienta negra", "Azúcar", "Harina"];
@@ -145,45 +146,43 @@ async function lockScreen() {
   try { screenLock = await navigator.wakeLock.request("screen"); screenLock.addEventListener("release", () => { screenLock = null; }); } catch {}
 }
 
+const veggie = (r) => r.tags.includes("Vegetariana") || r.tags.includes("Vegana");
 function prep(r, idx) {
   r.id = idx;
   r.ings = r.i.map(([n, q]) => ({ n, q, k: key(n), opt: !!r.o?.includes(n) }));
   lazy(r, "toks", () => new Set(tokens(`${r.n} ${r.z ?? ""} ${r.i.map((x) => x[0]).join(" ")}`)));
-  r.filters = [...r.tags, ...(r.t <= 20 ? ["Rápidas"] : []), ...(r.tags.includes("Vegana") ? ["Vegetariana"] : []), ...(r.z ? ["Del mundo"] : [])];
-  r.lleva = allergens(r);
-  r.llevaOpt = allergens(r, true).filter((a) => !r.lleva.includes(a));
-  r.kit = needsOf(r);
-  const heat = r.kit.flat().filter((k) => k !== "batidora");
-  if (!heat.length) r.filters.push("Sin fuego");
-  if (r.kit.some((g) => g.includes("horno"))) r.filters.push("Al horno");
-  if (r.kit.some((g) => g.includes("micro"))) r.filters.push("Microondas");
-  if (r.kit.some((g) => g.includes("freidora")) && !r.filters.includes("Freidora de aire")) r.filters.push("Freidora de aire");
+  // Lo que pide leer los pasos o los ingredientes se calcula al usarlo: hacerlo con todas al arrancar retrasa la app.
+  lazy(r, "lleva", () => allergens(r));
+  lazy(r, "llevaOpt", () => allergens(r, true).filter((a) => !r.lleva.includes(a)));
+  lazy(r, "kit", () => needsOf(r));
+  lazy(r, "filters", () => {
+    const f = [...r.tags, ...(r.t <= 20 ? ["Rápidas"] : []), ...(veggie(r) && !r.tags.includes("Vegetariana") ? ["Vegetariana"] : []), ...(r.z ? ["Del mundo"] : [])], hace = (k) => r.kit.some((g) => g.includes(k));
+    if (!r.kit.flat().some((k) => k !== "batidora")) f.push("Sin fuego");
+    if (hace("horno")) f.push("Al horno");
+    if (hace("micro")) f.push("Microondas");
+    if (hace("freidora") && !f.includes("Freidora de aire")) f.push("Freidora de aire");
+    return f;
+  });
   lazy(r, "nut", () => { const nu = nutrition(r, nutFind); return nu.kcal ? nu : null; });
   return r;
 }
-let baseCount = 0, homeFotos = {};
+let baseCount = 0;
 // Datos para las tarjetas de la pantalla de inicio.
 export async function homeInfo() {
   await loadRecipes();
   const [mo, emo, para] = MOMENT.get(nowMoment());
   const staples = new Set(STAPLES.map(key));
-  const ready = recipes.filter((r) => allowed(r) && !check(r).missing.length && ingsOf(r).some((i) => !i.opt && !staples.has(i.k))).length;
+  const ready = recipes.filter((r) => !check(r).missing.length && ingsOf(r).some((i) => !i.opt && !staples.has(i.k)) && allowed(r)).length;
   const hoy = plan().filter((e) => e.d === ymd()).map((e) => e.n);
-  const pick = (f) => recipes.filter((r) => r.foto && !r.mine && !r.com && f(r))[Math.floor(Date.now() / 864e5) % 7];
-  const today = recipes.find((r) => r.n === hoy[0] && r.foto);
   return {
     total: recipes.length, moment: mo, momentEmo: emo, para, inMoment: recipes.filter((r) => r.m?.[mo]).length,
     ready, pantryN: Object.keys(pantry()).length, soon: expiring(2), planN: plan().length, hoy,
-    fotos: homeFotos,
-    // Si aún no hay foto propia de la tarjeta, una receta que encaje.
-    alt: { Recetas: pick((r) => r.m?.[mo])?.foto.img, "Menú": (today ?? pick((r) => r.m?.Comida))?.foto.img, "En casa": pick((r) => r.filters.includes("Rápidas"))?.foto.img },
   };
 }
 function loadRecipes() {
   const get = (u, d) => fetch(u).then((r) => (r.ok ? r.json() : d)).catch(() => d);
   loading ??= Promise.all([get("data/recetas.json", []), get("data/recetas-fotos.json", {}), fotosReady]).then(([rs, fotos]) => {
     rs.forEach((r, idx) => { prep(r, idx); r.foto = fotos[r.n] ?? null; });
-    homeFotos = Object.fromEntries(Object.entries(fotos).filter(([k]) => k.startsWith("Inicio ")).map(([k, v]) => [k.slice(7), v]));
     A.markGeneric(rs.flatMap((r) => r.i.map((x) => x[0])));
     baseCount = rs.length;
     recipes = rs;
@@ -241,7 +240,7 @@ function allowed(r) { return allowedDiet(r) && kitOK(r); }
 function allowedDiet(r) {
   const d = diet();
   if (d.tipo === "vegana" && !r.tags.includes("Vegana")) return false;
-  if (d.tipo === "vegetariana" && !r.filters.includes("Vegetariana")) return false;
+  if (d.tipo === "vegetariana" && !veggie(r)) return false;
   return adapt(r).ok;
 }
 const algName = (k) => ALLER.get(k)[2].replace(" (alergia)", "").toLowerCase();
@@ -333,8 +332,8 @@ export function learnPurchase(items) {
 
 // Se vuelve a abrir donde lo dejaste: mismos filtros, búsqueda y posición.
 export async function openRecipes(id, moment, view, back = null, backLabel = "") {
-  A.openSheet("Recetas", `<p class="note">Cargando recetas…</p>`, "browsing cooking");
-  await loadRecipes();
+  A.openSheet("Recetas", recipes ? "" : `<p class="note">Cargando recetas…</p>`, "browsing cooking");
+  if (!recipes) await loadRecipes();
   if (!A.sheet.open) return;
   ui.from = null; ui.pickDay = null;
   if (!view) ui.mode = "todas";
@@ -498,13 +497,13 @@ function paintCards(el, head, parts) {
     at += n;
     if (at >= parts.length) { moreObs?.disconnect(); end.remove(); }
   };
-  el.innerHTML = head; el.append(end); add(12);
+  el.innerHTML = head; el.append(end); add(8);
   growTo = (y) => { while (at < parts.length && end.isConnected && el.scrollHeight < y + el.clientHeight * 2) add(24); };
   if (at >= parts.length) return;
   if (!("IntersectionObserver" in window)) return add(parts.length);
   moreObs = new IntersectionObserver((es) => {
     if (!es.at(-1).isIntersecting) return;
-    add(24);
+    add(8); // de pocas en pocas, para no parar la pantalla
     if (end.isConnected) { moreObs.unobserve(end); moreObs.observe(end); } // por si sigue a la vista
   }, { root: el, rootMargin: "1600px 0px" });
   moreObs.observe(end);
@@ -1367,6 +1366,16 @@ function costOf(r, store = costStore(), sv = servOf(r)) {
   }
   return costMemo.get(k);
 }
+// Con la app ya abierta y el móvil libre se deja hecho lo lento de «Recetas» (precios y fotos de las primeras), para que abra al momento.
+export async function warmRecipes(rest, load) {
+  await loadRecipes();
+  const s = costStore(), mo = ui.moment ?? nowMoment();
+  const first = recipes.filter((r) => r.m?.[mo] && allowed(r)).map((r) => ({ r, c: check(r) }))
+    .sort((a, b) => a.c.missing.length - b.c.missing.length || !!b.r.foto - !!a.r.foto || a.r.n.localeCompare(b.r.n, "es")).slice(0, 16);
+  load(first.slice(0, 8).map((x) => x.r.foto?.img).filter(Boolean));
+  if (s && !P().cat(s)) await P().load(s);
+  for (const { r } of first) { await rest(); costOf(r); r.nut; }
+}
 let pricing = null;
 function ensurePrices() {
   const s = costStore(); if (!s || P().cat(s) || pricing === s) return;
@@ -1534,11 +1543,11 @@ function showDone(id) {
 // Una pregunta por pantalla con fotos grandes que se tocan: con qué quieres cocinar, qué cocina, qué más tienes,
 // para cuántos, cuánto tiempo y si puedes comprar algo. Al final, las recetas que mejor encajan con todo eso.
 // Lo de los aparatos y las alergias solo se pregunta la primera vez. «Ayúdame a elegir» en Recetas abre lo mismo.
-const STAPLE_N = new Set(STAPLES.map(norm));
+const stapleNames = once(() => new Set(STAPLES.map(norm)));
 const SWEET = /Dulce|Bizcocho|Postres|Batidos/;
 const isDulce = (r) => { const ts = Object.values(r.m ?? {}).flat(); return r.tags.includes("Postres") || (ts.length > 0 && ts.every((t) => SWEET.test(t))); };
 // El nombre y los 3 primeros ingredientes de verdad: lo que manda en el plato.
-const mainOf = (r) => (r._main ??= norm([r.n, ...r.i.map((x) => x[0]).filter((n) => !STAPLE_N.has(norm(n))).slice(0, 3)].join(" | ")));
+const mainOf = (r) => (r._main ??= norm([r.n, ...r.i.map((x) => x[0]).filter((n) => !stapleNames().has(norm(n))).slice(0, 3)].join(" | ")));
 // [valor, texto, icono, cómo se reconoce, receta de la que sale la foto]
 const TW_CON = [
   ["pollo", "Pollo", "🍗", /pollo|pechuga|muslo|alitas|pavo/, "Pollo al ajillo"],
